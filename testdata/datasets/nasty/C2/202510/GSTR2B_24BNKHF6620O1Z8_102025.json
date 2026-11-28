@@ -3052,6 +3052,232 @@
           ]
         }
       ]
+    },
+    "cpsumm": {
+      "b2b": [
+        {
+          "ctin": "04EXETD9699C1Z2",
+          "trdnm": "AGATE CHHABRA AGENCIES",
+          "ttldocs": 2,
+          "txval": 111586.21,
+          "igst": 5579.31,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "18NAZBY4103F1ZN",
+          "trdnm": "MADAN AGENCIES",
+          "ttldocs": 12,
+          "txval": 1412525.11,
+          "igst": 203768.59,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24ACWFL0945W1Z2",
+          "trdnm": "KRISH FACILITY SERVICES",
+          "ttldocs": 1,
+          "txval": 120000.00,
+          "igst": 0.00,
+          "cgst": 10800.00,
+          "sgst": 10800.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24BHQHM0353J1ZO",
+          "trdnm": "SUNDARAM CHANDER CHEMICALS",
+          "ttldocs": 11,
+          "txval": 1085488.01,
+          "igst": 0.00,
+          "cgst": 57471.52,
+          "sgst": 57471.52,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24CNCGJ3461C1Z1",
+          "trdnm": "PRASHAD STEEL",
+          "ttldocs": 2,
+          "txval": 507215.20,
+          "igst": 0.00,
+          "cgst": 44638.96,
+          "sgst": 44638.96,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24CPNCT8177B1Z7",
+          "trdnm": "PANDEY INDUSTRIES",
+          "ttldocs": 26,
+          "txval": 2738320.30,
+          "igst": 0.00,
+          "cgst": 201257.29,
+          "sgst": 201257.29,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24EDEGZ2380Y1ZT",
+          "trdnm": "DEY TEXTILES",
+          "ttldocs": 7,
+          "txval": 513653.18,
+          "igst": 0.00,
+          "cgst": 45418.56,
+          "sgst": 45418.56,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24JLPLR6392E1ZM",
+          "trdnm": "GANDHI PACKAGING",
+          "ttldocs": 4,
+          "txval": 211164.62,
+          "igst": 0.00,
+          "cgst": 18949.27,
+          "sgst": 18949.27,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24JSBLZ6351W1ZM",
+          "trdnm": "MAGAR ROADWAYS",
+          "ttldocs": 2,
+          "txval": 85506.84,
+          "igst": 0.00,
+          "cgst": 2137.67,
+          "sgst": 2137.67,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24KDUTI7403E1Z4",
+          "trdnm": "KRISHNAMURTHY PROPERTIES",
+          "ttldocs": 1,
+          "txval": 29000.00,
+          "igst": 0.00,
+          "cgst": 2610.00,
+          "sgst": 2610.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24SJJPH9403I1ZQ",
+          "trdnm": "SHREE NAIK PHARMA",
+          "ttldocs": 2,
+          "txval": 283582.25,
+          "igst": 0.00,
+          "cgst": 27013.31,
+          "sgst": 27013.31,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24UQNBX7027E1ZS",
+          "trdnm": "SHREE GOSWAMI ENTERPRISES",
+          "ttldocs": 4,
+          "txval": 365085.03,
+          "igst": 0.00,
+          "cgst": 31106.07,
+          "sgst": 31106.07,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24WGGGY3035G1ZB",
+          "trdnm": "TAK GANGULY TRADERS",
+          "ttldocs": 11,
+          "txval": 659194.55,
+          "igst": 0.00,
+          "cgst": 47646.88,
+          "sgst": 47646.88,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24YKWCW6937Q1ZS",
+          "trdnm": "SHREE KEER PAPER MART",
+          "ttldocs": 1,
+          "txval": 314834.28,
+          "igst": 0.00,
+          "cgst": 28335.09,
+          "sgst": 28335.09,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24ZFFAO0092Q1Z9",
+          "trdnm": "BARAD NAIDU ELECTRICALS",
+          "ttldocs": 4,
+          "txval": 392708.69,
+          "igst": 0.00,
+          "cgst": 32253.60,
+          "sgst": 32253.60,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24ZQSJT3906T1ZE",
+          "trdnm": "DAS GHOSH INDUSTRIES",
+          "ttldocs": 7,
+          "txval": 505792.41,
+          "igst": 0.00,
+          "cgst": 37342.05,
+          "sgst": 37342.05,
+          "cess": 0.00
+        },
+        {
+          "ctin": "29QNTLV8488Y1ZF",
+          "trdnm": "SHREE BORA PAPER MART",
+          "ttldocs": 3,
+          "txval": 120296.06,
+          "igst": 15385.22,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "31THWGE0624P1Z5",
+          "trdnm": "HOTEL DATTA RESIDENCY",
+          "ttldocs": 5,
+          "txval": 148717.21,
+          "igst": 0.00,
+          "cgst": 3717.92,
+          "sgst": 3717.92,
+          "cess": 0.00
+        },
+        {
+          "ctin": "32PZQPK0947R1Z9",
+          "trdnm": "SHREE BORA DISTRIBUTORS",
+          "ttldocs": 16,
+          "txval": 1442493.32,
+          "igst": 175315.86,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "34GKYCS1158V1ZE",
+          "trdnm": "SHREE SANKAR ENTERPRISES",
+          "ttldocs": 3,
+          "txval": 277831.81,
+          "igst": 34751.49,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        }
+      ],
+      "cdnr": [
+        {
+          "ctin": "24CPNCT8177B1Z7",
+          "trdnm": "PANDEY INDUSTRIES",
+          "ttldocs": 2,
+          "txval": 2882.39,
+          "igst": 0.00,
+          "cgst": 119.27,
+          "sgst": 119.27,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24EDEGZ2380Y1ZT",
+          "trdnm": "DEY TEXTILES",
+          "ttldocs": 1,
+          "txval": 371.91,
+          "igst": 0.00,
+          "cgst": 33.47,
+          "sgst": 33.47,
+          "cess": 0.00
+        }
+      ]
     }
   }
 }

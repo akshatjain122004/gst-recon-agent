@@ -2002,6 +2002,152 @@
           ]
         }
       ]
+    },
+    "cpsumm": {
+      "b2b": [
+        {
+          "ctin": "23MPEPS1629O1Z8",
+          "trdnm": "HOTEL JOSHI RESIDENCY",
+          "ttldocs": 2,
+          "txval": 29530.96,
+          "igst": 0.00,
+          "cgst": 738.27,
+          "sgst": 738.27,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24BMSGW8446H1ZQ",
+          "trdnm": "BHATNAGAR STEEL",
+          "ttldocs": 22,
+          "txval": 1964486.66,
+          "igst": 0.00,
+          "cgst": 132182.09,
+          "sgst": 132182.09,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24CMEPZ2518O1ZH",
+          "trdnm": "SAMPATH HARDWARE",
+          "ttldocs": 2,
+          "txval": 101873.85,
+          "igst": 0.00,
+          "cgst": 9168.65,
+          "sgst": 9168.65,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24CNFFN1969H1ZD",
+          "trdnm": "HANDA PROPERTIES",
+          "ttldocs": 1,
+          "txval": 103000.00,
+          "igst": 0.00,
+          "cgst": 9270.00,
+          "sgst": 9270.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24EZMBO2587E1ZT",
+          "trdnm": "RAGHAVAN KARNIK CHEMICALS",
+          "ttldocs": 4,
+          "txval": 782033.05,
+          "igst": 0.00,
+          "cgst": 47539.90,
+          "sgst": 47539.90,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24GJNLK3394X1Z3",
+          "trdnm": "SHREE RANA CHEMICALS",
+          "ttldocs": 6,
+          "txval": 68071.53,
+          "igst": 0.00,
+          "cgst": 7788.65,
+          "sgst": 7788.65,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24LXSLH6668A1Z8",
+          "trdnm": "KAKAR CHOUDHRY INDUSTRIES",
+          "ttldocs": 5,
+          "txval": 393126.48,
+          "igst": 0.00,
+          "cgst": 14998.78,
+          "sgst": 14998.78,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24PGQLW5989N1ZT",
+          "trdnm": "RAVAL ROADWAYS",
+          "ttldocs": 2,
+          "txval": 54935.97,
+          "igst": 0.00,
+          "cgst": 1373.40,
+          "sgst": 1373.40,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24POIAD6641X1ZN",
+          "trdnm": "SANI SIBAL CHEMICALS",
+          "ttldocs": 18,
+          "txval": 973497.53,
+          "igst": 0.00,
+          "cgst": 81152.61,
+          "sgst": 81152.61,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24QVXFT8159B1Z3",
+          "trdnm": "NANDA FACILITY SERVICES",
+          "ttldocs": 1,
+          "txval": 29000.00,
+          "igst": 0.00,
+          "cgst": 2610.00,
+          "sgst": 2610.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "26XLJPC3879Q1ZQ",
+          "trdnm": "LOKE HARDWARE",
+          "ttldocs": 3,
+          "txval": 279440.25,
+          "igst": 48193.60,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "29CBHAZ8542Z1ZO",
+          "trdnm": "NARASIMHAN ENTERPRISES",
+          "ttldocs": 9,
+          "txval": 1071622.40,
+          "igst": 166515.02,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "31QGELF2879W1ZH",
+          "trdnm": "MODI TRADERS",
+          "ttldocs": 6,
+          "txval": 956176.14,
+          "igst": 34609.16,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        }
+      ],
+      "cdnr": [
+        {
+          "ctin": "31QGELF2879W1ZH",
+          "trdnm": "MODI TRADERS",
+          "ttldocs": 1,
+          "txval": 46660.34,
+          "igst": 2333.02,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        }
+      ]
     }
   }
 }

@@ -2881,6 +2881,232 @@
           ]
         }
       ]
+    },
+    "cpsumm": {
+      "b2b": [
+        {
+          "ctin": "06HZLAB0122N1ZA",
+          "trdnm": "SHREE MASTER AGENCIES",
+          "ttldocs": 2,
+          "txval": 11161.10,
+          "igst": 2121.34,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "13SMZGF3143A1ZG",
+          "trdnm": "MISRA INDUSTRIES",
+          "ttldocs": 2,
+          "txval": 53827.92,
+          "igst": 3273.07,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "19PCZBM7119I1Z6",
+          "trdnm": "DATTA & SONS",
+          "ttldocs": 5,
+          "txval": 34902.63,
+          "igst": 5915.21,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24ATMGS0407H1ZA",
+          "trdnm": "SHREE DASH TEXTILES",
+          "ttldocs": 12,
+          "txval": 988382.76,
+          "igst": 0.00,
+          "cgst": 68481.32,
+          "sgst": 68481.32,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24BUKTO9094O1ZE",
+          "trdnm": "HANDA PHARMA",
+          "ttldocs": 1,
+          "txval": 472828.74,
+          "igst": 0.00,
+          "cgst": 42554.59,
+          "sgst": 42554.59,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24ECUBG3930F1ZD",
+          "trdnm": "SHREE SARIN LOGISTICS",
+          "ttldocs": 5,
+          "txval": 494790.34,
+          "igst": 0.00,
+          "cgst": 44392.21,
+          "sgst": 44392.21,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24HDBFU7695H1ZF",
+          "trdnm": "JAGGI STEEL",
+          "ttldocs": 11,
+          "txval": 702332.86,
+          "igst": 0.00,
+          "cgst": 56340.84,
+          "sgst": 56340.84,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24IAVAA8474V1Z6",
+          "trdnm": "MORAR PANCHAL LOGISTICS",
+          "ttldocs": 6,
+          "txval": 945946.82,
+          "igst": 0.00,
+          "cgst": 36102.74,
+          "sgst": 36102.74,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24JQRFP0867K1ZK",
+          "trdnm": "KIBE LOGISTICS",
+          "ttldocs": 1,
+          "txval": 7797.05,
+          "igst": 0.00,
+          "cgst": 701.73,
+          "sgst": 701.73,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24KALBR7369J1ZJ",
+          "trdnm": "NAYAR TEXTILES",
+          "ttldocs": 2,
+          "txval": 304540.40,
+          "igst": 0.00,
+          "cgst": 27408.64,
+          "sgst": 27408.64,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24KNZTV6689Y1ZA",
+          "trdnm": "BATH PROPERTIES",
+          "ttldocs": 1,
+          "txval": 45000.00,
+          "igst": 0.00,
+          "cgst": 4050.00,
+          "sgst": 4050.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24RCXTQ1674A1ZR",
+          "trdnm": "BARAD FACILITY SERVICES",
+          "ttldocs": 1,
+          "txval": 27000.00,
+          "igst": 0.00,
+          "cgst": 2430.00,
+          "sgst": 2430.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24TNSHZ4670U1ZG",
+          "trdnm": "PARMAR PHARMA",
+          "ttldocs": 11,
+          "txval": 1013503.85,
+          "igst": 0.00,
+          "cgst": 87988.19,
+          "sgst": 87988.19,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24WDSBG0598M1Z6",
+          "trdnm": "KANNAN HARDWARE",
+          "ttldocs": 6,
+          "txval": 294142.52,
+          "igst": 0.00,
+          "cgst": 22097.24,
+          "sgst": 22097.24,
+          "cess": 0.00
+        },
+        {
+          "ctin": "26MTVGA5542J1ZK",
+          "trdnm": "HOTEL GOEL RESIDENCY",
+          "ttldocs": 2,
+          "txval": 34134.05,
+          "igst": 0.00,
+          "cgst": 853.35,
+          "sgst": 853.35,
+          "cess": 0.00
+        },
+        {
+          "ctin": "29UQKBU1370I1ZL",
+          "trdnm": "SHREE SHARMA CHEMICALS",
+          "ttldocs": 1,
+          "txval": 53220.59,
+          "igst": 9579.71,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "29VWMAN0407H1ZQ",
+          "trdnm": "SHREE KHANNA HARDWARE",
+          "ttldocs": 4,
+          "txval": 494837.41,
+          "igst": 38501.58,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "33BIGGG2342M1ZX",
+          "trdnm": "LAD ROADWAYS",
+          "ttldocs": 2,
+          "txval": 389275.05,
+          "igst": 19463.76,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "34TSSJZ2665Z1ZR",
+          "trdnm": "SHREE HORA STEEL",
+          "ttldocs": 6,
+          "txval": 449847.17,
+          "igst": 49255.29,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "34ZRJJA4960W1ZP",
+          "trdnm": "KALA INDUSTRIES",
+          "ttldocs": 36,
+          "txval": 2028754.34,
+          "igst": 255321.20,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        }
+      ],
+      "cdnr": [
+        {
+          "ctin": "24ATMGS0407H1ZA",
+          "trdnm": "SHREE DASH TEXTILES",
+          "ttldocs": 1,
+          "txval": 57970.42,
+          "igst": 0.00,
+          "cgst": 5217.34,
+          "sgst": 5217.34,
+          "cess": 0.00
+        },
+        {
+          "ctin": "34ZRJJA4960W1ZP",
+          "trdnm": "KALA INDUSTRIES",
+          "ttldocs": 2,
+          "txval": 15985.91,
+          "igst": 874.70,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        }
+      ]
     }
   }
 }

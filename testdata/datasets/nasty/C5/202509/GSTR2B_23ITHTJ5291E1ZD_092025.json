@@ -2782,6 +2782,242 @@
           ]
         }
       ]
+    },
+    "cpsumm": {
+      "b2b": [
+        {
+          "ctin": "09YTVCB0829K1ZD",
+          "trdnm": "BARMAN & SONS",
+          "ttldocs": 3,
+          "txval": 127793.16,
+          "igst": 22773.78,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "10CGHPR8414Z1ZF",
+          "trdnm": "RAMAKRISHNAN HAYER PHARMA",
+          "ttldocs": 2,
+          "txval": 45315.03,
+          "igst": 17903.75,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "10EAWTC9797R1Z9",
+          "trdnm": "GADE LATA PHARMA",
+          "ttldocs": 2,
+          "txval": 27429.17,
+          "igst": 1371.46,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "10HKAAZ0942B1ZF",
+          "trdnm": "KUNDA PHARMA",
+          "ttldocs": 11,
+          "txval": 795243.08,
+          "igst": 74716.15,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "10ZZXPF1565O1Z9",
+          "trdnm": "SHREE RAMASWAMY ENTERPRISES",
+          "ttldocs": 11,
+          "txval": 1005752.15,
+          "igst": 113379.33,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "13CXATF2574I1ZI",
+          "trdnm": "SHREE MITRA & SONS",
+          "ttldocs": 2,
+          "txval": 649380.22,
+          "igst": 116888.44,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "17BGNCQ2219H1ZY",
+          "trdnm": "VENKATESH GOEL PACKAGING",
+          "ttldocs": 2,
+          "txval": 90188.98,
+          "igst": 10415.95,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "18CWJTP6447D1ZY",
+          "trdnm": "DUGAL AGENCIES",
+          "ttldocs": 6,
+          "txval": 425128.76,
+          "igst": 65380.10,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "20CREHV5082I1Z3",
+          "trdnm": "KANT ROADWAYS",
+          "ttldocs": 2,
+          "txval": 31321.03,
+          "igst": 1566.05,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "23EKPCC9225V1Z0",
+          "trdnm": "KUNDA ENTERPRISES",
+          "ttldocs": 4,
+          "txval": 157802.40,
+          "igst": 0.00,
+          "cgst": 15128.38,
+          "sgst": 15128.38,
+          "cess": 0.00
+        },
+        {
+          "ctin": "23IHTPJ4164R1ZD",
+          "trdnm": "BASSI FACILITY SERVICES",
+          "ttldocs": 1,
+          "txval": 30000.00,
+          "igst": 0.00,
+          "cgst": 2700.00,
+          "sgst": 2700.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "23NBLBS4921E1Z6",
+          "trdnm": "SHREE WALIA TRADERS",
+          "ttldocs": 6,
+          "txval": 296547.59,
+          "igst": 0.00,
+          "cgst": 26039.95,
+          "sgst": 26039.95,
+          "cess": 0.00
+        },
+        {
+          "ctin": "23PIUBW1478S1ZD",
+          "trdnm": "DUGAL NAGI STEEL",
+          "ttldocs": 27,
+          "txval": 2281975.33,
+          "igst": 0.00,
+          "cgst": 148748.72,
+          "sgst": 148748.72,
+          "cess": 0.00
+        },
+        {
+          "ctin": "23RWQJW4413O1ZP",
+          "trdnm": "SHETTY PROPERTIES",
+          "ttldocs": 1,
+          "txval": 44000.00,
+          "igst": 0.00,
+          "cgst": 3960.00,
+          "sgst": 3960.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "23TNZHU1315R1Z2",
+          "trdnm": "BAL TRADERS",
+          "ttldocs": 6,
+          "txval": 581194.97,
+          "igst": 0.00,
+          "cgst": 45929.09,
+          "sgst": 45929.09,
+          "cess": 0.00
+        },
+        {
+          "ctin": "23UQFAZ0145K1Z0",
+          "trdnm": "BAL SAINI DISTRIBUTORS",
+          "ttldocs": 4,
+          "txval": 240455.88,
+          "igst": 0.00,
+          "cgst": 12456.88,
+          "sgst": 12456.88,
+          "cess": 163.08
+        },
+        {
+          "ctin": "23VNWJK1838Q1ZY",
+          "trdnm": "RAU NADKARNI PHARMA",
+          "ttldocs": 3,
+          "txval": 198594.41,
+          "igst": 0.00,
+          "cgst": 5222.73,
+          "sgst": 5222.73,
+          "cess": 0.00
+        },
+        {
+          "ctin": "23ZKRJA3373O1ZH",
+          "trdnm": "MAGAR ENTERPRISES",
+          "ttldocs": 4,
+          "txval": 102887.58,
+          "igst": 0.00,
+          "cgst": 10987.27,
+          "sgst": 10987.27,
+          "cess": 4390.99
+        },
+        {
+          "ctin": "23ZRYGX8908H1ZO",
+          "trdnm": "BAIL BUTALA TEXTILES",
+          "ttldocs": 7,
+          "txval": 762806.39,
+          "igst": 0.00,
+          "cgst": 64500.75,
+          "sgst": 64500.75,
+          "cess": 0.00
+        },
+        {
+          "ctin": "36OKDLO0296F1Z0",
+          "trdnm": "HOTEL TRIVEDI RESIDENCY",
+          "ttldocs": 5,
+          "txval": 1005281.11,
+          "igst": 0.00,
+          "cgst": 25132.03,
+          "sgst": 25132.03,
+          "cess": 0.00
+        }
+      ],
+      "cdnr": [
+        {
+          "ctin": "10HKAAZ0942B1ZF",
+          "trdnm": "KUNDA PHARMA",
+          "ttldocs": 1,
+          "txval": 6541.16,
+          "igst": 1177.41,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "23NBLBS4921E1Z6",
+          "trdnm": "SHREE WALIA TRADERS",
+          "ttldocs": 1,
+          "txval": 1679.73,
+          "igst": 0.00,
+          "cgst": 100.78,
+          "sgst": 100.78,
+          "cess": 0.00
+        },
+        {
+          "ctin": "23PIUBW1478S1ZD",
+          "trdnm": "DUGAL NAGI STEEL",
+          "ttldocs": 2,
+          "txval": 3374.59,
+          "igst": 0.00,
+          "cgst": 156.81,
+          "sgst": 156.81,
+          "cess": 0.00
+        }
+      ]
     }
   }
 }

@@ -2950,6 +2950,262 @@
           ]
         }
       ]
+    },
+    "cpsumm": {
+      "b2b": [
+        {
+          "ctin": "05IKPFD7734A1ZS",
+          "trdnm": "PRASHAD INDUSTRIES",
+          "ttldocs": 3,
+          "txval": 226637.44,
+          "igst": 40794.74,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "07ZMCJQ0484P1Z6",
+          "trdnm": "HOTEL SETTY RESIDENCY",
+          "ttldocs": 2,
+          "txval": 46677.38,
+          "igst": 0.00,
+          "cgst": 1166.93,
+          "sgst": 1166.93,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09LXGGQ9686C1Z2",
+          "trdnm": "KAUR BUTALA TRADERS",
+          "ttldocs": 13,
+          "txval": 865428.65,
+          "igst": 91626.40,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "11HIPHI3266F1ZQ",
+          "trdnm": "MUNSHI DISTRIBUTORS",
+          "ttldocs": 1,
+          "txval": 1497.08,
+          "igst": 598.83,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "17YCFHE5660G1ZK",
+          "trdnm": "BASAK SAHNI TEXTILES",
+          "ttldocs": 6,
+          "txval": 1362371.46,
+          "igst": 142173.24,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "18QFDHA9678J1Z1",
+          "trdnm": "SINGHAL ENTERPRISES",
+          "ttldocs": 34,
+          "txval": 1675175.75,
+          "igst": 217170.96,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 543.60
+        },
+        {
+          "ctin": "21WWEPC8919E1ZA",
+          "trdnm": "TOOR PACKAGING",
+          "ttldocs": 5,
+          "txval": 1166538.59,
+          "igst": 209880.14,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "23CQXBU3887V1ZU",
+          "trdnm": "RAMASWAMY ENTERPRISES",
+          "ttldocs": 3,
+          "txval": 28297.63,
+          "igst": 0.00,
+          "cgst": 2064.81,
+          "sgst": 2064.81,
+          "cess": 0.00
+        },
+        {
+          "ctin": "23CSDJG9044O1ZS",
+          "trdnm": "SINHA FACILITY SERVICES",
+          "ttldocs": 1,
+          "txval": 69000.00,
+          "igst": 0.00,
+          "cgst": 6210.00,
+          "sgst": 6210.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "23DMNTG2462Z1ZV",
+          "trdnm": "BORA ROADWAYS",
+          "ttldocs": 2,
+          "txval": 159090.75,
+          "igst": 0.00,
+          "cgst": 3977.27,
+          "sgst": 3977.27,
+          "cess": 0.00
+        },
+        {
+          "ctin": "23FHJGM1097V1ZW",
+          "trdnm": "HALDER STEEL",
+          "ttldocs": 3,
+          "txval": 592747.22,
+          "igst": 0.00,
+          "cgst": 3971.01,
+          "sgst": 3971.01,
+          "cess": 0.00
+        },
+        {
+          "ctin": "23FKITW9086P1ZO",
+          "trdnm": "BHASIN CHEMICALS",
+          "ttldocs": 7,
+          "txval": 820936.44,
+          "igst": 0.00,
+          "cgst": 60699.12,
+          "sgst": 60699.12,
+          "cess": 0.00
+        },
+        {
+          "ctin": "23IPUAL0247L1Z8",
+          "trdnm": "TATA PROPERTIES",
+          "ttldocs": 1,
+          "txval": 149000.00,
+          "igst": 0.00,
+          "cgst": 13410.00,
+          "sgst": 13410.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "23JKKCR6270B1ZR",
+          "trdnm": "DUA ELECTRICALS",
+          "ttldocs": 1,
+          "txval": 635.50,
+          "igst": 0.00,
+          "cgst": 15.89,
+          "sgst": 15.89,
+          "cess": 0.00
+        },
+        {
+          "ctin": "23OOWCA0985Q1ZM",
+          "trdnm": "KRISH & SONS",
+          "ttldocs": 6,
+          "txval": 70844.94,
+          "igst": 0.00,
+          "cgst": 1756.43,
+          "sgst": 1756.43,
+          "cess": 0.00
+        },
+        {
+          "ctin": "23XTUGI1482F1ZI",
+          "trdnm": "SHREE SURA TRADERS",
+          "ttldocs": 1,
+          "txval": 21308.82,
+          "igst": 0.00,
+          "cgst": 1278.53,
+          "sgst": 1278.53,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27IGIGU5789J1ZP",
+          "trdnm": "SHREE JOHAL DISTRIBUTORS",
+          "ttldocs": 15,
+          "txval": 1140572.77,
+          "igst": 43923.75,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27LVDGO9372I1Z9",
+          "trdnm": "BAHRI PVT LTD",
+          "ttldocs": 7,
+          "txval": 413270.47,
+          "igst": 97990.53,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "38AINPR6804A1Z5",
+          "trdnm": "UPADHYAY DISTRIBUTORS",
+          "ttldocs": 4,
+          "txval": 351123.41,
+          "igst": 3079.68,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        }
+      ],
+      "cdnr": [
+        {
+          "ctin": "09LXGGQ9686C1Z2",
+          "trdnm": "KAUR BUTALA TRADERS",
+          "ttldocs": 1,
+          "txval": 40684.89,
+          "igst": 7323.28,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "11HIPHI3266F1ZQ",
+          "trdnm": "MUNSHI DISTRIBUTORS",
+          "ttldocs": 1,
+          "txval": 20764.68,
+          "igst": 1038.23,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "18QFDHA9678J1Z1",
+          "trdnm": "SINGHAL ENTERPRISES",
+          "ttldocs": 1,
+          "txval": 37962.52,
+          "igst": 6833.25,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "21WWEPC8919E1ZA",
+          "trdnm": "TOOR PACKAGING",
+          "ttldocs": 1,
+          "txval": 382.86,
+          "igst": 68.91,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "23FHJGM1097V1ZW",
+          "trdnm": "HALDER STEEL",
+          "ttldocs": 1,
+          "txval": 45195.13,
+          "igst": 0.00,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27LVDGO9372I1Z9",
+          "trdnm": "BAHRI PVT LTD",
+          "ttldocs": 1,
+          "txval": 35837.04,
+          "igst": 4300.44,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        }
+      ]
     }
   }
 }

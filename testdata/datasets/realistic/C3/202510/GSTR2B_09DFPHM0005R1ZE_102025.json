@@ -2942,6 +2942,232 @@
           ]
         }
       ]
+    },
+    "cpsumm": {
+      "b2b": [
+        {
+          "ctin": "03RCKJB3189R1Z2",
+          "trdnm": "PALLA & SONS",
+          "ttldocs": 10,
+          "txval": 820522.21,
+          "igst": 131760.59,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09CDMPJ6613L1Z2",
+          "trdnm": "RAJAGOPALAN PROPERTIES",
+          "ttldocs": 1,
+          "txval": 133000.00,
+          "igst": 0.00,
+          "cgst": 11970.00,
+          "sgst": 11970.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09EAUBN0597U1ZY",
+          "trdnm": "VERMA FACILITY SERVICES",
+          "ttldocs": 1,
+          "txval": 76000.00,
+          "igst": 0.00,
+          "cgst": 6840.00,
+          "sgst": 6840.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09FTKLV7092J1ZT",
+          "trdnm": "NAGAR CHEEMA STEEL",
+          "ttldocs": 4,
+          "txval": 391789.66,
+          "igst": 0.00,
+          "cgst": 15814.40,
+          "sgst": 15814.40,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09GTQLM2070O1Z1",
+          "trdnm": "CHOUDHRY HORA HARDWARE",
+          "ttldocs": 8,
+          "txval": 312651.39,
+          "igst": 0.00,
+          "cgst": 21565.06,
+          "sgst": 21565.06,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09IUMHR7214V1ZN",
+          "trdnm": "NAIR TEXTILES",
+          "ttldocs": 7,
+          "txval": 108154.30,
+          "igst": 0.00,
+          "cgst": 9253.50,
+          "sgst": 9253.50,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09LDNGV0226P1Z2",
+          "trdnm": "PALLA ROADWAYS",
+          "ttldocs": 2,
+          "txval": 317719.82,
+          "igst": 0.00,
+          "cgst": 7943.00,
+          "sgst": 7943.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09OQYJD7334O1ZV",
+          "trdnm": "SHREE THAMAN TRADERS",
+          "ttldocs": 3,
+          "txval": 789244.86,
+          "igst": 0.00,
+          "cgst": 48509.57,
+          "sgst": 48509.57,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09RRCBA1542G1ZN",
+          "trdnm": "KHOSLA PAPER MART",
+          "ttldocs": 45,
+          "txval": 3189872.94,
+          "igst": 0.00,
+          "cgst": 179894.20,
+          "sgst": 179894.20,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09UMKPP0953J1Z2",
+          "trdnm": "DAVE GOYAL INDUSTRIES",
+          "ttldocs": 2,
+          "txval": 170693.07,
+          "igst": 0.00,
+          "cgst": 15295.40,
+          "sgst": 15295.40,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09VBNFC0339W1ZX",
+          "trdnm": "KRISHNAMURTHY TATA CHEMICALS",
+          "ttldocs": 1,
+          "txval": 145504.70,
+          "igst": 0.00,
+          "cgst": 13095.42,
+          "sgst": 13095.42,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09VWJFP7743L1ZP",
+          "trdnm": "SHREE RAMAKRISHNAN TEXTILES",
+          "ttldocs": 4,
+          "txval": 672069.23,
+          "igst": 0.00,
+          "cgst": 60442.64,
+          "sgst": 60442.64,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09XCUTE0579O1ZX",
+          "trdnm": "AURORA TRADERS",
+          "ttldocs": 7,
+          "txval": 363468.84,
+          "igst": 0.00,
+          "cgst": 30505.33,
+          "sgst": 30505.33,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09ZVIHN0306R1ZX",
+          "trdnm": "BUCH ENTERPRISES",
+          "ttldocs": 5,
+          "txval": 304261.33,
+          "igst": 0.00,
+          "cgst": 25972.30,
+          "sgst": 25972.30,
+          "cess": 0.00
+        },
+        {
+          "ctin": "10RLBJN8797A1Z4",
+          "trdnm": "HOTEL DUGAR RESIDENCY",
+          "ttldocs": 2,
+          "txval": 2662.55,
+          "igst": 0.00,
+          "cgst": 66.56,
+          "sgst": 66.56,
+          "cess": 0.00
+        },
+        {
+          "ctin": "29GLKHL0754L1ZY",
+          "trdnm": "SHREE GANGULY TEXTILES",
+          "ttldocs": 1,
+          "txval": 6334.04,
+          "igst": 1140.13,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "30MGIBD4597K1ZR",
+          "trdnm": "MITTAL PACKAGING",
+          "ttldocs": 1,
+          "txval": 167735.62,
+          "igst": 30192.41,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "33FHGBI0904G1ZL",
+          "trdnm": "PAI TEXTILES",
+          "ttldocs": 10,
+          "txval": 271759.63,
+          "igst": 38544.10,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "38TBEGX9217Y1Z5",
+          "trdnm": "MANI PAPER MART",
+          "ttldocs": 3,
+          "txval": 258003.14,
+          "igst": 12721.98,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        }
+      ],
+      "cdnr": [
+        {
+          "ctin": "09FTKLV7092J1ZT",
+          "trdnm": "NAGAR CHEEMA STEEL",
+          "ttldocs": 1,
+          "txval": 824.93,
+          "igst": 0.00,
+          "cgst": 74.25,
+          "sgst": 74.25,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09RRCBA1542G1ZN",
+          "trdnm": "KHOSLA PAPER MART",
+          "ttldocs": 2,
+          "txval": 30666.17,
+          "igst": 0.00,
+          "cgst": 2759.96,
+          "sgst": 2759.96,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09XCUTE0579O1ZX",
+          "trdnm": "AURORA TRADERS",
+          "ttldocs": 1,
+          "txval": 1302.25,
+          "igst": 0.00,
+          "cgst": 117.20,
+          "sgst": 117.20,
+          "cess": 0.00
+        }
+      ]
     }
   }
 }

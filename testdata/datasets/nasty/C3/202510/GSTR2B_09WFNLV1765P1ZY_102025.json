@@ -2925,6 +2925,242 @@
           ]
         }
       ]
+    },
+    "cpsumm": {
+      "b2b": [
+        {
+          "ctin": "04ZHIAK7049N1Z3",
+          "trdnm": "AGRAWAL ROADWAYS",
+          "ttldocs": 2,
+          "txval": 5433.40,
+          "igst": 271.67,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "06TCPGJ5852B1ZN",
+          "trdnm": "THAKUR AGENCIES",
+          "ttldocs": 5,
+          "txval": 236505.80,
+          "igst": 42490.13,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09DPLPP5345Y1ZE",
+          "trdnm": "BARAL & SONS",
+          "ttldocs": 6,
+          "txval": 102587.30,
+          "igst": 0.00,
+          "cgst": 8810.56,
+          "sgst": 8810.56,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09DVRAY6519W1ZK",
+          "trdnm": "TALWAR TEXTILES",
+          "ttldocs": 5,
+          "txval": 363164.18,
+          "igst": 0.00,
+          "cgst": 33348.71,
+          "sgst": 33348.71,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09FZGBF8851N1ZD",
+          "trdnm": "GOSWAMI PHARMA",
+          "ttldocs": 6,
+          "txval": 1193863.60,
+          "igst": 0.00,
+          "cgst": 54504.14,
+          "sgst": 54504.14,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09ISGJQ4813W1ZS",
+          "trdnm": "PURI PAPER MART",
+          "ttldocs": 4,
+          "txval": 124989.60,
+          "igst": 0.00,
+          "cgst": 23696.66,
+          "sgst": 23696.66,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09KZFLZ3155V1Z1",
+          "trdnm": "SHREE VARTY CHEMICALS",
+          "ttldocs": 3,
+          "txval": 569675.92,
+          "igst": 0.00,
+          "cgst": 17708.41,
+          "sgst": 17708.41,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09MCUAJ8417V1ZR",
+          "trdnm": "KRISHNAMURTHY PROPERTIES",
+          "ttldocs": 1,
+          "txval": 84000.00,
+          "igst": 0.00,
+          "cgst": 7560.00,
+          "sgst": 7560.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09MGWTT0333Z1ZD",
+          "trdnm": "SUNDER TEXTILES",
+          "ttldocs": 5,
+          "txval": 692391.04,
+          "igst": 0.00,
+          "cgst": 61315.06,
+          "sgst": 61315.06,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09PHEGK2567J1Z6",
+          "trdnm": "SHREE HANS CHEMICALS",
+          "ttldocs": 11,
+          "txval": 1624679.51,
+          "igst": 0.00,
+          "cgst": 96007.87,
+          "sgst": 96007.87,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09VBSBE9312R1Z1",
+          "trdnm": "DOCTOR KAKAR PACKAGING",
+          "ttldocs": 3,
+          "txval": 155844.25,
+          "igst": 0.00,
+          "cgst": 12759.97,
+          "sgst": 12759.97,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09WAFFA7988J1Z5",
+          "trdnm": "ROY AGENCIES",
+          "ttldocs": 4,
+          "txval": 389219.67,
+          "igst": 0.00,
+          "cgst": 20545.40,
+          "sgst": 20545.40,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09WENTE5580V1ZK",
+          "trdnm": "SHREE GOUR LOGISTICS",
+          "ttldocs": 5,
+          "txval": 835528.16,
+          "igst": 0.00,
+          "cgst": 38595.01,
+          "sgst": 38595.01,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09YQVJU3591M1Z8",
+          "trdnm": "BALA FACILITY SERVICES",
+          "ttldocs": 1,
+          "txval": 44000.00,
+          "igst": 0.00,
+          "cgst": 3960.00,
+          "sgst": 3960.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09ZEBHB4036O1ZA",
+          "trdnm": "KULKARNI DISTRIBUTORS",
+          "ttldocs": 18,
+          "txval": 382514.47,
+          "igst": 0.00,
+          "cgst": 14322.41,
+          "sgst": 14322.41,
+          "cess": 0.00
+        },
+        {
+          "ctin": "14IGKHH9539M1Z3",
+          "trdnm": "BHATT BOBAL PAPER MART",
+          "ttldocs": 2,
+          "txval": 96940.55,
+          "igst": 4531.29,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "20JLJPM9725K1ZL",
+          "trdnm": "HOTEL WASON RESIDENCY",
+          "ttldocs": 5,
+          "txval": 148646.00,
+          "igst": 0.00,
+          "cgst": 3716.15,
+          "sgst": 3716.15,
+          "cess": 0.00
+        },
+        {
+          "ctin": "35AMFLB1228T1Z4",
+          "trdnm": "TELLA ENTERPRISES",
+          "ttldocs": 4,
+          "txval": 1034437.39,
+          "igst": 146904.91,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "35DUMCS9969N1ZW",
+          "trdnm": "BALA BHATNAGAR TEXTILES",
+          "ttldocs": 26,
+          "txval": 3021982.02,
+          "igst": 482379.24,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "35SGNFP4573B1ZD",
+          "trdnm": "DUBE TRADERS",
+          "ttldocs": 3,
+          "txval": 325426.50,
+          "igst": 51094.80,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        }
+      ],
+      "cdnr": [
+        {
+          "ctin": "06TCPGJ5852B1ZN",
+          "trdnm": "THAKUR AGENCIES",
+          "ttldocs": 1,
+          "txval": 228.07,
+          "igst": 41.05,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09ISGJQ4813W1ZS",
+          "trdnm": "PURI PAPER MART",
+          "ttldocs": 1,
+          "txval": 293.36,
+          "igst": 0.00,
+          "cgst": 26.40,
+          "sgst": 26.40,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09ZEBHB4036O1ZA",
+          "trdnm": "KULKARNI DISTRIBUTORS",
+          "ttldocs": 1,
+          "txval": 118.08,
+          "igst": 0.00,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        }
+      ]
     }
   }
 }

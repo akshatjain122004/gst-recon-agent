@@ -2035,6 +2035,162 @@
           ]
         }
       ]
+    },
+    "cpsumm": {
+      "b2b": [
+        {
+          "ctin": "05XVNBA7604G1ZZ",
+          "trdnm": "HOTEL MANI RESIDENCY",
+          "ttldocs": 2,
+          "txval": 424112.73,
+          "igst": 0.00,
+          "cgst": 10602.82,
+          "sgst": 10602.82,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09ZGXPR7316E1Z3",
+          "trdnm": "NARASIMHAN HARDWARE",
+          "ttldocs": 5,
+          "txval": 616373.27,
+          "igst": 22323.85,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27DUTHV5383V1Z9",
+          "trdnm": "KALA ROADWAYS",
+          "ttldocs": 2,
+          "txval": 334419.10,
+          "igst": 0.00,
+          "cgst": 8360.48,
+          "sgst": 8360.48,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27EBNGF4551C1ZA",
+          "trdnm": "SUNDER PAPER MART",
+          "ttldocs": 24,
+          "txval": 1631292.60,
+          "igst": 0.00,
+          "cgst": 122305.48,
+          "sgst": 122305.48,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27IVKHC4590E1ZU",
+          "trdnm": "SARMA ELECTRICALS",
+          "ttldocs": 2,
+          "txval": 11938.34,
+          "igst": 0.00,
+          "cgst": 542.54,
+          "sgst": 542.54,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27JFWJQ0098C1Z4",
+          "trdnm": "KALA PHARMA",
+          "ttldocs": 16,
+          "txval": 1341590.41,
+          "igst": 0.00,
+          "cgst": 88575.72,
+          "sgst": 88575.72,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27JPWHZ3480K1ZY",
+          "trdnm": "PARMER PROPERTIES",
+          "ttldocs": 1,
+          "txval": 37000.00,
+          "igst": 0.00,
+          "cgst": 3330.00,
+          "sgst": 3330.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27KXOGO0846I1ZA",
+          "trdnm": "SAXENA ENTERPRISES",
+          "ttldocs": 5,
+          "txval": 803742.49,
+          "igst": 0.00,
+          "cgst": 21936.02,
+          "sgst": 21936.02,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27RKJJV4934X1ZL",
+          "trdnm": "DYAL CHAKRABARTI ENTERPRISES",
+          "ttldocs": 5,
+          "txval": 21396.68,
+          "igst": 0.00,
+          "cgst": 1693.02,
+          "sgst": 1693.02,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27RSRHK5479A1ZE",
+          "trdnm": "KUMER ENTERPRISES",
+          "ttldocs": 4,
+          "txval": 156732.50,
+          "igst": 0.00,
+          "cgst": 12865.12,
+          "sgst": 12865.12,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27UFAAA6480T1Z9",
+          "trdnm": "SHREE BOBAL CHEMICALS",
+          "ttldocs": 5,
+          "txval": 812545.73,
+          "igst": 0.00,
+          "cgst": 69108.66,
+          "sgst": 69108.66,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27YRLLG7729Z1ZY",
+          "trdnm": "BAVA FACILITY SERVICES",
+          "ttldocs": 1,
+          "txval": 125000.00,
+          "igst": 0.00,
+          "cgst": 11250.00,
+          "sgst": 11250.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "37GEVFD2390K1ZF",
+          "trdnm": "HANS DISTRIBUTORS",
+          "ttldocs": 3,
+          "txval": 571941.95,
+          "igst": 90950.69,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        }
+      ],
+      "cdnr": [
+        {
+          "ctin": "27IVKHC4590E1ZU",
+          "trdnm": "SARMA ELECTRICALS",
+          "ttldocs": 1,
+          "txval": 20741.70,
+          "igst": 0.00,
+          "cgst": 518.54,
+          "sgst": 518.54,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27JFWJQ0098C1Z4",
+          "trdnm": "KALA PHARMA",
+          "ttldocs": 1,
+          "txval": 505.27,
+          "igst": 0.00,
+          "cgst": 45.47,
+          "sgst": 45.47,
+          "cess": 0.00
+        }
+      ]
     }
   }
 }

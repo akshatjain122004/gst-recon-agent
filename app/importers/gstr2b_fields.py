@@ -55,6 +55,12 @@ IRN: Final = "irn"
 IRN_DATE: Final = "irngendate"
 ITEMS: Final = "items"
 
+# Counterparty summary: per section, one entry per supplier with that supplier's totals.
+# Used to check that the rows we read add up to the file's own totals.
+SUMMARY: Final = "cpsumm"  # sibling of docdata, under data
+SUMMARY_TOTAL_DOCS: Final = "ttldocs"
+# The amount keys inside a summary entry are the item-level ones: txval, igst, cgst, sgst, cess.
+
 # Item level
 ITEM_NUMBER: Final = "num"
 RATE: Final = "rt"
@@ -69,6 +75,7 @@ NO: Final = "N"
 DOC_TYPE_REGULAR: Final = "R"
 NOTE_TYPE_CREDIT: Final = "C"
 NOTE_TYPE_DEBIT: Final = "D"
+ITC_FLAG_VALUES: Final = (YES, NO)  # anything else is flagged and treated as "not available"
 SUPPLY_TYPE_REGULAR: Final = "R"
 SOURCE_E_INVOICE: Final = "e-Invoice"
 
