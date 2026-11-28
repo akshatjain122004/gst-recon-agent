@@ -99,52 +99,91 @@ ITC_REASONS: Final[dict[str, dict[str, str]]] = {
 }
 
 # ---- Excel ----------------------------------------------------------------------------
-# Portal Excel: one sheet per section, two header rows (group + column), data below.
+# Portal Excel: a "Read me" sheet, then one sheet per section with title rows, a group
+# header row and a column header row, then one row per rate line of each document
+# (document fields repeat on every line). The parser finds the header row by its text, so
+# the row numbers below are only what the synthetic writer uses.
 
+XLSX_SHEET_README: Final = "Read me"
+XLSX_README_GSTIN: Final = "GSTIN"  # label cell; the value is in the next column
+XLSX_README_PERIOD: Final = "Tax period"  # MMYYYY
 XLSX_SHEET_B2B: Final = "B2B"
 XLSX_SHEET_B2BA: Final = "B2BA"
 XLSX_SHEET_CDNR: Final = "B2B-CDNR"
 XLSX_HEADER_ROWS: Final = (5, 6)  # 1-based: group header, column header
 XLSX_FIRST_DATA_ROW: Final = 7
 XLSX_DATE_FORMAT: Final = "%d/%m/%Y"
+XLSX_YES: Final = "Yes"
+XLSX_NO: Final = "No"
+
+# Column headers
+XLSX_COL_SUPPLIER_GSTIN: Final = "GSTIN of supplier"
+XLSX_COL_TRADE_NAME: Final = "Trade/Legal name"
+XLSX_COL_INVOICE_NUMBER: Final = "Invoice number"
+XLSX_COL_INVOICE_TYPE: Final = "Invoice type"
+XLSX_COL_INVOICE_DATE: Final = "Invoice Date"
+XLSX_COL_INVOICE_VALUE: Final = "Invoice Value(₹)"
+XLSX_COL_PLACE_OF_SUPPLY: Final = "Place of supply"  # state name
+XLSX_COL_REVERSE_CHARGE: Final = "Supply Attract Reverse Charge"
+XLSX_COL_RATE: Final = "Rate(%)"
+XLSX_COL_TAXABLE_VALUE: Final = "Taxable Value (₹)"
+XLSX_COL_IGST: Final = "Integrated Tax(₹)"
+XLSX_COL_CGST: Final = "Central Tax(₹)"
+XLSX_COL_SGST: Final = "State/UT Tax(₹)"
+XLSX_COL_CESS: Final = "Cess(₹)"
+XLSX_COL_SUPPLIER_PERIOD: Final = "GSTR-1/IFF/GSTR-5 Period"  # MMYYYY
+XLSX_COL_SUPPLIER_FILING_DATE: Final = "GSTR-1/IFF/GSTR-5 Filing Date"
+XLSX_COL_ITC_AVAILABLE: Final = "ITC Availability"
+XLSX_COL_ITC_REASON: Final = "Reason"  # portal wording, see ITC_REASONS[...]["portal"]
+XLSX_COL_DIFF_PERCENT: Final = "Applicable % of Tax Rate"  # blank = 100
+XLSX_COL_SOURCE: Final = "Source"
+XLSX_COL_IRN: Final = "IRN"
+XLSX_COL_IRN_DATE: Final = "IRN Date"
+XLSX_COL_ORIGINAL_NUMBER: Final = "Original Invoice number"
+XLSX_COL_ORIGINAL_DATE: Final = "Original Invoice Date"
+XLSX_COL_NOTE_NUMBER: Final = "Note number"
+XLSX_COL_NOTE_TYPE: Final = "Note type"
+XLSX_COL_NOTE_SUPPLY_TYPE: Final = "Note Supply type"
+XLSX_COL_NOTE_DATE: Final = "Note date"
+XLSX_COL_NOTE_VALUE: Final = "Note Value (₹)"
 
 # (column header, group header) in sheet order; a blank group means "same as left".
 XLSX_B2B_COLUMNS: Final = (
-    ("GSTIN of supplier", ""),
-    ("Trade/Legal name", ""),
-    ("Invoice number", "Invoice details"),
-    ("Invoice type", "Invoice details"),
-    ("Invoice Date", "Invoice details"),
-    ("Invoice Value(₹)", "Invoice details"),
-    ("Place of supply", ""),
-    ("Supply Attract Reverse Charge", ""),
-    ("Rate(%)", ""),
-    ("Taxable Value (₹)", ""),
-    ("Integrated Tax(₹)", "Tax Amount"),
-    ("Central Tax(₹)", "Tax Amount"),
-    ("State/UT Tax(₹)", "Tax Amount"),
-    ("Cess(₹)", "Tax Amount"),
-    ("GSTR-1/IFF/GSTR-5 Period", ""),
-    ("GSTR-1/IFF/GSTR-5 Filing Date", ""),
-    ("ITC Availability", ""),
-    ("Reason", ""),
-    ("Applicable % of Tax Rate", ""),
-    ("Source", ""),
-    ("IRN", ""),
-    ("IRN Date", ""),
+    (XLSX_COL_SUPPLIER_GSTIN, ""),
+    (XLSX_COL_TRADE_NAME, ""),
+    (XLSX_COL_INVOICE_NUMBER, "Invoice details"),
+    (XLSX_COL_INVOICE_TYPE, "Invoice details"),
+    (XLSX_COL_INVOICE_DATE, "Invoice details"),
+    (XLSX_COL_INVOICE_VALUE, "Invoice details"),
+    (XLSX_COL_PLACE_OF_SUPPLY, ""),
+    (XLSX_COL_REVERSE_CHARGE, ""),
+    (XLSX_COL_RATE, ""),
+    (XLSX_COL_TAXABLE_VALUE, ""),
+    (XLSX_COL_IGST, "Tax Amount"),
+    (XLSX_COL_CGST, "Tax Amount"),
+    (XLSX_COL_SGST, "Tax Amount"),
+    (XLSX_COL_CESS, "Tax Amount"),
+    (XLSX_COL_SUPPLIER_PERIOD, ""),
+    (XLSX_COL_SUPPLIER_FILING_DATE, ""),
+    (XLSX_COL_ITC_AVAILABLE, ""),
+    (XLSX_COL_ITC_REASON, ""),
+    (XLSX_COL_DIFF_PERCENT, ""),
+    (XLSX_COL_SOURCE, ""),
+    (XLSX_COL_IRN, ""),
+    (XLSX_COL_IRN_DATE, ""),
 )
 XLSX_B2BA_EXTRA_COLUMNS: Final = (
-    ("Original Invoice number", "Original details"),
-    ("Original Invoice Date", "Original details"),
+    (XLSX_COL_ORIGINAL_NUMBER, "Original details"),
+    (XLSX_COL_ORIGINAL_DATE, "Original details"),
 )
 XLSX_CDNR_COLUMNS: Final = (
-    ("GSTIN of supplier", ""),
-    ("Trade/Legal name", ""),
-    ("Note number", "Credit note/Debit note details"),
-    ("Note type", "Credit note/Debit note details"),
-    ("Note Supply type", "Credit note/Debit note details"),
-    ("Note date", "Credit note/Debit note details"),
-    ("Note Value (₹)", "Credit note/Debit note details"),
+    (XLSX_COL_SUPPLIER_GSTIN, ""),
+    (XLSX_COL_TRADE_NAME, ""),
+    (XLSX_COL_NOTE_NUMBER, "Credit note/Debit note details"),
+    (XLSX_COL_NOTE_TYPE, "Credit note/Debit note details"),
+    (XLSX_COL_NOTE_SUPPLY_TYPE, "Credit note/Debit note details"),
+    (XLSX_COL_NOTE_DATE, "Credit note/Debit note details"),
+    (XLSX_COL_NOTE_VALUE, "Credit note/Debit note details"),
     *XLSX_B2B_COLUMNS[6:],
 )
 XLSX_NOTE_TYPE_LABELS: Final = {NOTE_TYPE_CREDIT: "Credit Note", NOTE_TYPE_DEBIT: "Debit Note"}

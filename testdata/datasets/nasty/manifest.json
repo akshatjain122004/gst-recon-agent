@@ -73,19 +73,19 @@
     },
     {
       "key": "C3",
-      "name": "Shree Deshmukh Auto Parts",
-      "gstin": "09WFNLV1765P1ZY",
+      "name": "Deshmukh Auto Parts",
+      "gstin": "09XHOLJ5168U1ZP",
       "files": {
         "202509": {
-          "gstr2b_json": "C3/202509/GSTR2B_09WFNLV1765P1ZY_092025.json",
-          "gstr2b_xlsx": "C3/202509/GSTR2B_09WFNLV1765P1ZY_092025.xlsx",
+          "gstr2b_json": "C3/202509/GSTR2B_09XHOLJ5168U1ZP_092025.json",
+          "gstr2b_xlsx": "C3/202509/GSTR2B_09XHOLJ5168U1ZP_092025.xlsx",
           "books": "C3/202509/purchase_sheet_C3_092025.xlsx",
           "books_style": "client_sheet",
           "books_header_variant": "1"
         },
         "202510": {
-          "gstr2b_json": "C3/202510/GSTR2B_09WFNLV1765P1ZY_102025.json",
-          "gstr2b_xlsx": "C3/202510/GSTR2B_09WFNLV1765P1ZY_102025.xlsx",
+          "gstr2b_json": "C3/202510/GSTR2B_09XHOLJ5168U1ZP_102025.json",
+          "gstr2b_xlsx": "C3/202510/GSTR2B_09XHOLJ5168U1ZP_102025.xlsx",
           "books": "C3/202510/purchase_sheet_C3_102025.xlsx",
           "books_style": "client_sheet",
           "books_header_variant": "1"
@@ -94,7 +94,7 @@
     },
     {
       "key": "C4",
-      "name": "Seshadri Retail Pvt Ltd",
+      "name": "Varty Retail Pvt Ltd",
       "gstin": "08GOZFK0612T1ZH",
       "files": {
         "202509": {
@@ -115,7 +115,7 @@
     },
     {
       "key": "C5",
-      "name": "Keer Auto Parts",
+      "name": "Nayak Auto Parts",
       "gstin": "23ITHTJ5291E1ZD",
       "files": {
         "202509": {
