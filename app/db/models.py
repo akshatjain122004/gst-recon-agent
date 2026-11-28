@@ -160,6 +160,38 @@ class ImportBatch(Base):
     created_at: Mapped[datetime] = _created_at()
 
 
+class ColumnMapping(Base):
+    """A user-confirmed purchase register column mapping, per client and header layout.
+
+    `columns` maps field -> normalised header (see app.importers.purchase_fields). Next
+    month's upload with the same headers (same `signature`) maps without asking again.
+    """
+
+    __tablename__ = "column_mappings"
+    __table_args__ = (
+        UniqueConstraint("firm_id", "id"),
+        UniqueConstraint("firm_id", "client_id", "signature"),
+        _firm_fk(["client_id"], "clients"),
+        _firm_fk(["confirmed_by"], "users"),
+        CheckConstraint("signature ~ '^[0-9a-f]{64}$'", name="signature_hex"),
+        CheckConstraint("date_order IN ('dmy', 'mdy')", name="date_order_valid"),
+    )
+
+    id: Mapped[uuid.UUID] = _uuid_pk()
+    firm_id: Mapped[uuid.UUID] = _firm_id()
+    client_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), nullable=False)
+    signature: Mapped[str] = mapped_column(String(64), nullable=False)
+    headers: Mapped[list[str]] = mapped_column(JSONB, nullable=False)  # as seen, for display
+    columns: Mapped[dict[str, str]] = mapped_column(JSONB, nullable=False)
+    ignored: Mapped[list[str]] = mapped_column(JSONB, nullable=False)
+    date_order: Mapped[str] = mapped_column(String(3), nullable=False)
+    confirmed_by: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True))
+    confirmed_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+    created_at: Mapped[datetime] = _created_at()
+
+
 def _invoice_table_args(table: str) -> tuple[Any, ...]:
     return (
         UniqueConstraint("firm_id", "id"),
@@ -334,4 +366,5 @@ RLS_TABLES: tuple[str, ...] = (
     "gstr2b_invoices",
     "match_results",
     "audit_log",
+    "column_mappings",
 )

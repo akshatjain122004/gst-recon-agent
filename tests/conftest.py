@@ -180,6 +180,18 @@ def seed_firm(engine: Engine, name: str, email: str, state: str) -> SeededFirm:
             )
         )
         conn.execute(
+            insert(m.ColumnMapping).values(
+                firm_id=firm_id,
+                client_id=client_id,
+                signature="a" * 64,
+                headers=["Bill No", "GSTIN"],
+                columns={"invoice_number": "billno", "supplier_gstin": "gstin"},
+                ignored=[],
+                date_order="dmy",
+                confirmed_by=user_id,
+            )
+        )
+        conn.execute(
             insert(m.AuditLog).values(
                 firm_id=firm_id,
                 user_id=user_id,
