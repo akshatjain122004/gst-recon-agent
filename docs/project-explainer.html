@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GST Reconciliation Agent</title>
+<meta name="description" content="What the GST Reconciliation Agent is, the problem it solves for CA firms, how it works, and how it is being built.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface-2:#f0ede5; --ink:#1d1f24; --ink-2:#4a4e57; --ink-3:#767b85;
+  --line:#e2ddd1; --accent:#0f5c56; --accent-2:#e6f1ef; --accent-ink:#ffffff;
+  --ok:#1f7a4a; --ok-bg:#e4f3ea; --warn:#9a6200; --warn-bg:#fbf0d9; --bad:#b3261e; --bad-bg:#fbe5e3;
+  --info:#2457a6; --info-bg:#e5edf9; --muted-bg:#eeece6;
+  --shadow:0 1px 2px rgba(20,20,20,.05),0 4px 16px rgba(20,20,20,.05);
+  --radius:14px; --mono:"JetBrains Mono",ui-monospace,monospace; --sans:"Inter",system-ui,sans-serif; --serif:"Fraunces",Georgia,serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121417; --surface:#1a1d21; --surface-2:#22262b; --ink:#ecebe6; --ink-2:#b9bbc0; --ink-3:#8c9098;
+    --line:#2f343a; --accent:#5cc2b6; --accent-2:#1b3331; --accent-ink:#0d1716;
+    --ok:#6fd39a; --ok-bg:#16301f; --warn:#f0bf5c; --warn-bg:#352a12; --bad:#f2877f; --bad-bg:#3a1b19;
+    --info:#8fb4f2; --info-bg:#18253a; --muted-bg:#24282d; --shadow:0 1px 2px rgba(0,0,0,.3);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121417; --surface:#1a1d21; --surface-2:#22262b; --ink:#ecebe6; --ink-2:#b9bbc0; --ink-3:#8c9098;
+  --line:#2f343a; --accent:#5cc2b6; --accent-2:#1b3331; --accent-ink:#0d1716;
+  --ok:#6fd39a; --ok-bg:#16301f; --warn:#f0bf5c; --warn-bg:#352a12; --bad:#f2877f; --bad-bg:#3a1b19;
+  --info:#8fb4f2; --info-bg:#18253a; --muted-bg:#24282d; --shadow:0 1px 2px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:var(--serif);font-weight:650;line-height:1.2;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,5vw,3.2rem)}
+h2{font-size:clamp(1.5rem,3.2vw,2.1rem)}
+h3{font-size:1.15rem;font-family:var(--sans);font-weight:650;letter-spacing:0}
+p{margin:0 0 1em;color:var(--ink-2)}
+code,.mono{font-family:var(--mono);font-size:.88em}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:12px;height:58px}
+.brand{font-weight:700;font-size:.95rem;white-space:nowrap}
+.nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{font-size:.85rem;color:var(--ink-2);text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap}
+.nav a:hover{background:var(--surface-2);color:var(--ink)}
+.aud{display:flex;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px;flex-shrink:0}
+.aud button{border:0;background:transparent;color:var(--ink-2);font:600 .8rem var(--sans);padding:6px 12px;border-radius:999px;cursor:pointer}
+.aud button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+@media (max-width:720px){.nav{display:none}.brand{flex:1}}
+
+/* audience switching */
+body.simple [data-aud="tech"]{display:none!important}
+body.tech [data-aud="simple"]{display:none!important}
+
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+.lead{font-size:1.15rem;max-width:720px}
+
+/* hero */
+.hero{padding:80px 0 64px}
+.hero p.lead{font-size:1.25rem}
+.hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--accent-2);color:var(--accent)}
+.hero-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.flow-mini{display:flex;flex-direction:column;gap:10px}
+.flow-mini div{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font-size:.92rem}
+.flow-mini b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-size:.8rem;flex-shrink:0}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:600 .92rem var(--sans);padding:10px 16px;border-radius:10px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+
+/* cards */
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:860px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.g2,.g3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.card p:last-child{margin-bottom:0}
+.card .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--accent-2);color:var(--accent);font-weight:700;margin-bottom:12px}
+
+/* problem story */
+.story{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+@media (max-width:860px){.story{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.story{grid-template-columns:1fr}}
+.story .card{padding:16px}
+.story .num{font-family:var(--serif);font-size:1.6rem;color:var(--accent);line-height:1}
+.field-note{display:grid;grid-template-columns:1fr 1.1fr;gap:24px;margin-top:28px;align-items:stretch}
+@media (max-width:820px){.field-note{grid-template-columns:1fr}}
+.quote{border-left:4px solid var(--warn);background:var(--warn-bg);border-radius:10px;padding:16px 18px}
+.quote p{color:var(--ink);margin:0 0 .6em}
+.quote small{color:var(--ink-3)}
+.vl{font-family:var(--mono);font-size:.82rem;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:12px;overflow-x:auto;white-space:nowrap}
+.vl .x{color:var(--bad)} .vl .y{color:var(--ok)}
+.tc-out{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.tc-out div{border-radius:10px;padding:12px;font-size:.86rem;background:var(--surface-2)}
+.tc-out strong{display:block;font-family:var(--mono);font-size:1.25rem;color:var(--ink)}
+.tc-out .bad strong{color:var(--bad)}
+
+/* ITC calculator */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch;margin-top:28px}
+@media (max-width:760px){.calc{grid-template-columns:1fr}}
+.field{margin-bottom:18px}
+.field label{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 14px;border-radius:8px;font:600 .88rem var(--sans);cursor:pointer}
+.seg button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-2);color:var(--accent)}
+.bill{font-family:var(--mono);font-size:.9rem}
+.bill .row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line)}
+.bill .row.total{font-weight:600;border-bottom:0}
+.outcome{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.outcome div{border-radius:10px;padding:12px;font-size:.88rem}
+.outcome .good{background:var(--ok-bg);color:var(--ok)}
+.outcome .bad{background:var(--bad-bg);color:var(--bad)}
+.outcome strong{display:block;font-size:1.2rem;font-family:var(--mono)}
+
+/* pipeline */
+.steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:28px 0 16px}
+@media (max-width:860px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:480px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.step{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 10px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);transition:border-color .15s}
+.step small{display:block;color:var(--ink-3);font-size:.72rem;font-weight:600;letter-spacing:.05em}
+.step span{font-weight:650;font-size:.93rem}
+.step[aria-selected="true"]{border-color:var(--accent);background:var(--accent-2)}
+.step-detail{min-height:170px}
+.step-detail .phase-tag{font-size:.78rem;color:var(--ink-3)}
+.ai-tag{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:6px;margin-left:6px;vertical-align:middle}
+.ai-tag.yes{background:var(--info-bg);color:var(--info)}
+.ai-tag.no{background:var(--ok-bg);color:var(--ok)}
+
+/* demo */
+.demo-ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:24px 0 14px}
+.progress{display:flex;gap:6px;flex-wrap:wrap}
+.progress span{font-size:.78rem;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--muted-bg);color:var(--ink-3)}
+.progress span.on{background:var(--accent);color:var(--accent-ink)}
+.progress span.done{background:var(--accent-2);color:var(--accent)}
+.narr{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:14px 16px;margin-bottom:16px}
+.narr p{margin:0}
+.tables{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:900px){.tables{grid-template-columns:1fr}}
+.tbl-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.tbl-head{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.tbl-head h3{margin:0;font-size:.98rem}
+.tbl-head small{color:var(--ink-3);font-size:.78rem}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.84rem}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:top}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3);font-weight:600;background:var(--surface-2)}
+td.amt{text-align:right;font-family:var(--mono)}
+tr{transition:background .3s}
+tr.hl{background:var(--accent-2)}
+.inv{font-family:var(--mono)}
+.key{display:block;font-family:var(--mono);font-size:.72rem;color:var(--accent);margin-top:2px}
+.gst{font-family:var(--mono);font-size:.72rem;color:var(--ink-3);display:block}
+.badge{display:inline-block;font-size:.72rem;font-weight:650;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.b-ok{background:var(--ok-bg);color:var(--ok)}
+.b-warn{background:var(--warn-bg);color:var(--warn)}
+.b-bad{background:var(--bad-bg);color:var(--bad)}
+.b-info{background:var(--info-bg);color:var(--info)}
+.b-mut{background:var(--muted-bg);color:var(--ink-3)}
+.pairid{font-family:var(--mono);font-size:.7rem;color:var(--ink-3)}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+@media (max-width:760px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sum .card{padding:14px}
+.sum small{display:block;font-size:.76rem;color:var(--ink-3);font-weight:600}
+.sum strong{font-family:var(--mono);font-size:1.15rem}
+.sum .ok strong{color:var(--ok)} .sum .bad strong{color:var(--bad)} .sum .warn strong{color:var(--warn)} .sum .info strong{color:var(--info)}
+.hidden{display:none!important}
+
+/* statuses */
+.status-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+@media (max-width:700px){.status-list{grid-template-columns:1fr}}
+.status{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.status .badge{grid-row:span 2;align-self:start}
+.status b{font-size:.93rem}
+.status p{margin:0;font-size:.88rem}
+
+/* architecture */
+.arch{display:flex;flex-direction:column;gap:10px;margin-top:28px}
+.layer{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:stretch}
+@media (max-width:640px){.layer{grid-template-columns:1fr}}
+.layer > .lname{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);padding-top:12px}
+.boxes{display:flex;flex-wrap:wrap;gap:8px}
+.box{flex:1 1 150px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
+.box b{display:block;font-size:.9rem}
+.box small{color:var(--ink-3);font-size:.76rem}
+.box[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-2)}
+.box.ext{border-style:dashed}
+.arrow{text-align:center;color:var(--ink-3);font-size:.8rem;line-height:1}
+.arch-detail{margin-top:16px}
+
+/* rules */
+.rule{border-left:4px solid var(--accent)}
+.rule h3{margin-bottom:.4em}
+
+/* roadmap */
+.road{margin-top:28px;display:flex;flex-direction:column;gap:8px}
+.road details{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.road summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:54px 1fr auto;gap:12px;align-items:center;padding:12px 16px}
+.road summary::-webkit-details-marker{display:none}
+.road .ph{font-family:var(--mono);font-weight:600;color:var(--accent);font-size:.9rem}
+.road .wk{font-size:.78rem;color:var(--ink-3);white-space:nowrap}
+.road .tag{font-size:.7rem;font-weight:700;padding:2px 7px;border-radius:6px;margin-left:6px}
+.road .tag.mvp{background:var(--accent);color:var(--accent-ink)}
+.road .tag.opt{background:var(--muted-bg);color:var(--ink-3)}
+.road .body{padding:0 16px 16px 82px;font-size:.92rem}
+@media (max-width:600px){.road .body{padding:0 16px 16px}.road summary{grid-template-columns:44px 1fr}.road .wk{display:none}}
+.road .body ul{margin:.4em 0 .8em;padding-left:1.1em;color:var(--ink-2)}
+.road .done{background:var(--ok-bg);color:var(--ok);border-radius:8px;padding:8px 12px;font-size:.88rem}
+.road details[open]{border-color:var(--accent)}
+.timeline{display:flex;height:12px;border-radius:999px;overflow:hidden;margin-top:20px;background:var(--muted-bg)}
+.timeline div{height:100%}
+.tl-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--ink-3);margin-top:8px}
+.tl-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* stack */
+.stack td:first-child{font-weight:600;color:var(--ink)}
+.stack td{white-space:normal}
+
+/* glossary */
+.search{width:100%;max-width:420px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;margin:20px 0}
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.gloss{grid-template-columns:1fr}}
+.gloss div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.gloss b{display:block}
+.gloss p{margin:0;font-size:.88rem}
+
+footer{padding:40px 0 60px;color:var(--ink-3);font-size:.85rem}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body class="simple">
+
+<header class="bar">
+  <div class="wrap">
+    <div class="brand">GST Reconciliation Agent</div>
+    <nav class="nav" aria-label="Sections">
+      <a href="#problem">Problem</a><a href="#itc">Why it matters</a><a href="#how">How it works</a><a href="#demo">Live demo</a><a href="#trust">Safety</a><a href="#arch">Architecture</a><a href="#build">Build plan</a><a href="#glossary">Glossary</a>
+    </nav>
+    <div class="aud" role="group" aria-label="Explanation level">
+      <button type="button" data-set="simple" aria-pressed="true">Simple</button>
+      <button type="button" data-set="tech" aria-pressed="false">Technical</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill">For small CA firms in India</span>
+      <h1 style="margin-top:16px">Every purchase bill checked against GSTR-2B. Staff only see the problems.</h1>
+      <p class="lead" data-aud="simple">Each month, CA firms check every purchase bill a client recorded against the list the government says suppliers reported. If something doesn't match, the client can lose tax credit. Today this is done by hand in Excel. This tool does the checking and flags only what needs a human.</p>
+      <p class="lead" data-aud="tech">A multi-tenant FastAPI + Postgres app that ingests GSTR-2B (JSON/Excel) and Tally purchase registers, runs a deterministic multi-pass matching engine (normalise → exact → fuzzy → one-to-one assignment → classify), and gives staff an exception-review UI. LLMs handle only messy inputs (bill photos, wording, explanations) and never decide money or match status.</p>
+      <div class="btn-row">
+        <a class="btn" href="#demo">Try the live demo</a>
+        <a class="btn ghost" href="#problem">Start with the problem</a>
+      </div>
+      <p style="margin-top:14px;font-size:.85rem;color:var(--ink-3)">Use the <b>Simple / Technical</b> switch at the top right to change how deep the explanations go.</p>
+    </div>
+    <div class="hero-card" aria-label="What the product does">
+      <div class="flow-mini">
+        <div><b>1</b>Collect bills (upload, PDF, WhatsApp photo)</div>
+        <div><b>2</b>Match books against GSTR-2B</div>
+        <div><b>3</b>Flag every mismatch for review</div>
+        <div><b>4</b>Draft follow-ups to suppliers who didn't file</div>
+        <div><b>5</b>Export clean data to Tally</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="wrap">
+    <div class="eyebrow">The problem</div>
+    <h2>Month-end at a small CA firm</h2>
+    <div data-aud="simple">
+      <p class="lead">A business buys goods from suppliers and pays GST on every bill. It can get that GST back as a credit (called <b>ITC</b>), but only if each supplier has reported the same bill to the government. The government's list of what suppliers reported is called <b>GSTR-2B</b>.</p>
+      <p class="lead">So every month, someone at the CA firm puts the client's own list of bills next to GSTR-2B and checks them one by one. The two lists rarely match exactly: invoice numbers are typed differently, amounts are off by a rupee, some suppliers forgot to file.</p>
+    </div>
+    <div data-aud="tech">
+      <p class="lead">Two record sets need joining with no shared key. The client's purchase register (Tally export, free-form headers, human-typed invoice numbers) and GSTR-2B (portal JSON/Excel, supplier-reported). The natural key <code>(supplier GSTIN, invoice no.)</code> is noisy on both sides: format variance (<code>INV/24-25/0045</code> vs <code>45</code>), ±₹1 rounding, transposed GSTINs, late filing across periods, duplicates, and wrong tax heads.</p>
+      <p class="lead">The cost of errors is asymmetric. A missed match creates review work. A <b>false match</b> makes a client claim credit they're not entitled to, which means interest and penalties. So the system is designed around precision first: zero false matches is a hard CI gate.</p>
+    </div>
+    <div class="story">
+      <div class="card"><div class="num">Clients</div><p>A firm may handle dozens of client businesses, each filing every month.</p></div>
+      <div class="card"><div class="num">Bills</div><p>Each client can have hundreds of purchase bills per month to tick off.</p></div>
+      <div class="card"><div class="num">Deadline</div><p>All of it must be done before the monthly GSTR-3B return is due.</p></div>
+      <div class="card"><div class="num">Risk</div><p>One wrong "matched" means the client claims credit it can't keep.</p></div>
+    </div>
+    <div class="field-note">
+      <div class="quote">
+        <div class="eyebrow" style="color:var(--warn)">What we heard from a real firm</div>
+        <p><b>"We put the client's Excel and the GSTR-2B Excel side by side and match them with VLOOKUP. Checking 30 entries takes about 30 minutes."</b></p>
+        <small>Staff member at an accountant firm, Phase −1 interview 1 (paraphrased). No reconciliation software in use.</small>
+        <p data-aud="simple" style="margin-top:12px;color:var(--ink-2);font-size:.92rem">That's about <b>one minute per bill</b>. VLOOKUP only finds a match when the invoice number is typed <em>exactly</em> the same in both files, so every small difference has to be checked by eye:</p>
+        <p data-aud="tech" style="margin-top:12px;color:var(--ink-2);font-size:.92rem">≈ 1 min/invoice. VLOOKUP is an exact-key join, so every format variance, ±₹1 rounding and GSTIN typo falls through to manual review. That residue is exactly what the normaliser, tolerance and fuzzy passes are built to absorb:</p>
+        <div class="vl">VLOOKUP("INV/24-25/0045", 2B, …) → <span class="x">#N/A</span> &nbsp;(2B says "45")<br>Our engine: INV/24-25/0045 ≈ 45 → <span class="y">matched</span></div>
+      </div>
+      <div class="card">
+        <h3>What that adds up to across a firm</h3>
+        <div class="field">
+          <label for="tcC">Clients: <span id="tcCl" class="mono"></span></label>
+          <input id="tcC" type="range" min="5" max="150" step="5" value="30">
+        </div>
+        <div class="field">
+          <label for="tcI">Purchase bills per client per month: <span id="tcIl" class="mono"></span></label>
+          <input id="tcI" type="range" min="20" max="500" step="10" value="100">
+        </div>
+        <div class="tc-out">
+          <div class="bad">Manual checking today<strong id="tcM"></strong>staff-hours a month at ~1 min/bill</div>
+          <div>Bills a person still looks at<strong id="tcR"></strong>if ~15% are exceptions (assumption)</div>
+        </div>
+        <p style="margin:12px 0 0;font-size:.82rem;color:var(--ink-3)">Based on one interview. Real client counts, bill volumes and time saved will be measured at the MVP gate and in the pilot.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ITC -->
+<section id="itc">
+  <div class="wrap">
+    <div class="eyebrow">Why it matters</div>
+    <h2>What's at stake on a single bill</h2>
+    <p class="lead">Move the slider. This is the tax credit the client can claim if the supplier reported the bill, and lose if they didn't.</p>
+    <div class="calc">
+      <div class="card">
+        <div class="field">
+          <label for="amt">Value of goods bought (before GST): <span id="amtLabel" class="mono"></span></label>
+          <input id="amt" type="range" min="1000" max="500000" step="1000" value="100000">
+        </div>
+        <div class="field">
+          <label>GST rate on the bill</label>
+          <div class="seg" id="rates">
+            <button type="button" data-r="5" aria-pressed="false">5%</button>
+            <button type="button" data-r="18" aria-pressed="true">18%</button>
+            <button type="button" data-r="40" aria-pressed="false">40%</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Supplier is in…</label>
+          <div class="seg" id="place">
+            <button type="button" data-p="same" aria-pressed="true">Same state</button>
+            <button type="button" data-p="other" aria-pressed="false">Another state</button>
+          </div>
+        </div>
+        <p style="font-size:.85rem" data-aud="simple">Same state: the tax is split into CGST and SGST (half each). Another state: it's charged as one IGST.</p>
+        <p style="font-size:.85rem" data-aud="tech">All arithmetic on this page runs in integer paise, as in the real engine (Python <code>Decimal</code>, <code>NUMERIC(14,2)</code>). Valid rates will come from a config table keyed by effective date.</p>
+      </div>
+      <div class="card">
+        <h3>The bill</h3>
+        <div class="bill" id="bill"></div>
+        <div class="outcome">
+          <div class="good">Supplier reported it<strong id="okAmt"></strong>credit the client can claim</div>
+          <div class="bad">Supplier didn't<strong id="badAmt"></strong>credit at risk until fixed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how">
+  <div class="wrap">
+    <div class="eyebrow">The solution</div>
+    <h2>How it works, step by step</h2>
+    <p class="lead">Tap a step. Each one shows whether AI is used and what happens if it gets something wrong.</p>
+    <div class="steps" role="tablist" id="steps"></div>
+    <div class="card step-detail" id="stepDetail" role="tabpanel"></div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo">
+  <div class="wrap">
+    <div class="eyebrow">Live demo</div>
+    <h2>Watch one month get reconciled</h2>
+    <p class="lead">A made-up client, Om Textiles in Pune (Maharashtra), has 8 bills in its books and 7 in GSTR-2B. All the data is synthetic. Step through the engine and watch each pass.</p>
+    <div class="demo-ctl">
+      <button class="btn" id="next" type="button">Start: clean up invoice numbers →</button>
+      <button class="btn ghost" id="reset" type="button">Reset</button>
+      <div class="progress" id="prog"></div>
+    </div>
+    <div class="narr" id="narr"><p>Two lists of the same purchases, written differently. Press <b>Start</b>.</p></div>
+    <div class="tables">
+      <div class="tbl-wrap">
+        <div class="tbl-head"><h3>Client's books</h3><small>purchase register from Tally</small></div>
+        <div class="scroll"><table id="tBooks"></table></div>
+      </div>
+      <div class="tbl-wrap">
+        <div class="tbl-head"><h3>GSTR-2B</h3><small>what suppliers reported</small></div>
+        <div class="scroll"><table id="t2b"></table></div>
+      </div>
+    </div>
+    <div class="sum hidden" id="summary"></div>
+  </div>
+</section>
+
+<!-- STATUSES -->
+<section id="statuses">
+  <div class="wrap">
+    <div class="eyebrow">Outcomes</div>
+    <h2>Every bill gets exactly one status</h2>
+    <p class="lead" data-aud="simple">Nothing is left unlabelled. Green ones are safe. Everything else lands on a staff member's review list, sorted by rupee value so the biggest risks come first.</p>
+    <p class="lead" data-aud="tech">Match status is an enum set only by the engine. Review state (<code>unreviewed / accepted / rejected / manually_matched / resolved</code>) is a separate field set only by users, and every change is written to <code>audit_log</code>. ITC eligibility (<code>itcavl</code>, reverse charge, credit notes) is a third independent field.</p>
+    <div class="status-list" id="statusList"></div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section id="trust">
+  <div class="wrap">
+    <div class="eyebrow">Safety by design</div>
+    <h2>Rules the system never breaks</h2>
+    <p class="lead">Accuracy matters more than speed. These rules are written into the project's instructions and checked by automated tests.</p>
+    <div class="grid g2" style="margin-top:24px">
+      <div class="card rule"><h3>AI never decides money</h3>
+        <p data-aud="simple">Matching, totals and tax maths are plain, tested rules. AI only helps read photos, write polite messages and explain unclear cases, and a person always confirms.</p>
+        <p data-aud="tech">All matching, tax math and status assignment is deterministic Python with tests. The LLM (behind <code>app/core/llm.py</code>) only does extraction, explanation suggestions, column-mapping suggestions, message wording and NL2SQL. Every call: temperature 0, strict JSON schema, one retry, then <code>needs_review</code>.</p></div>
+      <div class="card rule"><h3>Works with AI switched off</h3>
+        <p data-aud="simple">If the AI is unavailable, the tool still works. Anything it would have helped with goes to a person instead.</p>
+        <p data-aud="tech">Every LLM feature degrades to "needs review", never to a wrong answer. The evaluation harness must give identical numbers with the LLM disabled.</p></div>
+      <div class="card rule"><h3>Zero wrong matches</h3>
+        <p data-aud="simple">Before any change goes live, it's tested on thousands of fake bills with planted mistakes. If even one bill is wrongly marked "matched", the change is blocked.</p>
+        <p data-aud="tech"><code>python -m app.recon.evaluate</code> runs in CI on three synthetic datasets (easy / realistic / nasty) with pair-level answer keys. CI fails if false matches &gt; 0 (wrong status <em>or</em> wrong partner) or accuracy on nasty &lt; 95%.</p></div>
+      <div class="card rule"><h3>Firms can't see each other</h3>
+        <p data-aud="simple">Every firm's data is walled off. Even a bug in one screen can't show one firm another firm's clients.</p>
+        <p data-aud="tech">Every client-data table has <code>firm_id</code>; every query filters by it. Postgres row-level security is the second layer: a non-owner app role, <code>FORCE ROW LEVEL SECURITY</code>, <code>SET LOCAL app.firm_id</code> per transaction, and <code>security_invoker</code> views. Every endpoint has a cross-firm test.</p></div>
+      <div class="card rule"><h3>Flag, never drop</h3>
+        <p data-aud="simple">If a row in an uploaded file looks wrong, it's reported with its row number. Nothing quietly disappears.</p>
+        <p data-aud="tech">Importers validate GSTIN checksum, CGST = SGST, rate valid on the invoice date, tax type vs states, totals and duplicates. Failures become warnings with row numbers. Uploads are versioned batches, so a re-upload never breaks review history.</p></div>
+      <div class="card rule"><h3>Nothing is sent without approval</h3>
+        <p data-aud="simple">Messages to suppliers are drafted automatically, but a CA reads and approves every one. Facts like amounts are filled in from the records, not written by AI.</p>
+        <p data-aud="tech">Drafts insert facts from the DB; the LLM writes only the surrounding wording; a final check verifies every number in the draft against the DB. Sending requires an approval recorded in <code>audit_log</code>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ARCH -->
+<section id="arch">
+  <div class="wrap">
+    <div class="eyebrow">How it's built</div>
+    <h2>Architecture</h2>
+    <p class="lead" data-aud="simple">Think of it as an office. There's a front desk (the website), a manager who takes requests (the API), back-office clerks for slow work (background jobs), and a locked filing cabinet (the database). Tap any box.</p>
+    <p class="lead" data-aud="tech">A modular monolith: one FastAPI service, RQ workers for anything slow, Postgres as the source of truth with RLS, and every external integration behind a thin adapter. Tap any box for details.</p>
+    <div class="arch" id="arch-diagram"></div>
+    <div class="card arch-detail" id="archDetail"></div>
+
+    <h3 style="margin-top:40px" data-aud="tech">Tech stack</h3>
+    <div class="tbl-wrap" data-aud="tech" style="margin-top:12px">
+      <div class="scroll"><table class="stack">
+        <tr><th>Layer</th><th>Choice</th><th>Why</th></tr>
+        <tr><td>Backend</td><td>Python 3.12, FastAPI, pydantic v2</td><td>Fast to build, typed boundaries, auto API docs</td></tr>
+        <tr><td>Database</td><td>PostgreSQL 15+, SQLAlchemy 2, Alembic</td><td>Relational data, migrations, row-level security, <code>security_invoker</code> views</td></tr>
+        <tr><td>Data handling</td><td>pandas, openpyxl, pdfplumber</td><td>Excel/JSON/PDF parsing; amounts converted straight to <code>Decimal</code></td></tr>
+        <tr><td>Matching</td><td>rapidfuzz + <code>Decimal</code></td><td>Fuzzy matching on non-digit parts; exact money in paise</td></tr>
+        <tr><td>Jobs</td><td>Redis + RQ</td><td>Extraction, reconciliation and sending run off the request</td></tr>
+        <tr><td>LLM</td><td>One vision-capable provider behind a wrapper</td><td>Swappable; logged; never on the money path</td></tr>
+        <tr><td>Frontend</td><td>React + Vite + Tailwind</td><td>Simple dashboard, quick to iterate</td></tr>
+        <tr><td>Messaging</td><td>Meta WhatsApp Cloud API, SMTP</td><td>Where Indian small businesses already are</td></tr>
+        <tr><td>Quality</td><td>pytest, ruff, GitHub Actions</td><td>Synthetic evaluation suite on every push</td></tr>
+        <tr><td>Deploy</td><td>Docker on an India-region VPS</td><td>Client data stored in India</td></tr>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<!-- BUILD -->
+<section id="build">
+  <div class="wrap">
+    <div class="eyebrow">Build plan</div>
+    <h2>13 phases, one feature each</h2>
+    <p class="lead">Built in order, each phase with a "done when" check that must pass before moving on. A usable product (the MVP) exists after Phase 4. Tap a phase to see what it delivers.</p>
+    <div class="timeline" id="tl" aria-hidden="true"></div>
+    <div class="tl-legend"><span><i style="background:var(--accent)"></i>MVP (−1 to 4)</span><span><i style="background:var(--info)"></i>Feature phases</span><span><i style="background:var(--ink-3)"></i>Optional</span><span><i style="background:var(--warn)"></i>Real-world pilot</span><span>≈ 24 weeks at 15–20 h/week</span></div>
+    <div class="road" id="road"></div>
+  </div>
+</section>
+
+<!-- GLOSSARY -->
+<section id="glossary">
+  <div class="wrap">
+    <div class="eyebrow">Glossary</div>
+    <h2>Words you'll see</h2>
+    <input class="search" id="q" type="search" placeholder="Search terms, e.g. ITC, 2B, Tally" aria-label="Search glossary">
+    <div class="gloss" id="gloss"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">All company names, GSTINs and amounts on this page are synthetic. GST rules mentioned here (rates, IMS, ITC eligibility) are being confirmed with practising CAs in Phase −1.</div>
+</footer>
+
+<script>
+(function(){
+/* ---------- audience toggle ---------- */
+const audBtns=[...document.querySelectorAll('.aud button')];
+function setAud(a){
+  document.body.classList.remove('simple','tech');document.body.classList.add(a);
+  audBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.set===a)));
+  try{localStorage.setItem('gst-aud',a)}catch(e){}
+  renderStep(curStep);renderArch(curBox);
+}
+audBtns.forEach(b=>b.addEventListener('click',()=>setAud(b.dataset.set)));
+const isTech=()=>document.body.classList.contains('tech');
+
+/* ---------- money helpers (integer paise) ---------- */
+function rs(p){
+  const neg=p<0; p=Math.abs(p);
+  const r=Math.trunc(p/100), f=p%100;
+  return (neg?'−':'')+'₹'+r.toLocaleString('en-IN')+(f?'.'+String(f).padStart(2,'0'):'');
+}
+
+/* ---------- ITC calculator ---------- */
+let rate=18, place='same';
+const amt=document.getElementById('amt');
+function calc(){
+  const taxable=Number(amt.value)*100; // paise
+  const tax=Math.round(taxable*rate/100); // integer
+  document.getElementById('amtLabel').textContent=rs(taxable);
+  let rows='<div class="row"><span>Goods</span><span>'+rs(taxable)+'</span></div>';
+  if(place==='same'){
+    const half=Math.floor(tax/2), other=tax-half;
+    rows+='<div class="row"><span>CGST '+rate/2+'%</span><span>'+rs(half)+'</span></div>';
+    rows+='<div class="row"><span>SGST '+rate/2+'%</span><span>'+rs(other)+'</span></div>';
+  }else{
+    rows+='<div class="row"><span>IGST '+rate+'%</span><span>'+rs(tax)+'</span></div>';
+  }
+  rows+='<div class="row total"><span>Total paid</span><span>'+rs(taxable+tax)+'</span></div>';
+  document.getElementById('bill').innerHTML=rows;
+  document.getElementById('okAmt').textContent=rs(tax);
+  document.getElementById('badAmt').textContent=rs(tax);
+}
+function seg(id,attr,cb){
+  const btns=[...document.querySelectorAll('#'+id+' button')];
+  btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));cb(b.dataset[attr]);calc();}));
+}
+seg('rates','r',v=>rate=Number(v)); seg('place','p',v=>place=v);
+amt.addEventListener('input',calc); calc();
+
+/* ---------- firm time estimate ---------- */
+const tcC=document.getElementById('tcC'), tcI=document.getElementById('tcI');
+function tcalc(){
+  const c=Number(tcC.value), n=Number(tcI.value), bills=c*n;
+  document.getElementById('tcCl').textContent=c;
+  document.getElementById('tcIl').textContent=n;
+  document.getElementById('tcM').textContent=Math.round(bills/60).toLocaleString('en-IN')+' h';
+  document.getElementById('tcR').textContent=Math.round(bills*15/100).toLocaleString('en-IN')+' of '+bills.toLocaleString('en-IN');
+}
+tcC.addEventListener('input',tcalc); tcI.addEventListener('input',tcalc); tcalc();
+
+/* ---------- pipeline steps ---------- */
+const STEPS=[
+ {n:'Collect',ph:'Phases 2 & 6',ai:false,
+  s:'The CA uploads the same two files they already use: the client\'s purchase list (a Tally export <em>or</em> the client\'s own Excel sheet) and the GSTR-2B Excel or JSON from the GST portal. Clients can also send bill photos on WhatsApp, and the system files them under the right client automatically.',
+  t:'<code>POST /clients/{id}/periods/{yyyymm}/uploads</code> stores the original file, hashes it, and creates a versioned <code>import_batch</code>. The WhatsApp webhook returns 200 immediately and enqueues an RQ job that downloads the media, dedupes by hash, and maps the sender\'s phone to a client. Unknown numbers go to an approval queue.',
+  w:'Unknown WhatsApp senders never land in a real client\'s account without a person approving it.'},
+ {n:'Read',ph:'Phases 2 & 5',ai:true,
+  s:'The system reads each file and turns it into clean rows, even messy hand-made sheets with title rows, total rows and amounts typed as text. Anything it isn\'t sure about, like a date that could be read two ways, is flagged instead of guessed. For bill photos, it reads the QR code on e-invoices first. Only if that\'s not possible does AI read the photo, and every value is double-checked.',
+  t:'2B JSON is parsed with pydantic (<code>parse_float=Decimal</code>). Purchase data may be a Tally export or a client-made sheet: the header row is detected even below title rows, text amounts (<code>"1,18,000"</code>) parse straight to <code>Decimal</code>, and ambiguous dates (<code>03/04/25</code>) and subtotal/blank rows are reported with row numbers. Headers are auto-mapped from a synonym list, with LLM-suggested mappings confirmed by a user and saved per client. Bill extraction is routed cheapest-first: digital PDF text (pdfplumber), then signed e-invoice QR decode, then vision LLM. Extracted values are checked for GSTIN checksum, totals, plausible rate and buyer GSTIN.',
+  w:'Any failed check marks the bill "needs review" with the image shown next to it. It never goes into matching unreviewed.'},
+ {n:'Match',ph:'Phase 3',ai:false,
+  s:'The heart of the tool. It cleans up invoice numbers, pairs bills that are clearly the same, carefully checks near-misses, and labels everything left over. This part uses no AI, only fixed rules that are tested on every change.',
+  t:'Pure functions in <code>app/recon/</code>: normalise into <code>prefix / fy / core / suffix</code> → exact pass (GSTIN + compatible number + each tax head within ±₹1) → fuzzy pass on non-digit parts only (different digits = different invoice) → GSTIN-mismatch check (same PAN / 1–2 chars) → greedy one-to-one assignment with deterministic tie-breaks → cross-period carry-forward → classify leftovers.',
+  w:'Unsure pairs are labelled "probable match" and never counted as matched until a person accepts them.'},
+ {n:'Explain',ph:'Phase 3.6',ai:true,
+  s:'For the few pairs that look alike but aren\'t certain, AI writes a one-line note for the reviewer, such as "same invoice; supplier added a prefix". It\'s only a suggestion.',
+  t:'Only <code>probable_match</code> pairs go to the LLM with both records, asking for strict JSON <code>{"likely_same": bool, "reason": str}</code>. The answer is stored as a suggestion; status and amounts are untouched. Every call is logged with input, output, model, tokens and latency.',
+  w:'If the AI is wrong or switched off, the reviewer simply has no note. The status is the same either way.'},
+ {n:'Review',ph:'Phase 4',ai:false,
+  s:'Staff see only the exceptions, biggest rupee amount first. Clicking a row shows the two records side by side with the differences highlighted. They accept, reject, match by hand, or resolve with a note.',
+  t:'React exception table filtered by status and sorted by ₹ value; side-by-side diff view. Actions change the review state (never the engine\'s status) and write user, time, old/new values and note to <code>audit_log</code>. Re-runs keep decisions for unchanged rows. Excel and PDF reports reconcile to the summary cards.',
+  w:'The audit log can replay exactly who changed what, and when.'},
+ {n:'Follow up',ph:'Phase 7',ai:true,
+  s:'For bills missing from GSTR-2B, the system drafts one polite message per supplier listing every missing bill, in Hindi or English. A CA approves it before it goes by email or WhatsApp. Next month, bills that show up are closed automatically.',
+  t:'Missing-in-2B invoices are grouped by supplier GSTIN. Facts are inserted by code; the LLM writes only the wording; a verifier checks every number against the DB. Approval is recorded in <code>audit_log</code>. WhatsApp uses a pre-approved template (business-initiated). A later 2B upload auto-resolves invoices via cross-period matching.',
+  w:'A test that alters an amount in a draft must be caught by the verifier. No auto-send.'},
+ {n:'Export',ph:'Phases 9 & 10',ai:false,
+  s:'Bills that came in as photos and aren\'t in the client\'s accounts yet are exported to Tally in one click, so nobody types them again. Partners see every client\'s progress and deadline on one screen.',
+  t:'Tally XML built with an XML library (dates <code>YYYYMMDD</code>, escaped names, ledger mapping per client). Only <code>source = extracted / manual</code> invoices are exported, deduped against the latest register to avoid double-booking. Tally\'s import response is parsed so failed vouchers can be re-exported alone.',
+  w:'An invoice already in the register is never exported a second time.'}
+];
+const stepsEl=document.getElementById('steps'); let curStep=0;
+STEPS.forEach((s,i)=>{
+  const b=document.createElement('button');b.className='step';b.type='button';b.setAttribute('role','tab');
+  b.innerHTML='<small>STEP '+(i+1)+'</small><span>'+s.n+'</span>';
+  b.addEventListener('click',()=>renderStep(i));stepsEl.appendChild(b);
+});
+function renderStep(i){
+  curStep=i;const s=STEPS[i];
+  [...stepsEl.children].forEach((b,j)=>b.setAttribute('aria-selected',String(j===i)));
+  document.getElementById('stepDetail').innerHTML=
+   '<div class="phase-tag">'+s.ph+'</div><h3 style="margin-top:4px">'+s.n+
+   (s.ai?'<span class="ai-tag yes">AI helps here</span>':'<span class="ai-tag no">No AI: fixed rules</span>')+'</h3>'+
+   '<p>'+(isTech()?s.t:s.s)+'</p><p style="font-size:.9rem"><b>If something goes wrong:</b> '+s.w+'</p>';
+}
+
+/* ---------- demo data (synthetic, paise) ---------- */
+const B=[
+ {id:'B1',sup:'Sharma Traders',g:'27AAGFS4821K1ZY',inv:'INV/24-25/0045',dt:'12-10-2025',tx:1000000,c:90000,s:90000,i:0},
+ {id:'B2',sup:'Gupta Steel',g:'27AADCG7315M1ZC',inv:'GS-1182',dt:'05-10-2025',tx:5000000,c:450000,s:450000,i:0},
+ {id:'B3',sup:'Gupta Steel',g:'27AADCG7315M1ZC',inv:'GS-1182',dt:'05-10-2025',tx:5000000,c:450000,s:450000,i:0},
+ {id:'B4',sup:'Patel Estates (rent)',g:'27AAFFP9022Q1ZN',inv:'2024000123',dt:'01-10-2025',tx:2500000,c:225000,s:225000,i:0},
+ {id:'B5',sup:'Mehta Electricals',g:'27AABFM6604R1ZU',inv:'INV-778',dt:'18-10-2025',tx:2000000,c:180000,s:180000,i:0},
+ {id:'B6',sup:'Kumar Packaging',g:'27AAHCK3378L1ZZ',inv:'KP/0912',dt:'22-10-2025',tx:800000,c:72000,s:72000,i:0},
+ {id:'B7',sup:'Singh Supplies',g:'27AAEFS1290B1ZI',inv:'SS/101',dt:'25-10-2025',tx:500000,c:45000,s:45000,i:0},
+ {id:'B8',sup:'Rao Chemicals',g:'27AACCR5541N1Z0',inv:'RC-2290',dt:'09-10-2025',tx:3000000,c:270000,s:270000,i:0}
+];
+const G=[
+ {id:'G1',sup:'Sharma Traders',g:'27AAGFS4821K1ZY',inv:'45',dt:'12-10-2025',tx:1000000,c:90000,s:90000,i:0},
+ {id:'G2',sup:'Gupta Steel',g:'27AADCG7315M1ZC',inv:'GS/1182',dt:'05-10-2025',tx:5000000,c:450050,s:450050,i:0},
+ {id:'G3',sup:'Patel Estates',g:'27AAFFP9022Q1ZN',inv:'2024000124',dt:'01-10-2025',tx:2500000,c:225000,s:225000,i:0},
+ {id:'G4',sup:'Mehta Electricals',g:'27AABFM6604R1ZU',inv:'INV778',dt:'18-10-2025',tx:1800000,c:162000,s:162000,i:0},
+ {id:'G5',sup:'Kumar Packaging',g:'24AAHCK3378L1Z5',inv:'KP/912',dt:'22-10-2025',tx:800000,c:0,s:0,i:144000},
+ {id:'G6',sup:'Rao Chemicals',g:'27AACCR5541N1Z0',inv:'RC-2290',dt:'09-10-2025',tx:3000000,c:0,s:0,i:540000},
+ {id:'G7',sup:'Joshi Hardware',g:'29AAKFJ8807D1Z4',inv:'JH-55',dt:'14-10-2025',tx:1000000,c:0,s:0,i:180000}
+];
+const tax=r=>r.c+r.s+r.i, tot=r=>r.tx+tax(r);
+
+/* normaliser: prefix / fy / core */
+function norm(raw){
+  let s=raw.toUpperCase(), fy='';
+  const m=s.match(/(?:20)?(\d{2})[-\/](?:20)?(\d{2})/);
+  if(m && Number(m[2])===(Number(m[1])+1)%100){fy=m[1]+m[2]; s=s.replace(m[0],' ');}
+  const pm=s.match(/^[A-Z]+/); const prefix=pm?pm[0]:'';
+  if(prefix) s=s.slice(prefix.length);
+  let core=s.replace(/[^A-Z0-9]/g,'').replace(/^0+(?=.)/,'');
+  return {prefix,fy,core};
+}
+const keyStr=n=>[n.prefix&&('prefix '+n.prefix),n.fy&&('FY '+n.fy),'core '+n.core].filter(Boolean).join(' · ');
+
+const ST={
+ matched:{l:'Matched',c:'b-ok'},probable_match:{l:'Probable match',c:'b-info'},gstin_mismatch:{l:'GSTIN mismatch',c:'b-warn'},
+ amount_mismatch:{l:'Amount mismatch',c:'b-warn'},tax_head_mismatch:{l:'Tax split mismatch',c:'b-warn'},date_mismatch:{l:'Date mismatch',c:'b-warn'},
+ duplicate_in_books:{l:'Duplicate in books',c:'b-warn'},duplicate_in_2b:{l:'Duplicate in 2B',c:'b-warn'},
+ missing_in_2b:{l:'Missing in 2B',c:'b-bad'},missing_in_books:{l:'Missing in books',c:'b-info'}
+};
+
+/* results per stage (stage index at which each row gets its status) */
+const RES={
+ B1:{st:'matched',p:'G1',at:2},G1:{st:'matched',p:'B1',at:2},
+ B2:{st:'matched',p:'G2',at:2},G2:{st:'matched',p:'B2',at:2},
+ B6:{st:'gstin_mismatch',p:'G5',at:3},G5:{st:'gstin_mismatch',p:'B6',at:3},
+ B3:{st:'duplicate_in_books',p:'B2',at:4},
+ B4:{st:'missing_in_2b',at:4},G3:{st:'missing_in_books',at:4},
+ B5:{st:'amount_mismatch',p:'G4',at:4},G4:{st:'amount_mismatch',p:'B5',at:4},
+ B7:{st:'missing_in_2b',at:4},
+ B8:{st:'tax_head_mismatch',p:'G6',at:4},G6:{st:'tax_head_mismatch',p:'B8',at:4},
+ G7:{st:'missing_in_books',at:4}
+};
+const STAGES=[
+ {lab:'Raw data',btn:'Start: clean up invoice numbers →',hl:[],
+  s:'Two lists of the same purchases, written differently. Press <b>Start</b>.',
+  t:'Raw rows as imported. Note the format variance in invoice numbers and the ₹0.50 differences in G2\'s tax heads.'},
+ {lab:'1 · Normalise',btn:'Next: exact match →',hl:['B1','G1','B2','G2','B5','G4'],
+  s:'First, invoice numbers are cleaned up: capitals, no slashes or dashes, no leading zeros. The financial year ("24-25") and letter prefix ("INV") are kept to one side. Now <b>INV/24-25/0045</b> and <b>45</b> are recognisably the same bill.',
+  t:'Each number is split into <code>prefix / fy / core</code> (shown in green under each number). Two numbers are <em>compatible</em> if cores are equal and prefix/FY are each equal or missing on one side. <code>INV/23-24/0045</code> vs <code>INV/24-25/0045</code> would be a conflict, not a match.'},
+ {lab:'2 · Exact',btn:'Next: careful near-miss check →',hl:['B1','G1','B2','G2'],
+  s:'Bills from the same supplier, with the same cleaned number and amounts within ₹1, are matched. Gupta Steel\'s ₹1 difference is just rounding. These two pairs are now safe.',
+  t:'Exact pass: same GSTIN + compatible number + taxable value and <em>each</em> tax head within ±₹1. B1↔G1 (prefix/FY missing on one side) and B2↔G2 (₹1.00 total diff) match. B3 has the same key as B2, but G2 is already taken (one-to-one).'},
+ {lab:'3 · Fuzzy + GSTIN',btn:'Next: label everything else →',hl:['B4','G3','B6','G5'],
+  s:'<b>The trap:</b> Patel Estates\' rent bills <b>…0123</b> and <b>…0124</b> look 90% alike and have the same amount. A simple tool would pair them, but they\'re two different months\' rent. Our rule: if the <em>digits</em> differ, it\'s a different bill. Meanwhile Kumar Packaging was booked under its Maharashtra registration but filed from Gujarat: same business, wrong GSTIN. That\'s flagged, not matched.',
+  t:'rapidfuzz ratio("2024000123","2024000124") = 90, which passes a naive ≥ 90 threshold. Fuzzy comparison is restricted to non-digit parts; differing digit sequences are a hard block. B6↔G5 share PAN <code>AAHCK3378L</code> with state codes 27 vs 24 → <code>gstin_mismatch</code>.'},
+ {lab:'4 · Classify',btn:'Show the summary →',hl:['B3','B5','G4','B7','B8','G6','G7','B4','G3'],
+  s:'Everything left gets exactly one label: a duplicate entry, a real amount difference, a tax split the supplier got wrong, a bill the supplier never reported, and one the client never recorded.',
+  t:'Leftovers are classified: B3 <code>duplicate_in_books</code>; B5↔G4 <code>amount_mismatch</code> (₹2,360 diff); B8↔G6 <code>tax_head_mismatch</code> (same total, IGST vs CGST+SGST, intra-state supplier); B4, B7 <code>missing_in_2b</code> (after carry-forward finds nothing); G3, G7 <code>missing_in_books</code>.'},
+ {lab:'Summary',btn:'Done',hl:[],
+  s:'Of 15 rows, 4 are safely matched. Staff review the rest, biggest rupee value first, and two suppliers get a follow-up message.',
+  t:'Summary is computed from the rows (a test asserts totals equal row sums). "Safe" = matched and ITC-eligible.'}
+];
+let stage=0;
+function cell(r,side){
+  const res=RES[r.id], show=res&&stage>=res.at;
+  const n=norm(r.inv);
+  const status=show?'<span class="badge '+ST[res.st].c+'">'+ST[res.st].l+'</span>'+(res.p?'<div class="pairid">↔ '+res.p+'</div>':''):(stage>=1?'<span class="badge b-mut">pending</span>':'');
+  return '<tr data-id="'+r.id+'"><td class="mono">'+r.id+'</td><td>'+r.sup+'<span class="gst">'+r.g+'</span></td>'+
+   '<td><span class="inv">'+r.inv+'</span>'+(stage>=1?'<span class="key">'+keyStr(n)+'</span>':'')+'</td>'+
+   '<td class="amt">'+rs(tot(r))+'<span class="gst">'+(r.i?'IGST '+rs(r.i):'C+S '+rs(r.c+r.s))+'</span></td><td>'+status+'</td></tr>';
+}
+function renderDemo(){
+  const head='<tr><th>#</th><th>Supplier</th><th>Invoice no.</th><th style="text-align:right">Total</th><th>Status</th></tr>';
+  document.getElementById('tBooks').innerHTML=head+B.map(r=>cell(r,'b')).join('');
+  document.getElementById('t2b').innerHTML=head+G.map(r=>cell(r,'g')).join('');
+  const st=STAGES[stage];
+  st.hl.forEach(id=>{const tr=document.querySelector('tr[data-id="'+id+'"]');if(tr)tr.classList.add('hl');});
+  document.getElementById('narr').innerHTML='<p>'+(isTech()?st.t:st.s)+'</p>';
+  const nb=document.getElementById('next');nb.textContent=st.btn;nb.disabled=stage===STAGES.length-1;
+  document.getElementById('prog').innerHTML=STAGES.slice(1).map((s,i)=>'<span class="'+(i+1===stage?'on':(i+1<stage?'done':''))+'">'+s.lab+'</span>').join('');
+  const sum=document.getElementById('summary');
+  if(stage===STAGES.length-1){
+    const byId=Object.fromEntries([...B,...G].map(r=>[r.id,r]));
+    const books=B.map(r=>[r,RES[r.id].st]);
+    const safe=books.filter(x=>x[1]==='matched').reduce((a,x)=>a+tax(x[0]),0);
+    const risk=books.filter(x=>x[1]==='missing_in_2b').reduce((a,x)=>a+tax(x[0]),0);
+    const review=books.filter(x=>!['matched','missing_in_2b'].includes(x[1])).reduce((a,x)=>a+tax(x[0]),0);
+    const extra=G.filter(r=>RES[r.id].st==='missing_in_books').reduce((a,r)=>a+tax(r),0);
+    sum.innerHTML=
+     '<div class="card ok"><small>ITC safe to claim</small><strong>'+rs(safe)+'</strong></div>'+
+     '<div class="card bad"><small>ITC at risk (supplier didn\'t file)</small><strong>'+rs(risk)+'</strong></div>'+
+     '<div class="card warn"><small>ITC under review</small><strong>'+rs(review)+'</strong></div>'+
+     '<div class="card info"><small>In 2B, not in books</small><strong>'+rs(extra)+'</strong></div>';
+    sum.classList.remove('hidden');
+  } else sum.classList.add('hidden');
+}
+document.getElementById('next').addEventListener('click',()=>{if(stage<STAGES.length-1){stage++;renderDemo();}});
+document.getElementById('reset').addEventListener('click',()=>{stage=0;renderDemo();});
+audBtns.forEach(b=>b.addEventListener('click',renderDemo));
+
+/* ---------- status list ---------- */
+const SDESC={
+ matched:['Same bill on both sides. Credit is safe to claim (if the bill is eligible).','No action.'],
+ probable_match:['Looks like the same bill but the system isn\'t certain.','A person accepts or rejects it.'],
+ gstin_mismatch:['Same bill, but the supplier\'s GST number differs, often the wrong branch.','Fix the GSTIN in the books.'],
+ amount_mismatch:['Same bill, but the amounts differ by more than ₹1.','Check the bill; ask the supplier to amend.'],
+ tax_head_mismatch:['Same total, but the tax was split the wrong way (IGST vs CGST+SGST).','Ask the supplier to correct the filing.'],
+ date_mismatch:['Same bill and amount, but the dates are far apart.','Confirm the correct date.'],
+ duplicate_in_books:['The client entered the same bill twice.','Remove the extra entry so credit isn\'t claimed twice.'],
+ duplicate_in_2b:['The supplier reported the same bill twice.','Claim it once; tell the supplier.'],
+ missing_in_2b:['In the client\'s books but the supplier never reported it.','Follow up with the supplier. Credit is at risk.'],
+ missing_in_books:['The supplier reported it, but the client never recorded it.','Find the bill and record it. Credit may be unclaimed.']
+};
+document.getElementById('statusList').innerHTML=Object.keys(SDESC).map(k=>
+ '<div class="status"><span class="badge '+ST[k].c+'">'+ST[k].l+'</span><b>'+SDESC[k][0]+'</b><p>→ '+SDESC[k][1]+' <code style="color:var(--ink-3)" data-aud="tech">'+k+'</code></p></div>').join('');
+
+/* ---------- architecture ---------- */
+const ARCH=[
+ {layer:'People',boxes:[
+  {id:'staff',n:'CA staff & partners',d:'web browser',s:'They upload files, review exceptions, approve messages and export to Tally.',t:'Roles: partner (sees all clients) and staff (assigned clients only). Permissions are enforced on the server, not just hidden in the UI.'},
+  {id:'clients',n:'Clients',d:'WhatsApp',ext:true,s:'Business owners who send bill photos on WhatsApp instead of emailing spreadsheets.',t:'Inbound via Meta WhatsApp Cloud API webhook. Free-form replies only within 24 h of the client\'s last message; outside that, templates.'},
+  {id:'suppliers',n:'Suppliers',d:'email / WhatsApp',ext:true,s:'They receive polite, CA-approved reminders to report missing bills.',t:'Business-initiated messages require pre-approved WhatsApp templates; email via SMTP or a transactional provider.'}]},
+ {layer:'Front desk',boxes:[
+  {id:'fe',n:'Web dashboard',d:'React + Vite + Tailwind',s:'The screens staff use: client list, upload, exception table, reports, firm overview.',t:'SPA calling the REST API with a JWT. Exception table sorted by ₹ value; side-by-side diff; review actions; Excel/PDF downloads.'}]},
+ {layer:'Manager',boxes:[
+  {id:'api',n:'API',d:'FastAPI',s:'Takes every request, checks who you are and which firm you belong to, and hands slow work to the back office.',t:'Routers per module, pydantic at every boundary, structured logging, one error handler. Each request opens a transaction with <code>SET LOCAL app.firm_id</code>. Webhooks return 200 at once and enqueue.'}]},
+ {layer:'Back office',boxes:[
+  {id:'workers',n:'Background jobs',d:'Redis + RQ',s:'The clerks who do slow work, like reading photos, reconciling a month, or sending messages, without making anyone wait.',t:'RQ workers run extraction, reconciliation and sending jobs. The recon engine is pure functions: data in, results out, no DB access inside matching logic.'},
+  {id:'engine',n:'Reconciliation engine',d:'app/recon',s:'The rule book that matches bills. No AI, fully tested.',t:'normalise → exact → fuzzy (non-digit only) → GSTIN check → one-to-one → carry-forward → classify. Gated in CI by the evaluation harness (0 false matches).'},
+  {id:'llm',n:'AI helper',d:'one provider, behind a wrapper',ext:true,s:'Reads bill photos, suggests notes and wording. Always double-checked, never decides money.',t:'<code>app/core/llm.py</code>: temperature 0, strict JSON schema, one retry, else <code>needs_review</code>. Logs input, output, model, tokens, latency. Mocked in all tests. Data may leave India, so this is disclosed and can be disabled per firm.'}]},
+ {layer:'Filing cabinet',boxes:[
+  {id:'db',n:'Database',d:'PostgreSQL',s:'The locked cabinet. Each firm\'s drawers are separate, and every change is logged.',t:'<code>NUMERIC(14,2)</code> for money. <code>firm_id</code> everywhere + RLS (non-owner role, FORCE RLS, <code>security_invoker</code> views). Versioned <code>import_batches</code>; <code>audit_log</code> for every review action.'},
+  {id:'files',n:'File storage',d:'disk → S3-compatible',s:'Keeps the original uploaded files and photos, exactly as received.',t:'Originals stored and referenced from <code>documents</code>, deduped by hash. Encrypted at rest in the pilot (Phase 11).'}]},
+ {layer:'Outside systems',boxes:[
+  {id:'portal',n:'GST portal',d:'manual download',ext:true,s:'The CA downloads GSTR-2B from the government portal and uploads it here. The tool doesn\'t log in to the portal.',t:'No direct portal access; automatic download would need a licensed GSP. 2B field names live only in <code>app/importers/gstr2b_fields.py</code>.'},
+  {id:'tally',n:'Tally Prime',d:'XML import',ext:true,s:'The accounting software most CA clients use. The purchase list comes from it, and new bills go back into it.',t:'Export = XML vouchers (<code>YYYYMMDD</code> dates, escaped names, ledger map per client), only for invoices not already in the register. Optional push over Tally\'s local HTTP port.'}]}
+];
+const archEl=document.getElementById('arch-diagram'); let curBox='engine';
+ARCH.forEach((L,li)=>{
+  if(li) {const a=document.createElement('div');a.className='arrow';a.textContent='↕';archEl.appendChild(a);}
+  const row=document.createElement('div');row.className='layer';
+  row.innerHTML='<div class="lname">'+L.layer+'</div>';
+  const bx=document.createElement('div');bx.className='boxes';
+  L.boxes.forEach(b=>{
+    const el=document.createElement('button');el.type='button';el.className='box'+(b.ext?' ext':'');el.dataset.id=b.id;
+    el.innerHTML='<b>'+b.n+'</b><small>'+b.d+'</small>';
+    el.addEventListener('click',()=>renderArch(b.id));bx.appendChild(el);
+  });
+  row.appendChild(bx);archEl.appendChild(row);
+});
+function renderArch(id){
+  curBox=id;let b;ARCH.forEach(L=>L.boxes.forEach(x=>{if(x.id===id)b=x;}));
+  document.querySelectorAll('.box').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.id===id)));
+  document.getElementById('archDetail').innerHTML='<h3>'+b.n+' <span style="font-weight:400;color:var(--ink-3);font-size:.85rem">'+b.d+'</span></h3><p>'+(isTech()?b.t:b.s)+'</p>'+(b.ext?'<p style="font-size:.85rem;color:var(--ink-3)">Dashed border = outside this system.</p>':'');
+}
+
+/* ---------- roadmap ---------- */
+const PH=[
+ ['−1','Discovery','0',1,'mvp','Talk to 2–3 CAs, get masked real files, check competitors, answer open GST questions.',['CA interviews (at least one partner) and a named pilot firm','✓ Interview 1 done: Excel + VLOOKUP, ~30 min per 30 entries','Manual baseline (minutes per bill) for each firm','Real masked 2B + Tally register + a client-made sheet','Competitor check (TallyPrime, Clear, Vyapar TaxOne…)','GST rules recorded in docs/decisions/'],'Real formats in hand, GST questions answered, project goal written down.'],
+ ['0','Foundation','1',1,'mvp','The skeleton everything plugs into: database, API, login, firm separation, automated tests.',['Repo, Python env, lint','Core schema (money as NUMERIC)','FastAPI skeleton + /health','JWT login + row-level security','Docker + CI'],'Firm A provably cannot read Firm B\'s data, at the API and in raw SQL.'],
+ ['1','Synthetic test data','2–3',2,'mvp','A generator of realistic fake files with planted mistakes and an answer key, so everything can be tested without real client data.',['GSTIN generator + checksum validator','Suppliers, invoices, dated GST rates','2B JSON/Excel + Tally register + client-made sheet writers','Errors and false-match traps (near-twins, FY and series collisions)','Easy / realistic / nasty datasets'],'One command regenerates all three datasets byte-for-byte.'],
+ ['2','Import','4–5',2,'mvp','Turn the same two files staff already use into clean, validated rows, and report every bad row with its number.',['2B JSON + Excel parsers','Purchase parser for Tally exports and client-made sheets, with confirmed column mapping','Validation report','Versioned upload batches'],'Every planted data error, non-invoice row and ambiguous date appears in the validation report.'],
+ ['3','Reconciliation engine','6–7',2,'mvp','The core: match every bill and give it one trustworthy status.',['Normalisation + status enums','Evaluation harness (built first)','Exact pass','Fuzzy pass + GSTIN check','Carry-forward + classification','AI explainer (suggestions only)','ITC summary'],'Zero false matches on all datasets, traps included; same results with AI off.'],
+ ['4','Exception dashboard','8–9',2,'mvp','The screens: upload, reconcile, review exceptions, download reports. This is the MVP.',['App shell + login','Run screen with summary cards','Exception table, biggest ₹ first','Review actions + audit trail','Excel + PDF reports'],'Someone new can go from upload to report without help. Then the benchmark demo: 30 entries reconciled in under a minute vs ~30 minutes by VLOOKUP.'],
+ ['5','Bill extraction','10–11',2,'','Read bill photos and PDFs into rows: QR code first, AI last, every value checked.',['50 real B2B test invoices (private)','PDF text + e-invoice QR decode','Vision AI extraction','Validation + confidence','Accuracy measurement'],'≥ 95% on GSTIN, invoice no. and total for clear photos; bad photos always caught.'],
+ ['6','WhatsApp inbox','12–14',3,'','Clients send bills on WhatsApp; the system files them, reads them and replies in Hindi or English.',['Cloud API + webhook','Media download + dedupe','Sender → client mapping','Processing pipeline','Batched replies'],'20 photos in a burst, none lost.'],
+ ['7','Supplier follow-up','15',1,'','Draft, approve, send and track reminders to suppliers who didn\'t file.',['Supplier contact book','Fact-checked drafts','Approval flow','Email + WhatsApp template sending','Auto-close when bill appears'],'An altered amount in a draft is always caught.'],
+ ['8','Ask your data','16',1,'opt','Type a question in plain English or Hinglish and get an answer from the firm\'s own data.',['Safe read-only views (security_invoker)','Prompt + examples','SQL guardrails (sqlglot)','Answer display','40-question accuracy test'],'≥ 90% correct; every unsafe query blocked.'],
+ ['9','Tally export','17–18',2,'','One-click export of new bills into Tally, never double-booking ones already there.',['Learn Tally XML','Ledger mapping per client','XML generator','Import test','Error handling + re-export'],'50 invoices import with zero errors; totals equal the dashboard.'],
+ ['10','Firm dashboard','19–20',2,'','The partner\'s home screen: every client\'s status, risk and deadline.',['Status per client per month','Overview grid + deadlines','Staff roles','Daily summary','Bulk actions'],'A partner sees in five seconds which clients are behind.'],
+ ['11','Pilot + hardening','21–24',4,'pilot','Secure deployment and one real month with a real CA firm, measured side by side.',['Security + DPDP compliance','India-region deploy','Pilot onboarding','Side-by-side comparison','Fix, price, case study'],'Zero wrong matches on real data, minutes saved measured against the firm\'s own manual baseline, firm wants to continue.']
+];
+const colr={mvp:'var(--accent)','':'var(--info)',opt:'var(--ink-3)',pilot:'var(--warn)'};
+document.getElementById('tl').innerHTML=PH.map(p=>'<div title="Phase '+p[0]+'" style="flex:'+p[3]+';background:'+colr[p[4]]+';border-right:2px solid var(--bg)"></div>').join('');
+document.getElementById('road').innerHTML=PH.map(p=>
+ '<details><summary><span class="ph">'+p[0]+'</span><span><b>'+p[1]+'</b>'+(p[0]==='4'?'<span class="tag mvp">MVP</span>':'')+(p[4]==='opt'?'<span class="tag opt">optional</span>':'')+
+ '</span><span class="wk">week '+p[2]+'</span></summary><div class="body"><p>'+p[5]+'</p><ul>'+p[6].map(x=>'<li>'+x+'</li>').join('')+
+ '</ul><div class="done"><b>Done when:</b> '+p[7]+'</div></div></details>').join('');
+
+/* ---------- glossary ---------- */
+const GL=[
+ ['CA','Chartered Accountant. CA firms handle GST filing for many small businesses.'],
+ ['GST','Goods and Services Tax, India\'s tax on sales of goods and services.'],
+ ['GSTIN','A business\'s 15-character GST number: state code + PAN + entity number + Z + a check character.'],
+ ['PAN','The 10-character tax ID inside a GSTIN. Same PAN with a different state code = the same business\'s other branch.'],
+ ['ITC','Input Tax Credit: GST a business paid on purchases that it can deduct from the GST it owes.'],
+ ['GSTR-2B','A monthly statement, generated by the government, of bills that suppliers reported for a buyer. The basis for claiming ITC.'],
+ ['GSTR-1','The supplier\'s monthly sales return. What suppliers file here feeds the buyer\'s GSTR-2B.'],
+ ['GSTR-3B','The monthly summary return where the business actually claims ITC and pays tax.'],
+ ['Books / purchase register','The client\'s own record of purchases, usually exported from Tally as Excel.'],
+ ['VLOOKUP','An Excel formula that finds a row in another sheet by an exact key. It is how many firms match bills today, and why small typing differences cost so much time.'],
+ ['Reconciliation','Checking two records of the same thing against each other and explaining every difference.'],
+ ['CGST / SGST / IGST','Same-state purchase: tax split into Central and State GST (half each). Other-state purchase: one Integrated GST.'],
+ ['IMS','Invoice Management System: where buyers accept, reject or keep pending each supplier bill, which affects 2B.'],
+ ['Reverse charge (RCM)','Cases where the buyer, not the supplier, pays the GST.'],
+ ['Credit note','A document reducing an earlier bill, for example after a return. It lowers the credit.'],
+ ['QRMP','A scheme where small businesses file quarterly; their deadlines differ from monthly filers.'],
+ ['Tally Prime','The accounting software most small Indian businesses and CA firms use.'],
+ ['E-invoice QR','A signed QR code on e-invoices carrying seller/buyer GSTIN, number, date and value. Read before any AI.'],
+ ['False match','A bill marked "matched" when it shouldn\'t be, or paired with the wrong bill. The one error the system must never make.'],
+ ['Fuzzy matching','Comparing text that is similar but not identical, like "INV-778" and "INV778".'],
+ ['Row-level security','A database feature that filters rows by firm automatically, a second lock behind the app\'s own checks.'],
+ ['LLM','Large Language Model, the AI used here for reading photos and writing text. Never for money decisions.'],
+ ['DPDP Act','India\'s Digital Personal Data Protection Act, which governs how client data is stored and deleted.']
+];
+const gEl=document.getElementById('gloss');
+function renderGloss(q){q=(q||'').toLowerCase();
+  const items=GL.filter(g=>!q||g[0].toLowerCase().includes(q)||g[1].toLowerCase().includes(q));
+  gEl.innerHTML=items.length?items.map(g=>'<div><b>'+g[0]+'</b><p>'+g[1]+'</p></div>').join(''):'<p>No matching term.</p>';}
+document.getElementById('q').addEventListener('input',e=>renderGloss(e.target.value));
+
+/* ---------- init ---------- */
+renderGloss('');renderDemo();
+let saved='simple';try{saved=localStorage.getItem('gst-aud')||'simple'}catch(e){}
+setAud(saved==='tech'?'tech':'simple');
+})();
+</script>
+</body>
+</html>
