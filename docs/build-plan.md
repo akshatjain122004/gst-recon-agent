@@ -111,7 +111,7 @@ Phases −1 to 4 make up the MVP. Phases 5–10 add one feature each, and Phase 
 - **Tasks:** get answers, and record each one in `docs/decisions/`:
   1. Current valid GST rates after the GST 2.0 changes (22 Sep 2025), and which legacy rates still appear on invoices.
   2. How IMS (Invoice Management System) accept / reject / pending actions affect 2B, and whether the tool should produce an IMS action list.
-  3. Same invoice and total but wrong tax split (IGST vs CGST+SGST): what status, and is ITC at risk?
+  3. Wrong tax split / place of supply. Research so far (recorded in `0002`): Tally and the portal both derive IGST vs CGST+SGST from place of supply, so a books-vs-2B split difference is rare; the common case is an out-of-state supplier charging CGST+SGST, which 2B itself flags as ITC not available (POS reason). Confirm with a CA how often each happens and what the firm does about it.
   4. Same invoice and amount, dates a few days apart: match or flag? What tolerance?
   5. How to treat `itcavl = N`, reverse-charge invoices and credit notes in the ITC summary.
   6. Invoices from earlier months or the previous FY appearing in this month's 2B, and the ITC time limit.
@@ -219,9 +219,11 @@ Phases −1 to 4 make up the MVP. Phases 5–10 add one feature each, and Phase 
      - drop from 2B (supplier didn't file), drop from books
      - change number format, ±₹1 rounding, real amount difference
      - duplicate in books, duplicate in 2B
-     - one-character GSTIN change, same PAN with a different state code
+     - supplier booked under a different GSTIN of the same PAN (head office vs branch, old registration)
+     - a few one-character GSTIN typos, in client-made sheets only (these must be caught by import validation, not by matching)
      - date shift of a few days
-     - wrong tax split (IGST in one file, CGST+SGST in the other, same total)
+     - wrong place of supply on the supplier side: out-of-state supplier charging CGST+SGST, reported in 2B with `itcavl = N` and the POS reason
+     - a rare books-vs-2B tax split difference (IGST in one file, CGST+SGST in the other, same total)
      - late filing: invoice is missing from this period's 2B and appears in the next period's 2B
   2. Add **false-match traps** that look alike but are different invoices. The engine must never match them:
      - **near-twins:** same supplier, same amount, consecutive numbers (`…0123` / `…0124`)
@@ -322,7 +324,7 @@ Phases −1 to 4 make up the MVP. Phases 5–10 add one feature each, and Phase 
 
 ### 3.3 Exact match pass
 
-- **Tasks:** match on supplier GSTIN + compatible invoice number, with taxable value **and each tax head** (IGST, CGST, SGST, cess) within tolerance (default ±₹1, configurable per firm). Mark these `matched` with method `exact`. Same total but a different tax split → `tax_head_mismatch`.
+- **Tasks:** match on supplier GSTIN + compatible invoice number, with taxable value **and each tax head** (IGST, CGST, SGST, cess) within tolerance (default ±₹1, configurable per firm). Mark these `matched` with method `exact`. Same total but a different tax split → `tax_head_mismatch` (rare; see CLAUDE.md).
 - **Output:** first-pass results in `match_results`.
 - **Done when:** on the "easy" dataset, every exact pair the answer key lists is matched, and the evaluation shows 0 false matches.
 
@@ -331,7 +333,7 @@ Phases −1 to 4 make up the MVP. Phases 5–10 add one feature each, and Phase 
 - **Tasks:**
   1. For leftovers with the same supplier GSTIN: compare the **non-digit parts** of invoice numbers with `rapidfuzz`. If the digit sequences differ, they are different invoices. Never fuzzy-match them. Amounts within tolerance, dates within the firm's tolerance.
   2. Pairs scoring 75–90, or pairs blocked only by a prefix/FY conflict, become `probable_match`. They never count as matched.
-  3. For leftovers with a compatible invoice number and the same amount but a GSTIN with the same PAN (different state) or 1–2 characters off: mark `gstin_mismatch`, not matched.
+  3. For leftovers with a compatible invoice number and the same amount but a different GSTIN with the **same PAN** (branch / head office): mark `gstin_mismatch`, not matched. GSTIN typos are not handled here; the import checksum validation (2.4) catches them.
   4. Score every candidate pair and assign one-to-one (best score first, ties broken by book id then 2B id), so one 2B invoice can never match two book entries and runs are deterministic.
 - **Output:** fuzzy matches with a confidence score.
 - **Done when:** format and rounding errors in the "realistic" set are matched, no 2B row is used twice, and **every near-twin, FY-collision and series-collision trap in "nasty" stays unmatched**.
@@ -344,7 +346,7 @@ Phases −1 to 4 make up the MVP. Phases 5–10 add one feature each, and Phase 
      - `missing_in_2b`: in books, not in 2B (ITC at risk).
      - `missing_in_books`: in 2B, not in books.
      - `amount_mismatch`: same supplier + invoice, amount outside tolerance.
-     - `tax_head_mismatch`: same total, different tax split.
+     - `tax_head_mismatch`: same total, different tax split (rare).
      - `duplicate_in_books` / `duplicate_in_2b`: same supplier + invoice entered twice on one side.
      - `date_mismatch`: same invoice and amount, date further apart than tolerance.
 - **Output:** a complete status for every invoice on both sides.
@@ -361,7 +363,7 @@ Phases −1 to 4 make up the MVP. Phases 5–10 add one feature each, and Phase 
 
 ### 3.7 ITC summary
 
-- **Tasks:** compute per client and period: ITC matched and safe to claim (matched **and** `itcavl = Y`, not reverse charge), matched but not eligible (`itcavl = N`, with `rsn`), reverse-charge ITC, credit-note reductions, ITC at risk (missing in 2B), invoices to review, and the rupee value of each.
+- **Tasks:** compute per client and period: ITC matched and safe to claim (matched **and** `itcavl = Y`, not reverse charge), matched but not eligible (`itcavl = N`, with the `rsn` reason in plain words, e.g. "supplier charged local tax but you are in another state; ask them to amend"), reverse-charge ITC, credit-note reductions, ITC at risk (missing in 2B), invoices to review, and the rupee value of each.
 - **Output:** a summary object the dashboard and reports use.
 - **Done when:** summary totals equal the sum of the invoice rows, checked by a test, and an `itcavl = N` invoice never counts as safe.
 
@@ -392,7 +394,7 @@ Phases −1 to 4 make up the MVP. Phases 5–10 add one feature each, and Phase 
   1. A filterable table by status (missing in 2B, amount mismatch, etc.), sorted by rupee value so the biggest risks come first.
   2. Click a row to see the book record and the 2B record side by side, with differing fields highlighted.
   3. Show the LLM's reason where there is one, labelled as a suggestion.
-  4. Show ITC eligibility next to the status, so "matched but `itcavl = N`" is visible.
+  4. Show ITC eligibility next to the status, so "matched but `itcavl = N`" is visible, with the 2B reason in plain words and the suggested action.
 - **Output:** the main working screen for staff.
 - **Done when:** a CA can find the largest ITC-at-risk invoice in one click.
 

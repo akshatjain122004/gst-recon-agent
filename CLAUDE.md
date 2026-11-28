@@ -129,9 +129,9 @@ Two separate enums. Never mix them.
 |---|---|
 | `matched` | Same supplier GSTIN, same invoice, amounts and tax heads within tolerance |
 | `probable_match` | Plausible pair (fuzzy score 75–90, or a normalisation conflict). **Never counts as matched** until a user accepts it |
-| `gstin_mismatch` | Same invoice and amount, GSTIN differs (same PAN / different state, or 1–2 chars off) |
+| `gstin_mismatch` | Same invoice and amount, but booked under a different GSTIN of the **same PAN** (e.g. head office vs branch, old registration). A wrong *buyer* GSTIN never reaches the client's 2B, so it shows up as `missing_in_2b`, not here |
 | `amount_mismatch` | Same supplier + invoice, total or taxable value outside tolerance |
-| `tax_head_mismatch` | Same total, but tax split differs (e.g. IGST vs CGST+SGST). Confirm treatment with a CA |
+| `tax_head_mismatch` | **Rare.** Same total, but books and 2B disagree on IGST vs CGST+SGST (different place of supply on each side). Tally and the GST portal both derive the tax type from place of supply, so this is mostly a supplier filing error |
 | `date_mismatch` | Same invoice and amount, dates further apart than the firm's tolerance |
 | `duplicate_in_books` | Same supplier + invoice entered twice in books |
 | `duplicate_in_2b` | Same supplier + invoice reported twice in 2B |
@@ -140,7 +140,7 @@ Two separate enums. Never mix them.
 
 **Review state** (set only by users): `unreviewed`, `accepted`, `rejected`, `manually_matched`, `resolved`.
 
-**ITC eligibility** is a third, separate field derived from `itcavl`, `rev` and document type. A `matched` invoice with `itcavl = N` is matched but **not** safe to claim.
+**ITC eligibility** is a third, separate field derived from `itcavl`, `rsn`, `rev` and document type. A `matched` invoice with `itcavl = N` is matched but **not** safe to claim. Show the `rsn` reason in plain words (Hindi/English). The common real case: an out-of-state supplier charged CGST+SGST (2B reason: *POS and supplier state are same but recipient state is different*), so the fix is a supplier amendment. Keep `rsn` codes and their wording in `gstr2b_fields.py`, verified against the official spec.
 
 Don't add a status without updating the classifier, evaluation script, dashboard filters and Excel export.
 
@@ -152,7 +152,7 @@ Don't add a status without updating the classifier, evaluation script, dashboard
    - Store `normaliser_version` with every normalised value.
 2. **Exact pass**: supplier GSTIN + compatible invoice number, taxable value **and** each tax head within tolerance (default ±₹1, configurable per firm).
 3. **Fuzzy pass** (same GSTIN only): rapidfuzz on the non-digit parts. **If the digit sequences differ, they are different invoices** (consecutive invoices like `…0123` / `…0124` must never fuzzy-match). Amount within tolerance, date within the firm's tolerance.
-4. **GSTIN check**: same compatible invoice and amount, GSTIN with same PAN or 1–2 chars off → `gstin_mismatch`, never `matched`.
+4. **GSTIN check**: same compatible invoice and amount, different GSTIN with the **same PAN** → `gstin_mismatch`, never `matched`. Character-level GSTIN typos are caught at import by the checksum validation, not by matching.
 5. **One-to-one assignment**: best score first, ties broken by (score desc, book id, 2B id) so runs are deterministic. A 2B row can never match two book rows.
 6. **Cross-period carry-forward**: unmatched book invoices from earlier periods are matched against the new 2B before being marked `missing_in_2b`. The match records both periods.
 7. **Classify leftovers** into exactly one match status.
@@ -221,7 +221,7 @@ The project is built in phases, one feature each. Work only on the current phase
 | 10 | Multi-client firm dashboard |
 | 11 | Pilot with a real CA firm + security hardening |
 
-Current phase: **Phase 0** (update this line as the project moves forward). Phase −1 is still open: interviews 2–3, masked samples, competitor check and GST questions continue in parallel.
+Current phase: **Phase 2** (update this line as the project moves forward). Phases 0 and 1 are done. Phase −1 is still open: interviews 2–3, masked samples, competitor check and GST questions continue in parallel.
 
 ## Git workflow
 

@@ -292,7 +292,7 @@ footer{padding:40px 0 60px;color:var(--ink-3);font-size:.85rem}
       <p class="lead">So every month, someone at the CA firm puts the client's own list of bills next to GSTR-2B and checks them one by one. The two lists rarely match exactly: invoice numbers are typed differently, amounts are off by a rupee, some suppliers forgot to file.</p>
     </div>
     <div data-aud="tech">
-      <p class="lead">Two record sets need joining with no shared key. The client's purchase register (Tally export, free-form headers, human-typed invoice numbers) and GSTR-2B (portal JSON/Excel, supplier-reported). The natural key <code>(supplier GSTIN, invoice no.)</code> is noisy on both sides: format variance (<code>INV/24-25/0045</code> vs <code>45</code>), ±₹1 rounding, transposed GSTINs, late filing across periods, duplicates, and wrong tax heads.</p>
+      <p class="lead">Two record sets need joining with no shared key. The client's purchase register (Tally export, free-form headers, human-typed invoice numbers) and GSTR-2B (portal JSON/Excel, supplier-reported). The natural key <code>(supplier GSTIN, invoice no.)</code> is noisy on both sides: format variance (<code>INV/24-25/0045</code> vs <code>45</code>), ±₹1 rounding, bills booked under the supplier's other branch GSTIN, late filing across periods, duplicates, and supplier-side place-of-supply errors that 2B flags as ITC not available.</p>
       <p class="lead">The cost of errors is asymmetric. A missed match creates review work. A <b>false match</b> makes a client claim credit they're not entitled to, which means interest and penalties. So the system is designed around precision first: zero false matches is a hard CI gate.</p>
     </div>
     <div class="story">
@@ -575,7 +575,7 @@ const STEPS=[
   w:'Any failed check marks the bill "needs review" with the image shown next to it. It never goes into matching unreviewed.'},
  {n:'Match',ph:'Phase 3',ai:false,
   s:'The heart of the tool. It cleans up invoice numbers, pairs bills that are clearly the same, carefully checks near-misses, and labels everything left over. This part uses no AI, only fixed rules that are tested on every change.',
-  t:'Pure functions in <code>app/recon/</code>: normalise into <code>prefix / fy / core / suffix</code> → exact pass (GSTIN + compatible number + each tax head within ±₹1) → fuzzy pass on non-digit parts only (different digits = different invoice) → GSTIN-mismatch check (same PAN / 1–2 chars) → greedy one-to-one assignment with deterministic tie-breaks → cross-period carry-forward → classify leftovers.',
+  t:'Pure functions in <code>app/recon/</code>: normalise into <code>prefix / fy / core / suffix</code> → exact pass (GSTIN + compatible number + each tax head within ±₹1) → fuzzy pass on non-digit parts only (different digits = different invoice) → GSTIN-mismatch check (same PAN, different GSTIN) → greedy one-to-one assignment with deterministic tie-breaks → cross-period carry-forward → classify leftovers.',
   w:'Unsure pairs are labelled "probable match" and never counted as matched until a person accepts them.'},
  {n:'Explain',ph:'Phase 3.6',ai:true,
   s:'For the few pairs that look alike but aren\'t certain, AI writes a one-line note for the reviewer, such as "same invoice; supplier added a prefix". It\'s only a suggestion.',
@@ -618,7 +618,7 @@ const B=[
  {id:'B5',sup:'Mehta Electricals',g:'27AABFM6604R1ZU',inv:'INV-778',dt:'18-10-2025',tx:2000000,c:180000,s:180000,i:0},
  {id:'B6',sup:'Kumar Packaging',g:'27AAHCK3378L1ZZ',inv:'KP/0912',dt:'22-10-2025',tx:800000,c:72000,s:72000,i:0},
  {id:'B7',sup:'Singh Supplies',g:'27AAEFS1290B1ZI',inv:'SS/101',dt:'25-10-2025',tx:500000,c:45000,s:45000,i:0},
- {id:'B8',sup:'Rao Chemicals',g:'27AACCR5541N1Z0',inv:'RC-2290',dt:'09-10-2025',tx:3000000,c:270000,s:270000,i:0}
+ {id:'B8',sup:'Sea Breeze Hotel, Goa',g:'30AALFS2468H1Z6',inv:'SBH/2290',dt:'09-10-2025',tx:2000000,c:180000,s:180000,i:0}
 ];
 const G=[
  {id:'G1',sup:'Sharma Traders',g:'27AAGFS4821K1ZY',inv:'45',dt:'12-10-2025',tx:1000000,c:90000,s:90000,i:0},
@@ -626,7 +626,7 @@ const G=[
  {id:'G3',sup:'Patel Estates',g:'27AAFFP9022Q1ZN',inv:'2024000124',dt:'01-10-2025',tx:2500000,c:225000,s:225000,i:0},
  {id:'G4',sup:'Mehta Electricals',g:'27AABFM6604R1ZU',inv:'INV778',dt:'18-10-2025',tx:1800000,c:162000,s:162000,i:0},
  {id:'G5',sup:'Kumar Packaging',g:'24AAHCK3378L1Z5',inv:'KP/912',dt:'22-10-2025',tx:800000,c:0,s:0,i:144000},
- {id:'G6',sup:'Rao Chemicals',g:'27AACCR5541N1Z0',inv:'RC-2290',dt:'09-10-2025',tx:3000000,c:0,s:0,i:540000},
+ {id:'G6',sup:'Sea Breeze Hotel',g:'30AALFS2468H1Z6',inv:'SBH-2290',dt:'09-10-2025',tx:2000000,c:180000,s:180000,i:0,itc:'N'},
  {id:'G7',sup:'Joshi Hardware',g:'29AAKFJ8807D1Z4',inv:'JH-55',dt:'14-10-2025',tx:1000000,c:0,s:0,i:180000}
 ];
 const tax=r=>r.c+r.s+r.i, tot=r=>r.tx+tax(r);
@@ -647,7 +647,7 @@ const ST={
  matched:{l:'Matched',c:'b-ok'},probable_match:{l:'Probable match',c:'b-info'},gstin_mismatch:{l:'GSTIN mismatch',c:'b-warn'},
  amount_mismatch:{l:'Amount mismatch',c:'b-warn'},tax_head_mismatch:{l:'Tax split mismatch',c:'b-warn'},date_mismatch:{l:'Date mismatch',c:'b-warn'},
  duplicate_in_books:{l:'Duplicate in books',c:'b-warn'},duplicate_in_2b:{l:'Duplicate in 2B',c:'b-warn'},
- missing_in_2b:{l:'Missing in 2B',c:'b-bad'},missing_in_books:{l:'Missing in books',c:'b-info'}
+ missing_in_2b:{l:'Missing in 2B',c:'b-bad'},missing_in_books:{l:'Missing in books',c:'b-info'},itc_blocked:{l:'ITC not available',c:'b-bad'}
 };
 
 /* results per stage (stage index at which each row gets its status) */
@@ -659,7 +659,7 @@ const RES={
  B4:{st:'missing_in_2b',at:4},G3:{st:'missing_in_books',at:4},
  B5:{st:'amount_mismatch',p:'G4',at:4},G4:{st:'amount_mismatch',p:'B5',at:4},
  B7:{st:'missing_in_2b',at:4},
- B8:{st:'tax_head_mismatch',p:'G6',at:4},G6:{st:'tax_head_mismatch',p:'B8',at:4},
+ B8:{st:'matched',p:'G6',at:2,blocked:true},G6:{st:'matched',p:'B8',at:2,blocked:true},
  G7:{st:'missing_in_books',at:4}
 };
 const STAGES=[
@@ -669,24 +669,24 @@ const STAGES=[
  {lab:'1 · Normalise',btn:'Next: exact match →',hl:['B1','G1','B2','G2','B5','G4'],
   s:'First, invoice numbers are cleaned up: capitals, no slashes or dashes, no leading zeros. The financial year ("24-25") and letter prefix ("INV") are kept to one side. Now <b>INV/24-25/0045</b> and <b>45</b> are recognisably the same bill.',
   t:'Each number is split into <code>prefix / fy / core</code> (shown in green under each number). Two numbers are <em>compatible</em> if cores are equal and prefix/FY are each equal or missing on one side. <code>INV/23-24/0045</code> vs <code>INV/24-25/0045</code> would be a conflict, not a match.'},
- {lab:'2 · Exact',btn:'Next: careful near-miss check →',hl:['B1','G1','B2','G2'],
-  s:'Bills from the same supplier, with the same cleaned number and amounts within ₹1, are matched. Gupta Steel\'s ₹1 difference is just rounding. These two pairs are now safe.',
-  t:'Exact pass: same GSTIN + compatible number + taxable value and <em>each</em> tax head within ±₹1. B1↔G1 (prefix/FY missing on one side) and B2↔G2 (₹1.00 total diff) match. B3 has the same key as B2, but G2 is already taken (one-to-one).'},
+ {lab:'2 · Exact',btn:'Next: careful near-miss check →',hl:['B1','G1','B2','G2','B8','G6'],
+  s:'Bills from the same supplier, with the same cleaned number and amounts within ₹1, are matched. Gupta Steel\'s ₹1 difference is just rounding. Those two pairs are safe. <b>Sea Breeze Hotel matches too, but it isn\'t safe:</b> a Goa hotel charged local tax (CGST+SGST) to a Maharashtra business, so GSTR-2B itself marks the credit as <em>not available</em>. The tool shows that reason in plain words: ask the hotel to amend its filing.',
+  t:'Exact pass: same GSTIN + compatible number + taxable value and <em>each</em> tax head within ±₹1. B1↔G1 (prefix/FY missing on one side) and B2↔G2 (₹1.00 total diff) match. B3 has the same key as B2, but G2 is already taken (one-to-one). B8↔G6 also matches, but G6 carries <code>itcavl = N</code> with the POS reason (supplier state = place of supply ≠ recipient state), so its ITC eligibility is blocked. Match status and eligibility are separate fields.'},
  {lab:'3 · Fuzzy + GSTIN',btn:'Next: label everything else →',hl:['B4','G3','B6','G5'],
   s:'<b>The trap:</b> Patel Estates\' rent bills <b>…0123</b> and <b>…0124</b> look 90% alike and have the same amount. A simple tool would pair them, but they\'re two different months\' rent. Our rule: if the <em>digits</em> differ, it\'s a different bill. Meanwhile Kumar Packaging was booked under its Maharashtra registration but filed from Gujarat: same business, wrong GSTIN. That\'s flagged, not matched.',
   t:'rapidfuzz ratio("2024000123","2024000124") = 90, which passes a naive ≥ 90 threshold. Fuzzy comparison is restricted to non-digit parts; differing digit sequences are a hard block. B6↔G5 share PAN <code>AAHCK3378L</code> with state codes 27 vs 24 → <code>gstin_mismatch</code>.'},
- {lab:'4 · Classify',btn:'Show the summary →',hl:['B3','B5','G4','B7','B8','G6','G7','B4','G3'],
-  s:'Everything left gets exactly one label: a duplicate entry, a real amount difference, a tax split the supplier got wrong, a bill the supplier never reported, and one the client never recorded.',
-  t:'Leftovers are classified: B3 <code>duplicate_in_books</code>; B5↔G4 <code>amount_mismatch</code> (₹2,360 diff); B8↔G6 <code>tax_head_mismatch</code> (same total, IGST vs CGST+SGST, intra-state supplier); B4, B7 <code>missing_in_2b</code> (after carry-forward finds nothing); G3, G7 <code>missing_in_books</code>.'},
+ {lab:'4 · Classify',btn:'Show the summary →',hl:['B3','B5','G4','B7','G7','B4','G3'],
+  s:'Everything left gets exactly one label: a duplicate entry, a real amount difference, bills the supplier never reported, and one the client never recorded.',
+  t:'Leftovers are classified: B3 <code>duplicate_in_books</code>; B5↔G4 <code>amount_mismatch</code> (₹2,360 diff); B4, B7 <code>missing_in_2b</code> (after carry-forward finds nothing); G3, G7 <code>missing_in_books</code>.'},
  {lab:'Summary',btn:'Done',hl:[],
-  s:'Of 15 rows, 4 are safely matched. Staff review the rest, biggest rupee value first, and two suppliers get a follow-up message.',
-  t:'Summary is computed from the rows (a test asserts totals equal row sums). "Safe" = matched and ITC-eligible.'}
+  s:'Of 15 rows, 6 are matched, but only 4 are safe to claim: the hotel bill is matched yet blocked by 2B. Staff review the rest, biggest rupee value first, and the suppliers who didn\'t file (or filed wrongly) get a follow-up message.',
+  t:'Summary is computed from the rows (a test asserts totals equal row sums). "Safe" = matched <em>and</em> ITC-eligible; B8 is matched but excluded because <code>itcavl = N</code>.'}
 ];
 let stage=0;
 function cell(r,side){
   const res=RES[r.id], show=res&&stage>=res.at;
   const n=norm(r.inv);
-  const status=show?'<span class="badge '+ST[res.st].c+'">'+ST[res.st].l+'</span>'+(res.p?'<div class="pairid">↔ '+res.p+'</div>':''):(stage>=1?'<span class="badge b-mut">pending</span>':'');
+  const status=show?'<span class="badge '+ST[res.st].c+'">'+ST[res.st].l+'</span>'+(res.blocked?'<div style="margin-top:3px"><span class="badge b-bad">ITC not available</span></div>':'')+(res.p?'<div class="pairid">↔ '+res.p+'</div>':''):(stage>=1?'<span class="badge b-mut">pending</span>':'');
   return '<tr data-id="'+r.id+'"><td class="mono">'+r.id+'</td><td>'+r.sup+'<span class="gst">'+r.g+'</span></td>'+
    '<td><span class="inv">'+r.inv+'</span>'+(stage>=1?'<span class="key">'+keyStr(n)+'</span>':'')+'</td>'+
    '<td class="amt">'+rs(tot(r))+'<span class="gst">'+(r.i?'IGST '+rs(r.i):'C+S '+rs(r.c+r.s))+'</span></td><td>'+status+'</td></tr>';
@@ -704,14 +704,15 @@ function renderDemo(){
   if(stage===STAGES.length-1){
     const byId=Object.fromEntries([...B,...G].map(r=>[r.id,r]));
     const books=B.map(r=>[r,RES[r.id].st]);
-    const safe=books.filter(x=>x[1]==='matched').reduce((a,x)=>a+tax(x[0]),0);
+    const safe=books.filter(x=>x[1]==='matched'&&!RES[x[0].id].blocked).reduce((a,x)=>a+tax(x[0]),0);
+    const blocked=books.filter(x=>RES[x[0].id].blocked).reduce((a,x)=>a+tax(x[0]),0);
     const risk=books.filter(x=>x[1]==='missing_in_2b').reduce((a,x)=>a+tax(x[0]),0);
-    const review=books.filter(x=>!['matched','missing_in_2b'].includes(x[1])).reduce((a,x)=>a+tax(x[0]),0);
+    const review=blocked+books.filter(x=>!['matched','missing_in_2b'].includes(x[1])).reduce((a,x)=>a+tax(x[0]),0);
     const extra=G.filter(r=>RES[r.id].st==='missing_in_books').reduce((a,r)=>a+tax(r),0);
     sum.innerHTML=
      '<div class="card ok"><small>ITC safe to claim</small><strong>'+rs(safe)+'</strong></div>'+
      '<div class="card bad"><small>ITC at risk (supplier didn\'t file)</small><strong>'+rs(risk)+'</strong></div>'+
-     '<div class="card warn"><small>ITC under review</small><strong>'+rs(review)+'</strong></div>'+
+     '<div class="card warn"><small>ITC under review or blocked</small><strong>'+rs(review)+'</strong></div>'+
      '<div class="card info"><small>In 2B, not in books</small><strong>'+rs(extra)+'</strong></div>';
     sum.classList.remove('hidden');
   } else sum.classList.add('hidden');
@@ -724,14 +725,15 @@ audBtns.forEach(b=>b.addEventListener('click',renderDemo));
 const SDESC={
  matched:['Same bill on both sides. Credit is safe to claim (if the bill is eligible).','No action.'],
  probable_match:['Looks like the same bill but the system isn\'t certain.','A person accepts or rejects it.'],
- gstin_mismatch:['Same bill, but the supplier\'s GST number differs, often the wrong branch.','Fix the GSTIN in the books.'],
+ gstin_mismatch:['Same bill, but booked under another GST number of the same supplier, e.g. head office instead of the branch that filed. (If the supplier used the wrong <em>buyer</em> number, the bill never reaches 2B and shows as missing instead.)','Fix the GSTIN in the books, or ask the supplier which registration is right.'],
  amount_mismatch:['Same bill, but the amounts differ by more than ₹1.','Check the bill; ask the supplier to amend.'],
- tax_head_mismatch:['Same total, but the tax was split the wrong way (IGST vs CGST+SGST).','Ask the supplier to correct the filing.'],
+ tax_head_mismatch:['Rare: same total, but books and 2B disagree on IGST vs CGST+SGST. Tally and the GST portal both set the tax type from the place of supply, so this usually means one side used a different place of supply.','Ask the supplier to correct the filing.'],
  date_mismatch:['Same bill and amount, but the dates are far apart.','Confirm the correct date.'],
  duplicate_in_books:['The client entered the same bill twice.','Remove the extra entry so credit isn\'t claimed twice.'],
  duplicate_in_2b:['The supplier reported the same bill twice.','Claim it once; tell the supplier.'],
  missing_in_2b:['In the client\'s books but the supplier never reported it.','Follow up with the supplier. Credit is at risk.'],
- missing_in_books:['The supplier reported it, but the client never recorded it.','Find the bill and record it. Credit may be unclaimed.']
+ missing_in_books:['The supplier reported it, but the client never recorded it.','Find the bill and record it. Credit may be unclaimed.'],
+ itc_blocked:['A flag, not a status: the bill matches, but GSTR-2B says credit is not available, e.g. an out-of-state hotel charged local tax.','Show 2B\'s reason in plain words; ask the supplier to amend.']
 };
 document.getElementById('statusList').innerHTML=Object.keys(SDESC).map(k=>
  '<div class="status"><span class="badge '+ST[k].c+'">'+ST[k].l+'</span><b>'+SDESC[k][0]+'</b><p>→ '+SDESC[k][1]+' <code style="color:var(--ink-3)" data-aud="tech">'+k+'</code></p></div>').join('');
