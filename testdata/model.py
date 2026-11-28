@@ -118,3 +118,77 @@ class Truth:
     suppliers: list[Supplier] = field(default_factory=list)
     invoices: list[Invoice] = field(default_factory=list)
     periods: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class Gstr2bRecord:
+    """One document as it appears in a client's GSTR-2B for one return period."""
+
+    row_id: str  # stable id used by the answer key
+    uid: str  # the real-world document this row represents
+    client_key: str
+    return_period: str  # YYYYMM of the 2B this row is in
+    supplier_gstin: str
+    trade_name: str
+    supplier_period: str  # YYYYMM the supplier reported it in (GSTR-1)
+    supplier_filing_date: date
+    number: str
+    invoice_date: date
+    doc_type: Literal["invoice", "credit_note"]
+    items: tuple[Item, ...]
+    total: Decimal
+    place_of_supply: str
+    reverse_charge: bool
+    itc_available: bool
+    itc_reason_code: str | None  # portal `rsn` code
+    irn: str | None
+    original_number: str | None = None  # set for amendments (b2ba)
+    original_date: date | None = None
+
+    @property
+    def taxable_value(self) -> Decimal:
+        return sum((i.taxable for i in self.items), Decimal("0.00"))
+
+    @property
+    def igst(self) -> Decimal:
+        return sum((i.igst for i in self.items), Decimal("0.00"))
+
+    @property
+    def cgst(self) -> Decimal:
+        return sum((i.cgst for i in self.items), Decimal("0.00"))
+
+    @property
+    def sgst(self) -> Decimal:
+        return sum((i.sgst for i in self.items), Decimal("0.00"))
+
+    @property
+    def cess(self) -> Decimal:
+        return sum((i.cess for i in self.items), Decimal("0.00"))
+
+    @property
+    def section(self) -> str:
+        if self.doc_type == "credit_note":
+            return "cdnr"
+        return "b2ba" if self.original_number is not None else "b2b"
+
+
+@dataclass(frozen=True)
+class BookRecord:
+    """One row of a client's purchase register (books) for one period."""
+
+    row_id: str
+    uid: str
+    client_key: str
+    period: str  # YYYYMM it was booked in
+    voucher_no: int
+    supplier_gstin: str
+    supplier_name: str
+    number: str
+    invoice_date: date
+    doc_type: Literal["invoice", "credit_note"]
+    taxable_value: Decimal
+    igst: Decimal
+    cgst: Decimal
+    sgst: Decimal
+    cess: Decimal
+    total: Decimal
