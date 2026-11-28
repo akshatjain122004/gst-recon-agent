@@ -1,0 +1,13 @@
+.venv
+.git
+.env
+.env.*
+private_data
+storage
+frontend
+tests
+testdata
+docs
+**/__pycache__
+.pytest_cache
+.ruff_cache
