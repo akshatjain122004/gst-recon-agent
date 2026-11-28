@@ -76,7 +76,10 @@ class ParseIssue(BaseModel):
     model_config = ConfigDict(frozen=True)
 
     severity: Severity
-    position: int | None  # None for file-level issues
+    # What kind of problem, for filtering the report: invalid_value, non_invoice_row,
+    # ambiguous_date, total_mismatch, unreadable_file, ... (2.4 adds the validation codes).
+    code: str = "invalid_value"
+    position: int | None  # row / document number; None for file-level issues
     location: str  # JSON path ("b2b[0].inv[3]") or Excel cell area ("B2B row 12")
     field: str | None
     message: str
