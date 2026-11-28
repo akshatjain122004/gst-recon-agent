@@ -5,6 +5,7 @@ The error injector (Phase 1.5) works on these records.
 """
 
 import hashlib
+from dataclasses import replace
 from datetime import date, timedelta
 
 from testdata.invoices import period_dates
@@ -83,23 +84,28 @@ def to_book(inv: Invoice, row_id: str, voucher_no: int) -> BookRecord:
 
 def assign_row_ids(
     gstr2b: list[Gstr2bRecord], books: list[BookRecord]
-) -> tuple[list[Gstr2bRecord], list[BookRecord]]:
-    """Stable ids in file order: G-<client>-<period>-NNNN and B-<client>-<period>-NNNN."""
-    from dataclasses import replace
+) -> tuple[list[Gstr2bRecord], list[BookRecord], dict[str, str]]:
+    """Stable ids in file order: G-<client>-<period>-NNNN and B-<client>-<period>-NNNN.
 
+    Input rows must carry unique temporary ids; returns {temporary id: final id}.
+    """
+    temp_ids = [r.row_id for r in (*gstr2b, *books)]
+    if len(set(temp_ids)) != len(temp_ids):
+        raise ValueError("temporary row ids must be unique")
     counters: dict[tuple[str, str, str], int] = {}
+    mapping: dict[str, str] = {}
 
-    def nxt(side: str, client: str, period: str) -> str:
+    def nxt(side: str, client: str, period: str, temp: str) -> str:
         key = (side, client, period)
         counters[key] = counters.get(key, 0) + 1
-        return f"{side}-{client}-{period}-{counters[key]:04d}"
+        mapping[temp] = f"{side}-{client}-{period}-{counters[key]:04d}"
+        return mapping[temp]
 
     g_sorted = sorted(gstr2b, key=gstr2b_file_order)
     b_sorted = sorted(books, key=lambda b: (b.client_key, b.period, b.voucher_no))
-    return (
-        [replace(g, row_id=nxt("G", g.client_key, g.return_period)) for g in g_sorted],
-        [replace(b, row_id=nxt("B", b.client_key, b.period)) for b in b_sorted],
-    )
+    g_out = [replace(g, row_id=nxt("G", g.client_key, g.return_period, g.row_id)) for g in g_sorted]
+    b_out = [replace(b, row_id=nxt("B", b.client_key, b.period, b.row_id)) for b in b_sorted]
+    return g_out, b_out, mapping
 
 
 def gstr2b_file_order(g: Gstr2bRecord) -> tuple:
@@ -117,11 +123,15 @@ def gstr2b_file_order(g: Gstr2bRecord) -> tuple:
 
 
 def clean_sides(truth: Truth) -> tuple[list[Gstr2bRecord], list[BookRecord]]:
-    gstr2b = [to_2b(inv, "") for inv in truth.invoices]
+    """Every invoice on both sides, no errors. For writer tests."""
+    gstr2b = [to_2b(inv, f"g{n}") for n, inv in enumerate(truth.invoices)]
     books = []
     vouchers: dict[tuple[str, str], int] = {}
-    for inv in sorted(truth.invoices, key=lambda i: (i.client_key, i.period, i.invoice_date)):
+    for n, inv in enumerate(
+        sorted(truth.invoices, key=lambda i: (i.client_key, i.period, i.invoice_date))
+    ):
         key = (inv.client_key, inv.period)
         vouchers[key] = vouchers.get(key, 0) + 1
-        books.append(to_book(inv, "", vouchers[key]))
-    return assign_row_ids(gstr2b, books)
+        books.append(to_book(inv, f"b{n}", vouchers[key]))
+    g, b, _ = assign_row_ids(gstr2b, books)
+    return g, b
