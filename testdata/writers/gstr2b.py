@@ -189,7 +189,7 @@ def _xlsx_rows(rec: Gstr2bRecord) -> list[list[Any]]:
         reason = F.ITC_REASONS[rec.itc_reason_code]["portal"] if rec.itc_reason_code else ""
         tail = [
             STATE_CODES[rec.place_of_supply],
-            "Yes" if rec.reverse_charge else "No",
+            F.XLSX_YES if rec.reverse_charge else F.XLSX_NO,
             item.rate,
             item.taxable,
             item.igst,
@@ -198,7 +198,7 @@ def _xlsx_rows(rec: Gstr2bRecord) -> list[list[Any]]:
             item.cess,
             mmyyyy(rec.supplier_period),
             rec.supplier_filing_date.strftime(xd),
-            "Yes" if rec.itc_available else "No",
+            F.XLSX_YES if rec.itc_available else F.XLSX_NO,
             reason,
             "",
             F.SOURCE_E_INVOICE if rec.irn else "",
@@ -222,11 +222,11 @@ def write_gstr2b_xlsx(
     ordered = sorted(records, key=gstr2b_file_order)
     wb = new_workbook()
     readme = wb.active
-    readme.title = "Read me"
+    readme.title = F.XLSX_SHEET_README
     readme["A1"] = "Goods and Services Tax - GSTR-2B (synthetic test data)"
     readme["A1"].font = Font(bold=True)
-    readme["A3"], readme["B3"] = "GSTIN", client.gstin
-    readme["A4"], readme["B4"] = "Tax period", mmyyyy(period)
+    readme["A3"], readme["B3"] = F.XLSX_README_GSTIN, client.gstin
+    readme["A4"], readme["B4"] = F.XLSX_README_PERIOD, mmyyyy(period)
 
     layouts = {
         F.SECTION_B2B: (F.XLSX_SHEET_B2B, F.XLSX_B2B_COLUMNS),

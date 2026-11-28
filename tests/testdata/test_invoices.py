@@ -53,6 +53,13 @@ def test_rates_are_valid_on_the_invoice_date(truth: Truth) -> None:
             assert item.rate in valid_rates_on(inv.invoice_date), inv.uid
 
 
+def test_one_item_per_rate_per_invoice(truth: Truth) -> None:
+    """GSTR-1 reports one line per rate, which is how 2B Excel rows group into invoices."""
+    for inv in truth.invoices:
+        rates = [i.rate for i in inv.items]
+        assert len(rates) == len(set(rates)), inv.uid
+
+
 def test_both_rate_schedules_appear(truth: Truth) -> None:
     rates = {i.rate for inv in truth.invoices for i in inv.items}
     assert Decimal("12") in rates and Decimal("40") in rates

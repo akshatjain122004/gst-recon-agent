@@ -8,7 +8,7 @@
       "b2b": [
         {
           "ctin": "09YTVCB0829K1ZD",
-          "trdnm": "BARMAN & SONS",
+          "trdnm": "HAYER & SONS",
           "supfildt": "12-11-2025",
           "supprd": "102025",
           "inv": [
@@ -64,7 +64,7 @@
         },
         {
           "ctin": "10CGHPR8414Z1ZF",
-          "trdnm": "RAMAKRISHNAN HAYER PHARMA",
+          "trdnm": "SAINI RAMAKRISHNAN PHARMA",
           "supfildt": "09-11-2025",
           "supprd": "102025",
           "inv": [
@@ -135,7 +135,7 @@
         },
         {
           "ctin": "10EAWTC9797R1Z9",
-          "trdnm": "GADE LATA PHARMA",
+          "trdnm": "MITRA GADE PHARMA",
           "supfildt": "12-11-2025",
           "supprd": "102025",
           "inv": [
@@ -263,7 +263,7 @@
         },
         {
           "ctin": "10HKAAZ0942B1ZF",
-          "trdnm": "KUNDA PHARMA",
+          "trdnm": "NAGI PHARMA",
           "supfildt": "09-11-2025",
           "supprd": "102025",
           "inv": [
@@ -664,7 +664,7 @@
         },
         {
           "ctin": "10ZZXPF1565O1Z9",
-          "trdnm": "SHREE RAMASWAMY ENTERPRISES",
+          "trdnm": "SHREE KUNDA ENTERPRISES",
           "supfildt": "09-11-2025",
           "supprd": "102025",
           "inv": [
@@ -849,7 +849,7 @@
         },
         {
           "ctin": "13CXATF2574I1ZI",
-          "trdnm": "SHREE MITRA & SONS",
+          "trdnm": "SHREE BARMAN & SONS",
           "supfildt": "10-11-2025",
           "supprd": "102025",
           "inv": [
@@ -905,7 +905,7 @@
         },
         {
           "ctin": "17BGNCQ2219H1ZY",
-          "trdnm": "VENKATESH GOEL PACKAGING",
+          "trdnm": "LATA VENKATESH PACKAGING",
           "supfildt": "11-11-2025",
           "supprd": "102025",
           "inv": [
@@ -934,7 +934,7 @@
         },
         {
           "ctin": "18CWJTP6447D1ZY",
-          "trdnm": "DUGAL AGENCIES",
+          "trdnm": "BAL AGENCIES",
           "supfildt": "11-11-2025",
           "supprd": "102025",
           "inv": [
@@ -1161,7 +1161,7 @@
         },
         {
           "ctin": "20CREHV5082I1Z3",
-          "trdnm": "KANT ROADWAYS",
+          "trdnm": "KUNDA ROADWAYS",
           "supfildt": "10-11-2025",
           "supprd": "102025",
           "inv": [
@@ -1217,7 +1217,7 @@
         },
         {
           "ctin": "23EKPCC9225V1Z0",
-          "trdnm": "KUNDA ENTERPRISES",
+          "trdnm": "BUTALA ENTERPRISES",
           "supfildt": "10-11-2025",
           "supprd": "102025",
           "inv": [
@@ -1339,7 +1339,7 @@
         },
         {
           "ctin": "23IHTPJ4164R1ZD",
-          "trdnm": "BASSI FACILITY SERVICES",
+          "trdnm": "LOKE FACILITY SERVICES",
           "supfildt": "09-11-2025",
           "supprd": "102025",
           "inv": [
@@ -1368,7 +1368,7 @@
         },
         {
           "ctin": "23NBLBS4921E1Z6",
-          "trdnm": "SHREE WALIA TRADERS",
+          "trdnm": "SHREE RAMASWAMY TRADERS",
           "supfildt": "09-11-2025",
           "supprd": "102025",
           "inv": [
@@ -1544,7 +1544,7 @@
         },
         {
           "ctin": "23PIUBW1478S1ZD",
-          "trdnm": "DUGAL NAGI STEEL",
+          "trdnm": "TRIVEDI DUGAL STEEL",
           "supfildt": "12-11-2025",
           "supprd": "102025",
           "inv": [
@@ -1552,7 +1552,7 @@
               "inum": "C416",
               "typ": "R",
               "dt": "13-09-2025",
-              "val": 31237.00,
+              "val": 870.00,
               "pos": "23",
               "rev": "N",
               "itcavl": "Y",
@@ -1565,15 +1565,6 @@
                   "igst": 0.00,
                   "cgst": 20.71,
                   "sgst": 20.71,
-                  "cess": 0.00
-                },
-                {
-                  "num": 2,
-                  "rt": 5,
-                  "txval": 28920.98,
-                  "igst": 0.00,
-                  "cgst": 723.02,
-                  "sgst": 723.02,
                   "cess": 0.00
                 }
               ]
@@ -1834,7 +1825,7 @@
               "inum": "C738",
               "typ": "R",
               "dt": "08-10-2025",
-              "val": 15902.00,
+              "val": 6627.00,
               "pos": "23",
               "rev": "N",
               "itcavl": "Y",
@@ -1847,15 +1838,6 @@
                   "igst": 0.00,
                   "cgst": 505.45,
                   "sgst": 505.45,
-                  "cess": 0.00
-                },
-                {
-                  "num": 2,
-                  "rt": 18,
-                  "txval": 7860.19,
-                  "igst": 0.00,
-                  "cgst": 707.42,
-                  "sgst": 707.42,
                   "cess": 0.00
                 }
               ]
@@ -2137,7 +2119,7 @@
         },
         {
           "ctin": "23RWQJW4413O1ZP",
-          "trdnm": "SHETTY PROPERTIES",
+          "trdnm": "PARSA PROPERTIES",
           "supfildt": "12-11-2025",
           "supprd": "102025",
           "inv": [
@@ -2166,7 +2148,7 @@
         },
         {
           "ctin": "23TNZHU1315R1Z2",
-          "trdnm": "BAL TRADERS",
+          "trdnm": "WALIA TRADERS",
           "supfildt": "10-11-2025",
           "supprd": "102025",
           "inv": [
@@ -2342,7 +2324,7 @@
         },
         {
           "ctin": "23UQFAZ0145K1Z0",
-          "trdnm": "BAL SAINI DISTRIBUTORS",
+          "trdnm": "MAGAR BAL DISTRIBUTORS",
           "supfildt": "12-11-2025",
           "supprd": "102025",
           "inv": [
@@ -2434,7 +2416,7 @@
               "inum": "TAX-0192",
               "typ": "R",
               "dt": "27-10-2025",
-              "val": 30936.00,
+              "val": 30252.00,
               "pos": "23",
               "rev": "N",
               "itcavl": "Y",
@@ -2448,15 +2430,6 @@
                   "cgst": 2307.38,
                   "sgst": 2307.38,
                   "cess": 0.00
-                },
-                {
-                  "num": 2,
-                  "rt": 18,
-                  "txval": 579.69,
-                  "igst": 0.00,
-                  "cgst": 52.17,
-                  "sgst": 52.17,
-                  "cess": 0.00
                 }
               ]
             }
@@ -2464,7 +2437,7 @@
         },
         {
           "ctin": "23VNWJK1838Q1ZY",
-          "trdnm": "RAU NADKARNI PHARMA",
+          "trdnm": "GOEL RAU PHARMA",
           "supfildt": "09-11-2025",
           "supprd": "102025",
           "inv": [
@@ -2544,7 +2517,7 @@
         },
         {
           "ctin": "23ZKRJA3373O1ZH",
-          "trdnm": "MAGAR ENTERPRISES",
+          "trdnm": "KUNDA ENTERPRISES",
           "supfildt": "09-11-2025",
           "supprd": "102025",
           "inv": [
@@ -2648,7 +2621,7 @@
         },
         {
           "ctin": "23ZRYGX8908H1ZO",
-          "trdnm": "BAIL BUTALA TEXTILES",
+          "trdnm": "DUGAL BAIL TEXTILES",
           "supfildt": "09-11-2025",
           "supprd": "102025",
           "inv": [
@@ -2698,7 +2671,7 @@
               "inum": "INV-0354",
               "typ": "R",
               "dt": "12-10-2025",
-              "val": 15833.00,
+              "val": 14129.00,
               "pos": "23",
               "rev": "N",
               "itcavl": "Y",
@@ -2711,15 +2684,6 @@
                   "igst": 0.00,
                   "cgst": 1077.66,
                   "sgst": 1077.66,
-                  "cess": 0.00
-                },
-                {
-                  "num": 2,
-                  "rt": 18,
-                  "txval": 1443.77,
-                  "igst": 0.00,
-                  "cgst": 129.94,
-                  "sgst": 129.94,
                   "cess": 0.00
                 }
               ]
@@ -2749,7 +2713,7 @@
         },
         {
           "ctin": "36OKDLO0296F1Z0",
-          "trdnm": "HOTEL TRIVEDI RESIDENCY",
+          "trdnm": "HOTEL MANE RESIDENCY",
           "supfildt": "11-11-2025",
           "supprd": "102025",
           "inv": [
@@ -2884,7 +2848,7 @@
       "cdnr": [
         {
           "ctin": "13CXATF2574I1ZI",
-          "trdnm": "SHREE MITRA & SONS",
+          "trdnm": "SHREE BARMAN & SONS",
           "supfildt": "10-11-2025",
           "supprd": "102025",
           "nt": [
@@ -2917,7 +2881,7 @@
         },
         {
           "ctin": "23NBLBS4921E1Z6",
-          "trdnm": "SHREE WALIA TRADERS",
+          "trdnm": "SHREE RAMASWAMY TRADERS",
           "supfildt": "09-11-2025",
           "supprd": "102025",
           "nt": [
@@ -2947,7 +2911,7 @@
         },
         {
           "ctin": "23PIUBW1478S1ZD",
-          "trdnm": "DUGAL NAGI STEEL",
+          "trdnm": "TRIVEDI DUGAL STEEL",
           "supfildt": "12-11-2025",
           "supprd": "102025",
           "nt": [
@@ -3003,7 +2967,7 @@
       "b2b": [
         {
           "ctin": "09YTVCB0829K1ZD",
-          "trdnm": "BARMAN & SONS",
+          "trdnm": "HAYER & SONS",
           "ttldocs": 2,
           "txval": 563539.86,
           "igst": 64017.85,
@@ -3013,7 +2977,7 @@
         },
         {
           "ctin": "10CGHPR8414Z1ZF",
-          "trdnm": "RAMAKRISHNAN HAYER PHARMA",
+          "trdnm": "SAINI RAMAKRISHNAN PHARMA",
           "ttldocs": 3,
           "txval": 251737.05,
           "igst": 44981.44,
@@ -3023,7 +2987,7 @@
         },
         {
           "ctin": "10EAWTC9797R1Z9",
-          "trdnm": "GADE LATA PHARMA",
+          "trdnm": "MITRA GADE PHARMA",
           "ttldocs": 5,
           "txval": 291401.12,
           "igst": 42952.99,
@@ -3033,7 +2997,7 @@
         },
         {
           "ctin": "10HKAAZ0942B1ZF",
-          "trdnm": "KUNDA PHARMA",
+          "trdnm": "NAGI PHARMA",
           "ttldocs": 16,
           "txval": 882199.42,
           "igst": 83643.38,
@@ -3043,7 +3007,7 @@
         },
         {
           "ctin": "10ZZXPF1565O1Z9",
-          "trdnm": "SHREE RAMASWAMY ENTERPRISES",
+          "trdnm": "SHREE KUNDA ENTERPRISES",
           "ttldocs": 8,
           "txval": 1042831.52,
           "igst": 124568.15,
@@ -3053,7 +3017,7 @@
         },
         {
           "ctin": "13CXATF2574I1ZI",
-          "trdnm": "SHREE MITRA & SONS",
+          "trdnm": "SHREE BARMAN & SONS",
           "ttldocs": 2,
           "txval": 123229.85,
           "igst": 22181.37,
@@ -3063,7 +3027,7 @@
         },
         {
           "ctin": "17BGNCQ2219H1ZY",
-          "trdnm": "VENKATESH GOEL PACKAGING",
+          "trdnm": "LATA VENKATESH PACKAGING",
           "ttldocs": 1,
           "txval": 461989.71,
           "igst": 13859.69,
@@ -3073,7 +3037,7 @@
         },
         {
           "ctin": "18CWJTP6447D1ZY",
-          "trdnm": "DUGAL AGENCIES",
+          "trdnm": "BAL AGENCIES",
           "ttldocs": 10,
           "txval": 993892.71,
           "igst": 170020.58,
@@ -3083,7 +3047,7 @@
         },
         {
           "ctin": "20CREHV5082I1Z3",
-          "trdnm": "KANT ROADWAYS",
+          "trdnm": "KUNDA ROADWAYS",
           "ttldocs": 2,
           "txval": 175307.41,
           "igst": 8765.37,
@@ -3093,7 +3057,7 @@
         },
         {
           "ctin": "23EKPCC9225V1Z0",
-          "trdnm": "KUNDA ENTERPRISES",
+          "trdnm": "BUTALA ENTERPRISES",
           "ttldocs": 5,
           "txval": 395652.06,
           "igst": 0.00,
@@ -3103,7 +3067,7 @@
         },
         {
           "ctin": "23IHTPJ4164R1ZD",
-          "trdnm": "BASSI FACILITY SERVICES",
+          "trdnm": "LOKE FACILITY SERVICES",
           "ttldocs": 1,
           "txval": 30000.00,
           "igst": 0.00,
@@ -3113,7 +3077,7 @@
         },
         {
           "ctin": "23NBLBS4921E1Z6",
-          "trdnm": "SHREE WALIA TRADERS",
+          "trdnm": "SHREE RAMASWAMY TRADERS",
           "ttldocs": 8,
           "txval": 905340.74,
           "igst": 0.00,
@@ -3123,17 +3087,17 @@
         },
         {
           "ctin": "23PIUBW1478S1ZD",
-          "trdnm": "DUGAL NAGI STEEL",
+          "trdnm": "TRIVEDI DUGAL STEEL",
           "ttldocs": 27,
-          "txval": 2309629.44,
+          "txval": 2272848.27,
           "igst": 0.00,
-          "cgst": 167088.14,
-          "sgst": 167088.14,
+          "cgst": 165657.70,
+          "sgst": 165657.70,
           "cess": 0.00
         },
         {
           "ctin": "23RWQJW4413O1ZP",
-          "trdnm": "SHETTY PROPERTIES",
+          "trdnm": "PARSA PROPERTIES",
           "ttldocs": 1,
           "txval": 44000.00,
           "igst": 0.00,
@@ -3143,7 +3107,7 @@
         },
         {
           "ctin": "23TNZHU1315R1Z2",
-          "trdnm": "BAL TRADERS",
+          "trdnm": "WALIA TRADERS",
           "ttldocs": 8,
           "txval": 739952.41,
           "igst": 0.00,
@@ -3153,17 +3117,17 @@
         },
         {
           "ctin": "23UQFAZ0145K1Z0",
-          "trdnm": "BAL SAINI DISTRIBUTORS",
+          "trdnm": "MAGAR BAL DISTRIBUTORS",
           "ttldocs": 5,
-          "txval": 281010.77,
+          "txval": 280431.08,
           "igst": 0.00,
-          "cgst": 25255.80,
-          "sgst": 25255.80,
+          "cgst": 25203.63,
+          "sgst": 25203.63,
           "cess": 0.00
         },
         {
           "ctin": "23VNWJK1838Q1ZY",
-          "trdnm": "RAU NADKARNI PHARMA",
+          "trdnm": "GOEL RAU PHARMA",
           "ttldocs": 3,
           "txval": 423186.37,
           "igst": 0.00,
@@ -3173,7 +3137,7 @@
         },
         {
           "ctin": "23ZKRJA3373O1ZH",
-          "trdnm": "MAGAR ENTERPRISES",
+          "trdnm": "KUNDA ENTERPRISES",
           "ttldocs": 4,
           "txval": 139427.11,
           "igst": 0.00,
@@ -3183,17 +3147,17 @@
         },
         {
           "ctin": "23ZRYGX8908H1ZO",
-          "trdnm": "BAIL BUTALA TEXTILES",
+          "trdnm": "DUGAL BAIL TEXTILES",
           "ttldocs": 4,
-          "txval": 23805.37,
+          "txval": 22361.60,
           "igst": 0.00,
-          "cgst": 1517.56,
-          "sgst": 1517.56,
+          "cgst": 1387.62,
+          "sgst": 1387.62,
           "cess": 0.00
         },
         {
           "ctin": "36OKDLO0296F1Z0",
-          "trdnm": "HOTEL TRIVEDI RESIDENCY",
+          "trdnm": "HOTEL MANE RESIDENCY",
           "ttldocs": 5,
           "txval": 79395.29,
           "igst": 0.00,
@@ -3205,7 +3169,7 @@
       "cdnr": [
         {
           "ctin": "13CXATF2574I1ZI",
-          "trdnm": "SHREE MITRA & SONS",
+          "trdnm": "SHREE BARMAN & SONS",
           "ttldocs": 1,
           "txval": 18707.54,
           "igst": 3367.36,
@@ -3215,7 +3179,7 @@
         },
         {
           "ctin": "23NBLBS4921E1Z6",
-          "trdnm": "SHREE WALIA TRADERS",
+          "trdnm": "SHREE RAMASWAMY TRADERS",
           "ttldocs": 1,
           "txval": 359.95,
           "igst": 0.00,
@@ -3225,7 +3189,7 @@
         },
         {
           "ctin": "23PIUBW1478S1ZD",
-          "trdnm": "DUGAL NAGI STEEL",
+          "trdnm": "TRIVEDI DUGAL STEEL",
           "ttldocs": 2,
           "txval": 30673.86,
           "igst": 0.00,

@@ -240,7 +240,11 @@ def _items_for(
     for _ in range(n_items):
         rate = pick_rate(rng, on)
         cess = _CESS_RATE_ON_28 if rate == 28 and rng.random() < 0.3 else ZERO
-        items_list.append(make_item(rate, _random_taxable(rng), intra, cess_rate=cess))
+        item = make_item(rate, _random_taxable(rng), intra, cess_rate=cess)
+        # GSTR-1 reports one line per rate per invoice, so a repeated rate is dropped (after
+        # drawing it, so the random stream and every other invoice stay the same).
+        if all(i.rate != rate for i in items_list):
+            items_list.append(item)
     return tuple(items_list), pos, False, True, None
 
 
