@@ -1,6 +1,6 @@
 # GST Reconciliation Agent
 
-![CI](https://github.com/OWNER/gst-recon-agent/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/akshatjain122004/gst-recon-agent/actions/workflows/ci.yml/badge.svg)
 
 Reconciles a client's purchase register against GSTR-2B for small CA firms in India and shows staff only the exceptions.
 
