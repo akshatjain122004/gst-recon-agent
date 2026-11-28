@@ -47,6 +47,11 @@ MESSAGES: dict[str, tuple[Severity, str, str]] = {
         "Supplier GSTIN {gstin!r} is not valid ({problem}); fix it before matching",
         "सप्लायर GSTIN {gstin!r} सही नहीं है ({problem}); मिलान से पहले ठीक करें",
     ),
+    "number_too_long": (
+        "error",
+        "Invoice number {number!r} is longer than {limit} characters; it can't be stored",
+        "इनवॉइस नंबर {number!r} {limit} अक्षरों से लंबा है; इसे सहेजा नहीं जा सकता",
+    ),
     "no_gstin": (
         "warning",
         "No supplier GSTIN: an unregistered supplier, so no ITC",
@@ -211,6 +216,16 @@ def _state(code: str | None) -> str:
 # ---- checks -----------------------------------------------------------------------------
 
 
+MAX_NUMBER_LENGTH = 64  # invoice_number_raw column
+
+
+def _check_number(doc: _Doc) -> Iterable[ParseIssue]:
+    if len(doc.number) > MAX_NUMBER_LENGTH:
+        yield _issue(
+            doc, "number_too_long", number=doc.number[:20] + "...", limit=MAX_NUMBER_LENGTH
+        )
+
+
 def _check_gstin(doc: _Doc) -> Iterable[ParseIssue]:
     if doc.gstin is None:
         yield _issue(doc, "no_gstin")
@@ -325,6 +340,7 @@ def _report(
     issues = list(file_issues) + list(parse_issues)
     for doc in docs:
         issues += [
+            *_check_number(doc),
             *_check_gstin(doc),
             *_check_rates(doc),
             *_check_tax_type(doc, client_state),

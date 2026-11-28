@@ -7,6 +7,7 @@ Seeding and cleanup use the owner role, which bypasses RLS.
 
 import os
 import secrets
+import tempfile
 import uuid
 from collections.abc import Iterator
 from dataclasses import dataclass
@@ -32,6 +33,8 @@ os.environ["ENV"] = "test"
 if TEST_ENV.test_database_url:
     os.environ["DATABASE_URL"] = TEST_ENV.test_database_url
     os.environ["MIGRATION_DATABASE_URL"] = TEST_ENV.test_migration_database_url
+# Uploaded files go to a throwaway folder, never the dev storage.
+os.environ["STORAGE_DIR"] = tempfile.mkdtemp(prefix="gst-test-storage-")
 if len(os.environ.get("JWT_SECRET", "")) < 32:
     os.environ["JWT_SECRET"] = secrets.token_urlsafe(48)
 

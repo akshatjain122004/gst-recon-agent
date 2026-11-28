@@ -147,6 +147,19 @@ class ImportBatch(Base):
         period_check("period"),
         enum_check("file_type", FileType),
         CheckConstraint("superseded_by IS NULL OR superseded_by <> id", name="not_self_superseded"),
+        CheckConstraint(
+            "NOT (is_active AND superseded_by IS NOT NULL)", name="active_not_superseded"
+        ),
+        # At most one active batch per client, period and file type: rows are never doubled.
+        Index(
+            "uq_import_batches_one_active",
+            "firm_id",
+            "client_id",
+            "period",
+            "file_type",
+            unique=True,
+            postgresql_where=text("is_active"),
+        ),
     )
 
     id: Mapped[uuid.UUID] = _uuid_pk()
@@ -157,6 +170,9 @@ class ImportBatch(Base):
     document_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True))
     uploaded_by: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True))
     superseded_by: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True))
+    is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("false"))
+    # The ImportReport (rows read / valid, every issue in English and Hindi) as JSON.
+    report: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
     created_at: Mapped[datetime] = _created_at()
 
 
@@ -241,6 +257,11 @@ class _InvoiceColumns:
     document_type: Mapped[str] = mapped_column(
         String(20), nullable=False, server_default=text(f"'{DocumentType.INVOICE.value}'")
     )
+    # Import validation: an error holds the row back from matching; codes of every issue.
+    held_back: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("false"))
+    import_issues: Mapped[list[str]] = mapped_column(
+        JSONB, nullable=False, server_default=text("'[]'::jsonb")
+    )
     created_at: Mapped[datetime] = _created_at()
 
 
@@ -255,7 +276,12 @@ class PurchaseInvoice(_InvoiceColumns, Base):
 
     # Nullable: purchases from unregistered suppliers have no GSTIN.
     supplier_gstin: Mapped[str | None] = mapped_column(String(15))
+    # As typed (cleaned of spaces / case). supplier_gstin is set only when the format is
+    # right, so a mistyped GSTIN is still stored, flagged and held back, never dropped.
+    supplier_gstin_raw: Mapped[str | None] = mapped_column(String(64))
     source: Mapped[str] = mapped_column(String(20), nullable=False)
+    voucher_no: Mapped[str | None] = mapped_column(String(32))
+    voucher_type: Mapped[str | None] = mapped_column(String(50))
 
 
 class Gstr2bInvoice(_InvoiceColumns, Base):
@@ -268,6 +294,7 @@ class Gstr2bInvoice(_InvoiceColumns, Base):
         CheckConstraint(
             "place_of_supply IS NULL OR place_of_supply ~ '^[0-9]{2}$'", name="pos_format"
         ),
+        CheckConstraint("section IN ('b2b', 'b2ba', 'cdnr')", name="section_valid"),
     )
 
     supplier_gstin: Mapped[str] = mapped_column(String(15), nullable=False)
@@ -279,6 +306,9 @@ class Gstr2bInvoice(_InvoiceColumns, Base):
     supplier_filing_date: Mapped[date | None] = mapped_column(Date)  # supfildt
     supplier_period: Mapped[str | None] = mapped_column(PERIOD)  # supprd
     diff_percent: Mapped[Decimal | None] = mapped_column(Numeric(5, 2))  # diffprcnt
+    section: Mapped[str] = mapped_column(String(4), nullable=False, server_default=text("'b2b'"))
+    original_invoice_number: Mapped[str | None] = mapped_column(String(64))  # b2ba oinum
+    original_invoice_date: Mapped[date | None] = mapped_column(Date)  # b2ba oidt
 
 
 class MatchResult(Base):
