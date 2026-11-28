@@ -24,6 +24,11 @@ class Settings(BaseSettings):
 
     redis_url: str = "redis://localhost:6379/0"
 
+    # Uploaded files (2B, purchase registers, bills). Local disk now, S3-compatible later.
+    # The default folder is gitignored; real client files must never be committed.
+    storage_dir: str = "storage/uploads"
+    max_upload_bytes: int = 20 * 1024 * 1024
+
     jwt_secret: SecretStr = SecretStr("")
     jwt_algorithm: Literal["HS256"] = "HS256"
     jwt_expire_minutes: int = 480
