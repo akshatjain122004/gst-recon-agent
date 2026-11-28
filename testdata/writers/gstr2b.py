@@ -86,6 +86,20 @@ def _doc_json(rec: Gstr2bRecord) -> dict[str, Any]:
     return doc
 
 
+def _summary_entry(ctin: str, docs: list[Gstr2bRecord]) -> dict[str, Any]:
+    """The supplier's totals in this section, as the file's own cross-check."""
+    return {
+        F.SUPPLIER_GSTIN: ctin,
+        F.TRADE_NAME: docs[0].trade_name,
+        F.SUMMARY_TOTAL_DOCS: len(docs),
+        F.TAXABLE_VALUE: sum((d.taxable_value for d in docs), Decimal("0.00")),
+        F.IGST: sum((d.igst for d in docs), Decimal("0.00")),
+        F.CGST: sum((d.cgst for d in docs), Decimal("0.00")),
+        F.SGST: sum((d.sgst for d in docs), Decimal("0.00")),
+        F.CESS: sum((d.cess for d in docs), Decimal("0.00")),
+    }
+
+
 def build_gstr2b_json(
     client: Client, period: str, records: list[Gstr2bRecord]
 ) -> tuple[dict[str, Any], dict[str, int]]:
@@ -99,6 +113,7 @@ def build_gstr2b_json(
 
     positions: dict[str, int] = {}
     docdata: dict[str, Any] = {}
+    summary: dict[str, Any] = {}
     for section in (F.SECTION_B2B, F.SECTION_B2BA, F.SECTION_CDNR):
         blocks = []
         for ctin, docs in sections.get(section, {}).items():
@@ -117,6 +132,9 @@ def build_gstr2b_json(
             )
         if blocks:
             docdata[section] = blocks
+            summary[section] = [
+                _summary_entry(ctin, docs) for ctin, docs in sections[section].items()
+            ]
 
     doc = {
         F.ROOT_DATA: {
@@ -125,6 +143,7 @@ def build_gstr2b_json(
             F.VERSION: GENERATOR_VERSION,
             F.GENERATED_DATE: _dt(_generated_on(period)),
             F.DOCDATA: docdata,
+            F.SUMMARY: summary,
         }
     }
     return doc, positions

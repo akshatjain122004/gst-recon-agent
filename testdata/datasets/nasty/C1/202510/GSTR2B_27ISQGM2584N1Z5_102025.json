@@ -2955,6 +2955,222 @@
           ]
         }
       ]
+    },
+    "cpsumm": {
+      "b2b": [
+        {
+          "ctin": "01KEFFI3143U1ZO",
+          "trdnm": "WADHWA BALAY TRADERS",
+          "ttldocs": 17,
+          "txval": 1099181.74,
+          "igst": 120247.26,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "02DKEFD9684E1ZT",
+          "trdnm": "SHREE JOHAL & SONS",
+          "ttldocs": 1,
+          "txval": 195150.81,
+          "igst": 35127.15,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "02YIZAW2092Z1ZV",
+          "trdnm": "HOTEL CHAKRABARTI RESIDENCY",
+          "ttldocs": 5,
+          "txval": 203963.83,
+          "igst": 0.00,
+          "cgst": 5099.08,
+          "sgst": 5099.08,
+          "cess": 0.00
+        },
+        {
+          "ctin": "12KDFBV7757W1ZU",
+          "trdnm": "MAMMEN PACKAGING",
+          "ttldocs": 2,
+          "txval": 26467.77,
+          "igst": 10587.11,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "18TSJGN9733N1ZU",
+          "trdnm": "MEMON INDUSTRIES",
+          "ttldocs": 4,
+          "txval": 541049.84,
+          "igst": 29032.80,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "22FYSJN1161A1Z0",
+          "trdnm": "BARAD KARNIK & SONS",
+          "ttldocs": 5,
+          "txval": 155193.94,
+          "igst": 21045.50,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27EDVJX2854P1ZG",
+          "trdnm": "KUNDA & SONS",
+          "ttldocs": 38,
+          "txval": 2844813.79,
+          "igst": 0.00,
+          "cgst": 241635.61,
+          "sgst": 241635.61,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27EGQBO5725Q1Z3",
+          "trdnm": "RAMAN TRADERS",
+          "ttldocs": 7,
+          "txval": 464895.08,
+          "igst": 0.00,
+          "cgst": 36844.88,
+          "sgst": 36844.88,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27EMXAY7623O1ZE",
+          "trdnm": "SHREE KALE STEEL",
+          "ttldocs": 3,
+          "txval": 148003.32,
+          "igst": 0.00,
+          "cgst": 13320.30,
+          "sgst": 13320.30,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27EZKPI5504U1ZI",
+          "trdnm": "TAILOR CHEMICALS",
+          "ttldocs": 5,
+          "txval": 630423.87,
+          "igst": 0.00,
+          "cgst": 37138.38,
+          "sgst": 37138.38,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27GQWAF6174B1ZB",
+          "trdnm": "SHREE DARA & SONS",
+          "ttldocs": 8,
+          "txval": 979638.75,
+          "igst": 0.00,
+          "cgst": 73436.68,
+          "sgst": 73436.68,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27HKVAJ8335E1ZE",
+          "trdnm": "MANN INDUSTRIES",
+          "ttldocs": 5,
+          "txval": 511748.75,
+          "igst": 0.00,
+          "cgst": 18397.92,
+          "sgst": 18397.92,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27IUIFT0429N1ZG",
+          "trdnm": "AGRAWAL SACHAR CHEMICALS",
+          "ttldocs": 2,
+          "txval": 67172.04,
+          "igst": 0.00,
+          "cgst": 1679.30,
+          "sgst": 1679.30,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27JATLV6763I1ZN",
+          "trdnm": "RAO FACILITY SERVICES",
+          "ttldocs": 1,
+          "txval": 53000.00,
+          "igst": 0.00,
+          "cgst": 4770.00,
+          "sgst": 4770.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27JZDGW4074W1ZE",
+          "trdnm": "ROUT ROADWAYS",
+          "ttldocs": 2,
+          "txval": 50395.84,
+          "igst": 0.00,
+          "cgst": 1259.89,
+          "sgst": 1259.89,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27MNCAG7503Q1Z8",
+          "trdnm": "DEVI & SONS",
+          "ttldocs": 2,
+          "txval": 313619.64,
+          "igst": 0.00,
+          "cgst": 28163.88,
+          "sgst": 28163.88,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27PFDFD7436L1ZG",
+          "trdnm": "NAZARETH DIXIT PHARMA",
+          "ttldocs": 3,
+          "txval": 425187.02,
+          "igst": 0.00,
+          "cgst": 28379.51,
+          "sgst": 28379.51,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27TLGTY5308X1Z3",
+          "trdnm": "CHOKSHI LOGISTICS",
+          "ttldocs": 1,
+          "txval": 5048.38,
+          "igst": 0.00,
+          "cgst": 75.73,
+          "sgst": 75.73,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27ZSCLI8660R1ZI",
+          "trdnm": "KURUVILLA PROPERTIES",
+          "ttldocs": 1,
+          "txval": 50000.00,
+          "igst": 0.00,
+          "cgst": 4500.00,
+          "sgst": 4500.00,
+          "cess": 0.00
+        }
+      ],
+      "cdnr": [
+        {
+          "ctin": "27EDVJX2854P1ZG",
+          "trdnm": "KUNDA & SONS",
+          "ttldocs": 1,
+          "txval": 38025.24,
+          "igst": 0.00,
+          "cgst": 3422.27,
+          "sgst": 3422.27,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27GQWAF6174B1ZB",
+          "trdnm": "SHREE DARA & SONS",
+          "ttldocs": 3,
+          "txval": 949.18,
+          "igst": 0.00,
+          "cgst": 50.53,
+          "sgst": 50.53,
+          "cess": 0.00
+        }
+      ]
     }
   }
 }

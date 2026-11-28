@@ -2078,6 +2078,140 @@
           ]
         }
       ]
+    },
+    "cpsumm": {
+      "b2b": [
+        {
+          "ctin": "05XVNBA7604G1ZZ",
+          "trdnm": "HOTEL MANI RESIDENCY",
+          "ttldocs": 2,
+          "txval": 186086.29,
+          "igst": 0.00,
+          "cgst": 4652.16,
+          "sgst": 4652.16,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09ZGXPR7316E1Z3",
+          "trdnm": "NARASIMHAN HARDWARE",
+          "ttldocs": 8,
+          "txval": 752243.84,
+          "igst": 131984.17,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27DUTHV5383V1Z9",
+          "trdnm": "KALA ROADWAYS",
+          "ttldocs": 2,
+          "txval": 337812.50,
+          "igst": 0.00,
+          "cgst": 8445.31,
+          "sgst": 8445.31,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27EBNGF4551C1ZA",
+          "trdnm": "SUNDER PAPER MART",
+          "ttldocs": 26,
+          "txval": 1986402.90,
+          "igst": 0.00,
+          "cgst": 118659.78,
+          "sgst": 118659.78,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27IVKHC4590E1ZU",
+          "trdnm": "SARMA ELECTRICALS",
+          "ttldocs": 9,
+          "txval": 706803.59,
+          "igst": 0.00,
+          "cgst": 62325.64,
+          "sgst": 62325.64,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27JFWJQ0098C1Z4",
+          "trdnm": "KALA PHARMA",
+          "ttldocs": 10,
+          "txval": 582604.72,
+          "igst": 0.00,
+          "cgst": 48391.18,
+          "sgst": 48391.18,
+          "cess": 230.08
+        },
+        {
+          "ctin": "27JPWHZ3480K1ZY",
+          "trdnm": "PARMER PROPERTIES",
+          "ttldocs": 1,
+          "txval": 37000.00,
+          "igst": 0.00,
+          "cgst": 3330.00,
+          "sgst": 3330.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27KXOGO0846I1ZA",
+          "trdnm": "SAXENA ENTERPRISES",
+          "ttldocs": 2,
+          "txval": 10882.72,
+          "igst": 0.00,
+          "cgst": 91.47,
+          "sgst": 91.47,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27RKJJV4934X1ZL",
+          "trdnm": "DYAL CHAKRABARTI ENTERPRISES",
+          "ttldocs": 2,
+          "txval": 61003.04,
+          "igst": 0.00,
+          "cgst": 5490.27,
+          "sgst": 5490.27,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27RSRHK5479A1ZE",
+          "trdnm": "KUMER ENTERPRISES",
+          "ttldocs": 7,
+          "txval": 494246.68,
+          "igst": 0.00,
+          "cgst": 34073.70,
+          "sgst": 34073.70,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27UFAAA6480T1Z9",
+          "trdnm": "SHREE BOBAL CHEMICALS",
+          "ttldocs": 4,
+          "txval": 406539.91,
+          "igst": 0.00,
+          "cgst": 22479.54,
+          "sgst": 22479.54,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27YRLLG7729Z1ZY",
+          "trdnm": "BAVA FACILITY SERVICES",
+          "ttldocs": 1,
+          "txval": 125000.00,
+          "igst": 0.00,
+          "cgst": 11250.00,
+          "sgst": 11250.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "37GEVFD2390K1ZF",
+          "trdnm": "HANS DISTRIBUTORS",
+          "ttldocs": 6,
+          "txval": 317557.98,
+          "igst": 42012.22,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 2105.22
+        }
+      ]
     }
   }
 }

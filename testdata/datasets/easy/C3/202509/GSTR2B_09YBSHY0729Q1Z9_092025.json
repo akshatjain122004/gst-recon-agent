@@ -1941,6 +1941,172 @@
           ]
         }
       ]
+    },
+    "cpsumm": {
+      "b2b": [
+        {
+          "ctin": "07OZZHO8270V1ZR",
+          "trdnm": "SHREE DUBE TRADERS",
+          "ttldocs": 8,
+          "txval": 413485.15,
+          "igst": 60354.76,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09ATXGP6458M1ZW",
+          "trdnm": "SHETTY FACILITY SERVICES",
+          "ttldocs": 1,
+          "txval": 25000.00,
+          "igst": 0.00,
+          "cgst": 2250.00,
+          "sgst": 2250.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09HFWCW5832E1Z9",
+          "trdnm": "PRABHAKAR PARSA TEXTILES",
+          "ttldocs": 14,
+          "txval": 1530691.13,
+          "igst": 0.00,
+          "cgst": 72497.79,
+          "sgst": 72497.79,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09ICUCV2088P1ZS",
+          "trdnm": "SHREE SANKARAN PAPER MART",
+          "ttldocs": 2,
+          "txval": 320947.99,
+          "igst": 0.00,
+          "cgst": 28885.32,
+          "sgst": 28885.32,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09UFEBS7620S1ZT",
+          "trdnm": "BANERJEE AGENCIES",
+          "ttldocs": 3,
+          "txval": 220502.21,
+          "igst": 0.00,
+          "cgst": 18926.98,
+          "sgst": 18926.98,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09VMGFZ0267O1Z7",
+          "trdnm": "BAINS STEEL",
+          "ttldocs": 28,
+          "txval": 2111848.49,
+          "igst": 0.00,
+          "cgst": 130504.83,
+          "sgst": 130504.83,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09XUEHV6875J1ZJ",
+          "trdnm": "WARRIOR ROADWAYS",
+          "ttldocs": 2,
+          "txval": 35688.87,
+          "igst": 0.00,
+          "cgst": 892.22,
+          "sgst": 892.22,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09YJSBC5348B1ZC",
+          "trdnm": "ANDRA LALA PVT LTD",
+          "ttldocs": 5,
+          "txval": 387070.43,
+          "igst": 0.00,
+          "cgst": 34408.04,
+          "sgst": 34408.04,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09ZBDBQ4354A1ZZ",
+          "trdnm": "SHREE GOLLA INDUSTRIES",
+          "ttldocs": 6,
+          "txval": 477425.51,
+          "igst": 0.00,
+          "cgst": 16095.79,
+          "sgst": 16095.79,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09ZUYBX2395G1ZN",
+          "trdnm": "SAHOTA PROPERTIES",
+          "ttldocs": 1,
+          "txval": 119000.00,
+          "igst": 0.00,
+          "cgst": 10710.00,
+          "sgst": 10710.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "24IBPHQ2488J1ZA",
+          "trdnm": "BHATTI DORA LOGISTICS",
+          "ttldocs": 2,
+          "txval": 153294.55,
+          "igst": 27593.02,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "32ANATL7216Y1Z5",
+          "trdnm": "HOTEL PAI RESIDENCY",
+          "ttldocs": 2,
+          "txval": 388483.07,
+          "igst": 0.00,
+          "cgst": 9712.07,
+          "sgst": 9712.07,
+          "cess": 0.00
+        },
+        {
+          "ctin": "32DHYBM1353O1ZH",
+          "trdnm": "MALL HARDWARE",
+          "ttldocs": 1,
+          "txval": 12262.44,
+          "igst": 2207.24,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        }
+      ],
+      "cdnr": [
+        {
+          "ctin": "09ICUCV2088P1ZS",
+          "trdnm": "SHREE SANKARAN PAPER MART",
+          "ttldocs": 1,
+          "txval": 301.58,
+          "igst": 0.00,
+          "cgst": 18.09,
+          "sgst": 18.09,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09UFEBS7620S1ZT",
+          "trdnm": "BANERJEE AGENCIES",
+          "ttldocs": 1,
+          "txval": 100223.32,
+          "igst": 0.00,
+          "cgst": 9020.10,
+          "sgst": 9020.10,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09VMGFZ0267O1Z7",
+          "trdnm": "BAINS STEEL",
+          "ttldocs": 3,
+          "txval": 6416.30,
+          "igst": 0.00,
+          "cgst": 252.79,
+          "sgst": 252.79,
+          "cess": 0.00
+        }
+      ]
     }
   }
 }

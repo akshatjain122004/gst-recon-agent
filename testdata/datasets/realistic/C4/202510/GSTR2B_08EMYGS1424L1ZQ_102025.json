@@ -2947,6 +2947,212 @@
           ]
         }
       ]
+    },
+    "cpsumm": {
+      "b2b": [
+        {
+          "ctin": "02ZYALM5985E1Z1",
+          "trdnm": "HOTEL BALA RESIDENCY",
+          "ttldocs": 2,
+          "txval": 70337.00,
+          "igst": 0.00,
+          "cgst": 1758.42,
+          "sgst": 1758.42,
+          "cess": 0.00
+        },
+        {
+          "ctin": "08AIMAI0701B1ZR",
+          "trdnm": "RAJAGOPAL AHUJA TEXTILES",
+          "ttldocs": 5,
+          "txval": 964810.51,
+          "igst": 0.00,
+          "cgst": 85625.58,
+          "sgst": 85625.58,
+          "cess": 0.00
+        },
+        {
+          "ctin": "08CKKCN5407B1Z1",
+          "trdnm": "ZACHARIAH PVT LTD",
+          "ttldocs": 5,
+          "txval": 248914.73,
+          "igst": 0.00,
+          "cgst": 13938.39,
+          "sgst": 13938.39,
+          "cess": 0.00
+        },
+        {
+          "ctin": "08FMSHC2281Y1ZA",
+          "trdnm": "CHADHA & SONS",
+          "ttldocs": 1,
+          "txval": 228287.02,
+          "igst": 0.00,
+          "cgst": 5707.18,
+          "sgst": 5707.18,
+          "cess": 0.00
+        },
+        {
+          "ctin": "08KEIPM7141P1ZM",
+          "trdnm": "BHATIA PHARMA",
+          "ttldocs": 2,
+          "txval": 703364.69,
+          "igst": 0.00,
+          "cgst": 19870.18,
+          "sgst": 19870.18,
+          "cess": 0.00
+        },
+        {
+          "ctin": "08MOITP5942Z1ZZ",
+          "trdnm": "JHA SACHAR TEXTILES",
+          "ttldocs": 3,
+          "txval": 77023.20,
+          "igst": 0.00,
+          "cgst": 3265.30,
+          "sgst": 3265.30,
+          "cess": 0.00
+        },
+        {
+          "ctin": "08NMYTN0641L1ZU",
+          "trdnm": "GUHA DUGAR AGENCIES",
+          "ttldocs": 13,
+          "txval": 927997.39,
+          "igst": 0.00,
+          "cgst": 68177.96,
+          "sgst": 68177.96,
+          "cess": 0.00
+        },
+        {
+          "ctin": "08ONMAM9746P1ZB",
+          "trdnm": "BHAGAT PROPERTIES",
+          "ttldocs": 1,
+          "txval": 92000.00,
+          "igst": 0.00,
+          "cgst": 8280.00,
+          "sgst": 8280.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "08PPTPO7973W1ZN",
+          "trdnm": "PALAN FACILITY SERVICES",
+          "ttldocs": 1,
+          "txval": 74000.00,
+          "igst": 0.00,
+          "cgst": 6660.00,
+          "sgst": 6660.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "08QKTAF4395G1Z3",
+          "trdnm": "SHREE TATA TRADERS",
+          "ttldocs": 35,
+          "txval": 3317679.11,
+          "igst": 0.00,
+          "cgst": 217638.73,
+          "sgst": 217638.73,
+          "cess": 0.00
+        },
+        {
+          "ctin": "08RYXPI6114W1ZQ",
+          "trdnm": "ARYA CHEMICALS",
+          "ttldocs": 6,
+          "txval": 24406.86,
+          "igst": 0.00,
+          "cgst": 1820.72,
+          "sgst": 1820.72,
+          "cess": 0.00
+        },
+        {
+          "ctin": "08UJXGR1933K1ZE",
+          "trdnm": "PERI PVT LTD",
+          "ttldocs": 3,
+          "txval": 585505.61,
+          "igst": 0.00,
+          "cgst": 40968.63,
+          "sgst": 40968.63,
+          "cess": 0.00
+        },
+        {
+          "ctin": "08YXAHN0286V1ZH",
+          "trdnm": "TANEJA PACKAGING",
+          "ttldocs": 3,
+          "txval": 19514.42,
+          "igst": 0.00,
+          "cgst": 714.09,
+          "sgst": 714.09,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09SHFTH0718J1ZP",
+          "trdnm": "SHREE CHAUDHURI AGENCIES",
+          "ttldocs": 20,
+          "txval": 1418156.86,
+          "igst": 128755.27,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "13PSKLF7271M1Z9",
+          "trdnm": "SHUKLA ROADWAYS",
+          "ttldocs": 2,
+          "txval": 132198.02,
+          "igst": 6609.90,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "31GTQAI2681N1ZY",
+          "trdnm": "BANSAL PAPER MART",
+          "ttldocs": 4,
+          "txval": 487093.58,
+          "igst": 87574.84,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "31UXOTO8644G1ZD",
+          "trdnm": "SIBAL PVT LTD",
+          "ttldocs": 3,
+          "txval": 145615.85,
+          "igst": 10570.89,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "33FQSLS3882E1ZG",
+          "trdnm": "HAYER ENTERPRISES",
+          "ttldocs": 7,
+          "txval": 329234.59,
+          "igst": 55187.27,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "37PWPFE9891A1ZB",
+          "trdnm": "CHAHAL PHARMA",
+          "ttldocs": 4,
+          "txval": 47899.62,
+          "igst": 4402.99,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        }
+      ],
+      "cdnr": [
+        {
+          "ctin": "08UJXGR1933K1ZE",
+          "trdnm": "PERI PVT LTD",
+          "ttldocs": 1,
+          "txval": 1735.75,
+          "igst": 0.00,
+          "cgst": 43.39,
+          "sgst": 43.39,
+          "cess": 0.00
+        }
+      ]
     }
   }
 }

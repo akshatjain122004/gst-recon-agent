@@ -3048,6 +3048,222 @@
           ]
         }
       ]
+    },
+    "cpsumm": {
+      "b2b": [
+        {
+          "ctin": "01SAYTP9575T1ZJ",
+          "trdnm": "SHREE JAGGI & SONS",
+          "ttldocs": 1,
+          "txval": 246719.79,
+          "igst": 7401.59,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "08AFFAW8821T1Z5",
+          "trdnm": "NADIG PVT LTD",
+          "ttldocs": 2,
+          "txval": 965058.15,
+          "igst": 0.00,
+          "cgst": 58424.87,
+          "sgst": 58424.87,
+          "cess": 0.00
+        },
+        {
+          "ctin": "08BGOBL3473U1Z2",
+          "trdnm": "NAYAK PAPER MART",
+          "ttldocs": 3,
+          "txval": 135964.45,
+          "igst": 0.00,
+          "cgst": 10100.22,
+          "sgst": 10100.22,
+          "cess": 0.00
+        },
+        {
+          "ctin": "08BJHBR0702Q1ZM",
+          "trdnm": "SHREE RANGANATHAN DISTRIBUTORS",
+          "ttldocs": 18,
+          "txval": 2112453.28,
+          "igst": 0.00,
+          "cgst": 115492.98,
+          "sgst": 115492.98,
+          "cess": 0.00
+        },
+        {
+          "ctin": "08BQLGI2126G1ZI",
+          "trdnm": "BRAHMBHATT ENTERPRISES",
+          "ttldocs": 5,
+          "txval": 120969.95,
+          "igst": 0.00,
+          "cgst": 8534.53,
+          "sgst": 8534.53,
+          "cess": 0.00
+        },
+        {
+          "ctin": "08EEYGY9853E1ZR",
+          "trdnm": "YOGI CHADA DISTRIBUTORS",
+          "ttldocs": 1,
+          "txval": 73491.81,
+          "igst": 0.00,
+          "cgst": 6614.26,
+          "sgst": 6614.26,
+          "cess": 0.00
+        },
+        {
+          "ctin": "08GCXFV6363C1ZC",
+          "trdnm": "DUGAL DIXIT ELECTRICALS",
+          "ttldocs": 3,
+          "txval": 160611.03,
+          "igst": 0.00,
+          "cgst": 11378.00,
+          "sgst": 11378.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "08GQYHM2370U1ZV",
+          "trdnm": "THAKER PROPERTIES",
+          "ttldocs": 1,
+          "txval": 62000.00,
+          "igst": 0.00,
+          "cgst": 5580.00,
+          "sgst": 5580.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "08KTWHF0166F1ZR",
+          "trdnm": "SHANKAR THAMAN TEXTILES",
+          "ttldocs": 4,
+          "txval": 400055.07,
+          "igst": 0.00,
+          "cgst": 36004.96,
+          "sgst": 36004.96,
+          "cess": 0.00
+        },
+        {
+          "ctin": "08RQBAB3388O1ZW",
+          "trdnm": "KUNDA PACKAGING",
+          "ttldocs": 5,
+          "txval": 1122903.77,
+          "igst": 0.00,
+          "cgst": 86972.78,
+          "sgst": 86972.78,
+          "cess": 0.00
+        },
+        {
+          "ctin": "08TMCPJ4565G1ZI",
+          "trdnm": "BARAD FACILITY SERVICES",
+          "ttldocs": 1,
+          "txval": 98000.00,
+          "igst": 0.00,
+          "cgst": 8820.00,
+          "sgst": 8820.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09ZRRAD2517T1Z7",
+          "trdnm": "HOTEL WADHWA RESIDENCY",
+          "ttldocs": 5,
+          "txval": 434420.14,
+          "igst": 0.00,
+          "cgst": 10860.51,
+          "sgst": 10860.51,
+          "cess": 0.00
+        },
+        {
+          "ctin": "10GKAAL6405U1ZP",
+          "trdnm": "SIBAL ROADWAYS",
+          "ttldocs": 2,
+          "txval": 387346.14,
+          "igst": 19367.30,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "13MOGHN3803B1ZQ",
+          "trdnm": "DUTTA AGENCIES",
+          "ttldocs": 1,
+          "txval": 1581.95,
+          "igst": 79.10,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "17MGRTQ1043S1Z1",
+          "trdnm": "MADAN AGENCIES",
+          "ttldocs": 5,
+          "txval": 437785.96,
+          "igst": 9416.54,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "21SRYFE6852U1ZU",
+          "trdnm": "SHREE SANT ELECTRICALS",
+          "ttldocs": 14,
+          "txval": 557529.76,
+          "igst": 81849.04,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "26QCPCB5997I1ZB",
+          "trdnm": "MINHAS LOGISTICS",
+          "ttldocs": 37,
+          "txval": 3323319.73,
+          "igst": 422312.04,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27SHFBE8803F1ZU",
+          "trdnm": "SHREE SUNDER DISTRIBUTORS",
+          "ttldocs": 8,
+          "txval": 841412.20,
+          "igst": 101968.38,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "34QSVBF3391D1Z0",
+          "trdnm": "ZACHARIA PAPER MART",
+          "ttldocs": 4,
+          "txval": 32615.88,
+          "igst": 5457.98,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "36ASYTU6886O1ZS",
+          "trdnm": "OAK ENTERPRISES",
+          "ttldocs": 3,
+          "txval": 249266.39,
+          "igst": 25042.31,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        }
+      ],
+      "cdnr": [
+        {
+          "ctin": "26QCPCB5997I1ZB",
+          "trdnm": "MINHAS LOGISTICS",
+          "ttldocs": 1,
+          "txval": 47087.94,
+          "igst": 2354.40,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        }
+      ]
     }
   }
 }

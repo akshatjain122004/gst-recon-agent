@@ -3116,6 +3116,252 @@
           ]
         }
       ]
+    },
+    "cpsumm": {
+      "b2b": [
+        {
+          "ctin": "05PCZFB5173M1Z8",
+          "trdnm": "SEKHON STEEL",
+          "ttldocs": 2,
+          "txval": 224392.74,
+          "igst": 40390.69,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "12BMIFA2897G1ZS",
+          "trdnm": "BHALLA ROADWAYS",
+          "ttldocs": 2,
+          "txval": 48752.32,
+          "igst": 2437.62,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "13MQYBS5672L1ZB",
+          "trdnm": "BANIK WABLE DISTRIBUTORS",
+          "ttldocs": 28,
+          "txval": 3287219.93,
+          "igst": 465817.61,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "20RDTLW4564Z1ZT",
+          "trdnm": "NARAIN SONI DISTRIBUTORS",
+          "ttldocs": 2,
+          "txval": 167803.96,
+          "igst": 23765.59,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "22HXTTS3524H1ZT",
+          "trdnm": "SHREE DAVE PHARMA",
+          "ttldocs": 1,
+          "txval": 376931.90,
+          "igst": 67847.74,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "26IRRGG1280X1Z3",
+          "trdnm": "KUMAR TRADERS",
+          "ttldocs": 1,
+          "txval": 1023.61,
+          "igst": 184.25,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27BRILY7004P1Z6",
+          "trdnm": "VIRK AGENCIES",
+          "ttldocs": 4,
+          "txval": 97055.50,
+          "igst": 0.00,
+          "cgst": 7384.28,
+          "sgst": 7384.28,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27CVQCM9342K1ZH",
+          "trdnm": "NANDA INDUSTRIES",
+          "ttldocs": 22,
+          "txval": 1433421.45,
+          "igst": 0.00,
+          "cgst": 121843.76,
+          "sgst": 121843.76,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27HKJGG5986T1ZB",
+          "trdnm": "KOTHARI PACKAGING",
+          "ttldocs": 2,
+          "txval": 23306.17,
+          "igst": 0.00,
+          "cgst": 2097.56,
+          "sgst": 2097.56,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27IZYHV3496N1Z3",
+          "trdnm": "BANSAL TEXTILES",
+          "ttldocs": 4,
+          "txval": 9184.81,
+          "igst": 0.00,
+          "cgst": 634.54,
+          "sgst": 634.54,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27MBVFS7386L1ZL",
+          "trdnm": "SHREE SHROFF PACKAGING",
+          "ttldocs": 2,
+          "txval": 58928.25,
+          "igst": 0.00,
+          "cgst": 1534.27,
+          "sgst": 1534.27,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27NOXPW0603Q1ZM",
+          "trdnm": "HAYRE FACILITY SERVICES",
+          "ttldocs": 1,
+          "txval": 84000.00,
+          "igst": 0.00,
+          "cgst": 7560.00,
+          "sgst": 7560.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27OEOJB0255F1ZR",
+          "trdnm": "JAGGI KHANNA PAPER MART",
+          "ttldocs": 8,
+          "txval": 841179.50,
+          "igst": 0.00,
+          "cgst": 38166.10,
+          "sgst": 38166.10,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27PTZLH1357R1ZG",
+          "trdnm": "HANDA LOGISTICS",
+          "ttldocs": 6,
+          "txval": 527659.15,
+          "igst": 0.00,
+          "cgst": 47323.13,
+          "sgst": 47323.13,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27QKGCH8099U1Z8",
+          "trdnm": "ROUT PROPERTIES",
+          "ttldocs": 1,
+          "txval": 136000.00,
+          "igst": 0.00,
+          "cgst": 12240.00,
+          "sgst": 12240.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27UQOCW3535G1ZJ",
+          "trdnm": "SHREE VIG & SONS",
+          "ttldocs": 6,
+          "txval": 156289.00,
+          "igst": 0.00,
+          "cgst": 8201.09,
+          "sgst": 8201.09,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27WKZCJ5525G1ZT",
+          "trdnm": "SANDAL ELECTRICALS",
+          "ttldocs": 5,
+          "txval": 662107.91,
+          "igst": 0.00,
+          "cgst": 23758.46,
+          "sgst": 23758.46,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27ZFUGA1010Z1ZO",
+          "trdnm": "TALWAR & SONS",
+          "ttldocs": 6,
+          "txval": 574609.43,
+          "igst": 0.00,
+          "cgst": 41546.53,
+          "sgst": 41546.53,
+          "cess": 0.00
+        },
+        {
+          "ctin": "29PLJGE4093G1Z2",
+          "trdnm": "SHREE RATTI STEEL",
+          "ttldocs": 8,
+          "txval": 1291691.38,
+          "igst": 117784.81,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "31JULHG4895J1ZI",
+          "trdnm": "HOTEL SETH RESIDENCY",
+          "ttldocs": 2,
+          "txval": 131123.14,
+          "igst": 0.00,
+          "cgst": 3278.08,
+          "sgst": 3278.08,
+          "cess": 0.00
+        }
+      ],
+      "cdnr": [
+        {
+          "ctin": "13MQYBS5672L1ZB",
+          "trdnm": "BANIK WABLE DISTRIBUTORS",
+          "ttldocs": 2,
+          "txval": 12561.37,
+          "igst": 628.07,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27BRILY7004P1Z6",
+          "trdnm": "VIRK AGENCIES",
+          "ttldocs": 1,
+          "txval": 126.70,
+          "igst": 0.00,
+          "cgst": 11.40,
+          "sgst": 11.40,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27MBVFS7386L1ZL",
+          "trdnm": "SHREE SHROFF PACKAGING",
+          "ttldocs": 1,
+          "txval": 6940.40,
+          "igst": 0.00,
+          "cgst": 624.64,
+          "sgst": 624.64,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27OEOJB0255F1ZR",
+          "trdnm": "JAGGI KHANNA PAPER MART",
+          "ttldocs": 2,
+          "txval": 10017.77,
+          "igst": 0.00,
+          "cgst": 1796.35,
+          "sgst": 1796.35,
+          "cess": 0.00
+        }
+      ]
     }
   }
 }

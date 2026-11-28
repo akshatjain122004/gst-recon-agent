@@ -3054,6 +3054,242 @@
           ]
         }
       ]
+    },
+    "cpsumm": {
+      "b2b": [
+        {
+          "ctin": "05IKPFD7734A1ZS",
+          "trdnm": "PRASHAD INDUSTRIES",
+          "ttldocs": 6,
+          "txval": 848495.99,
+          "igst": 118683.97,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "07ZMCJQ0484P1Z6",
+          "trdnm": "HOTEL SETTY RESIDENCY",
+          "ttldocs": 2,
+          "txval": 154026.74,
+          "igst": 0.00,
+          "cgst": 3850.66,
+          "sgst": 3850.66,
+          "cess": 0.00
+        },
+        {
+          "ctin": "09LXGGQ9686C1Z2",
+          "trdnm": "KAUR BUTALA TRADERS",
+          "ttldocs": 17,
+          "txval": 1566998.87,
+          "igst": 198450.91,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "11HIPHI3266F1ZQ",
+          "trdnm": "MUNSHI DISTRIBUTORS",
+          "ttldocs": 5,
+          "txval": 316804.62,
+          "igst": 37570.10,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "17YCFHE5660G1ZK",
+          "trdnm": "BASAK SAHNI TEXTILES",
+          "ttldocs": 7,
+          "txval": 938007.23,
+          "igst": 148557.07,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "18QFDHA9678J1Z1",
+          "trdnm": "SINGHAL ENTERPRISES",
+          "ttldocs": 28,
+          "txval": 1899189.97,
+          "igst": 186167.56,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "21WWEPC8919E1ZA",
+          "trdnm": "TOOR PACKAGING",
+          "ttldocs": 2,
+          "txval": 101742.23,
+          "igst": 7529.07,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "23CQXBU3887V1ZU",
+          "trdnm": "RAMASWAMY ENTERPRISES",
+          "ttldocs": 2,
+          "txval": 13734.69,
+          "igst": 0.00,
+          "cgst": 464.93,
+          "sgst": 464.93,
+          "cess": 0.00
+        },
+        {
+          "ctin": "23CSDJG9044O1ZS",
+          "trdnm": "SINHA FACILITY SERVICES",
+          "ttldocs": 1,
+          "txval": 69000.00,
+          "igst": 0.00,
+          "cgst": 6210.00,
+          "sgst": 6210.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "23DMNTG2462Z1ZV",
+          "trdnm": "BORA ROADWAYS",
+          "ttldocs": 2,
+          "txval": 237888.75,
+          "igst": 0.00,
+          "cgst": 5947.22,
+          "sgst": 5947.22,
+          "cess": 0.00
+        },
+        {
+          "ctin": "23FHJGM1097V1ZW",
+          "trdnm": "HALDER STEEL",
+          "ttldocs": 7,
+          "txval": 504896.14,
+          "igst": 0.00,
+          "cgst": 13350.69,
+          "sgst": 13350.69,
+          "cess": 0.00
+        },
+        {
+          "ctin": "23FKITW9086P1ZO",
+          "trdnm": "BHASIN CHEMICALS",
+          "ttldocs": 4,
+          "txval": 897840.26,
+          "igst": 0.00,
+          "cgst": 80805.64,
+          "sgst": 80805.64,
+          "cess": 0.00
+        },
+        {
+          "ctin": "23IPUAL0247L1Z8",
+          "trdnm": "TATA PROPERTIES",
+          "ttldocs": 1,
+          "txval": 149000.00,
+          "igst": 0.00,
+          "cgst": 13410.00,
+          "sgst": 13410.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "23JKKCR6270B1ZR",
+          "trdnm": "DUA ELECTRICALS",
+          "ttldocs": 1,
+          "txval": 15453.83,
+          "igst": 0.00,
+          "cgst": 1390.84,
+          "sgst": 1390.84,
+          "cess": 0.00
+        },
+        {
+          "ctin": "23OOWCA0985Q1ZM",
+          "trdnm": "KRISH & SONS",
+          "ttldocs": 5,
+          "txval": 478677.82,
+          "igst": 0.00,
+          "cgst": 42422.13,
+          "sgst": 42422.13,
+          "cess": 0.00
+        },
+        {
+          "ctin": "23XTUGI1482F1ZI",
+          "trdnm": "SHREE SURA TRADERS",
+          "ttldocs": 4,
+          "txval": 93622.88,
+          "igst": 0.00,
+          "cgst": 6642.07,
+          "sgst": 6642.07,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27IGIGU5789J1ZP",
+          "trdnm": "SHREE JOHAL DISTRIBUTORS",
+          "ttldocs": 11,
+          "txval": 660467.47,
+          "igst": 110191.34,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27LVDGO9372I1Z9",
+          "trdnm": "BAHRI PVT LTD",
+          "ttldocs": 7,
+          "txval": 510111.78,
+          "igst": 59217.73,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "33MDYLA3111A1Z6",
+          "trdnm": "PRABHU MUKHOPADHYAY PVT LTD",
+          "ttldocs": 4,
+          "txval": 345816.95,
+          "igst": 50033.47,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "38AINPR6804A1Z5",
+          "trdnm": "UPADHYAY DISTRIBUTORS",
+          "ttldocs": 2,
+          "txval": 366438.77,
+          "igst": 68702.24,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        }
+      ],
+      "cdnr": [
+        {
+          "ctin": "18QFDHA9678J1Z1",
+          "trdnm": "SINGHAL ENTERPRISES",
+          "ttldocs": 1,
+          "txval": 4675.81,
+          "igst": 233.79,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "23CQXBU3887V1ZU",
+          "trdnm": "RAMASWAMY ENTERPRISES",
+          "ttldocs": 1,
+          "txval": 14198.28,
+          "igst": 0.00,
+          "cgst": 1277.85,
+          "sgst": 1277.85,
+          "cess": 0.00
+        },
+        {
+          "ctin": "23FKITW9086P1ZO",
+          "trdnm": "BHASIN CHEMICALS",
+          "ttldocs": 1,
+          "txval": 1650.09,
+          "igst": 0.00,
+          "cgst": 148.51,
+          "sgst": 148.51,
+          "cess": 0.00
+        }
+      ]
     }
   }
 }

@@ -3050,6 +3050,242 @@
           ]
         }
       ]
+    },
+    "cpsumm": {
+      "b2b": [
+        {
+          "ctin": "05PCZFB5173M1Z8",
+          "trdnm": "SEKHON STEEL",
+          "ttldocs": 6,
+          "txval": 300954.71,
+          "igst": 35294.19,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "12BMIFA2897G1ZS",
+          "trdnm": "BHALLA ROADWAYS",
+          "ttldocs": 2,
+          "txval": 352611.93,
+          "igst": 17630.60,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "13MQYBS5672L1ZB",
+          "trdnm": "BANIK WABLE DISTRIBUTORS",
+          "ttldocs": 26,
+          "txval": 663687.07,
+          "igst": 83170.02,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "20RDTLW4564Z1ZT",
+          "trdnm": "NARAIN SONI DISTRIBUTORS",
+          "ttldocs": 2,
+          "txval": 52147.00,
+          "igst": 9386.46,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "22HXTTS3524H1ZT",
+          "trdnm": "SHREE DAVE PHARMA",
+          "ttldocs": 3,
+          "txval": 490638.67,
+          "igst": 28035.66,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 811.71
+        },
+        {
+          "ctin": "26IRRGG1280X1Z3",
+          "trdnm": "KUMAR TRADERS",
+          "ttldocs": 1,
+          "txval": 1089.80,
+          "igst": 196.16,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27BRILY7004P1Z6",
+          "trdnm": "VIRK AGENCIES",
+          "ttldocs": 10,
+          "txval": 1310354.57,
+          "igst": 0.00,
+          "cgst": 95190.55,
+          "sgst": 95190.55,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27CVQCM9342K1ZH",
+          "trdnm": "NANDA INDUSTRIES",
+          "ttldocs": 15,
+          "txval": 1144516.62,
+          "igst": 0.00,
+          "cgst": 65019.92,
+          "sgst": 65019.92,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27HKJGG5986T1ZB",
+          "trdnm": "KOTHARI PACKAGING",
+          "ttldocs": 3,
+          "txval": 152427.08,
+          "igst": 0.00,
+          "cgst": 13718.44,
+          "sgst": 13718.44,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27MBVFS7386L1ZL",
+          "trdnm": "SHREE SHROFF PACKAGING",
+          "ttldocs": 3,
+          "txval": 8601.61,
+          "igst": 0.00,
+          "cgst": 423.02,
+          "sgst": 423.02,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27NOXPW0603Q1ZM",
+          "trdnm": "HAYRE FACILITY SERVICES",
+          "ttldocs": 1,
+          "txval": 84000.00,
+          "igst": 0.00,
+          "cgst": 7560.00,
+          "sgst": 7560.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27OEOJB0255F1ZR",
+          "trdnm": "JAGGI KHANNA PAPER MART",
+          "ttldocs": 12,
+          "txval": 1181306.02,
+          "igst": 0.00,
+          "cgst": 90391.40,
+          "sgst": 90391.40,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27PTZLH1357R1ZG",
+          "trdnm": "HANDA LOGISTICS",
+          "ttldocs": 6,
+          "txval": 364161.13,
+          "igst": 0.00,
+          "cgst": 23805.35,
+          "sgst": 23805.35,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27QKGCH8099U1Z8",
+          "trdnm": "ROUT PROPERTIES",
+          "ttldocs": 1,
+          "txval": 136000.00,
+          "igst": 0.00,
+          "cgst": 12240.00,
+          "sgst": 12240.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27UQOCW3535G1ZJ",
+          "trdnm": "SHREE VIG & SONS",
+          "ttldocs": 5,
+          "txval": 430432.41,
+          "igst": 0.00,
+          "cgst": 23734.31,
+          "sgst": 23734.31,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27WKZCJ5525G1ZT",
+          "trdnm": "SANDAL ELECTRICALS",
+          "ttldocs": 5,
+          "txval": 306561.44,
+          "igst": 0.00,
+          "cgst": 26851.48,
+          "sgst": 26851.48,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27ZFUGA1010Z1ZO",
+          "trdnm": "TALWAR & SONS",
+          "ttldocs": 7,
+          "txval": 824342.98,
+          "igst": 0.00,
+          "cgst": 59245.40,
+          "sgst": 59245.40,
+          "cess": 0.00
+        },
+        {
+          "ctin": "29PLJGE4093G1Z2",
+          "trdnm": "SHREE RATTI STEEL",
+          "ttldocs": 2,
+          "txval": 23571.83,
+          "igst": 3149.20,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "31JULHG4895J1ZI",
+          "trdnm": "HOTEL SETH RESIDENCY",
+          "ttldocs": 2,
+          "txval": 390587.41,
+          "igst": 0.00,
+          "cgst": 9764.69,
+          "sgst": 9764.69,
+          "cess": 0.00
+        }
+      ],
+      "cdnr": [
+        {
+          "ctin": "05PCZFB5173M1Z8",
+          "trdnm": "SEKHON STEEL",
+          "ttldocs": 1,
+          "txval": 1651.61,
+          "igst": 297.29,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "13MQYBS5672L1ZB",
+          "trdnm": "BANIK WABLE DISTRIBUTORS",
+          "ttldocs": 1,
+          "txval": 357.93,
+          "igst": 42.95,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27BRILY7004P1Z6",
+          "trdnm": "VIRK AGENCIES",
+          "ttldocs": 1,
+          "txval": 178.36,
+          "igst": 0.00,
+          "cgst": 16.05,
+          "sgst": 16.05,
+          "cess": 0.00
+        },
+        {
+          "ctin": "27CVQCM9342K1ZH",
+          "trdnm": "NANDA INDUSTRIES",
+          "ttldocs": 2,
+          "txval": 2085.14,
+          "igst": 0.00,
+          "cgst": 187.67,
+          "sgst": 187.67,
+          "cess": 0.00
+        }
+      ]
     }
   }
 }
