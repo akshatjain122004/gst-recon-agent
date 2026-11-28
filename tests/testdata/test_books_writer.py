@@ -55,8 +55,8 @@ def test_tally_register_round_trips(tmp_path: Path, data: tuple, variant: int) -
     headers = [c.value for c in ws[TALLY_HEADER_ROW]]
     assert headers == [h for h, _ in TALLY_VARIANTS[variant]]
     col = {h: i + 1 for i, h in enumerate(headers)}
-    bill_col = col.get("Supplier Invoice No.") or col["Bill No"]
-    total_col = col.get("Gross Total") or col["Total"]
+    bill_col = col.get("Supplier Invoice No.") or col.get("Bill No") or col["Inv. No."]
+    total_col = col.get("Gross Total") or col.get("Total") or col["Invoice Value"]
     assert len(positions) == len(books)
     for rec in books:
         row = positions[rec.row_id]
@@ -68,8 +68,9 @@ def test_tally_register_round_trips(tmp_path: Path, data: tuple, variant: int) -
 
 
 def test_tally_header_variants_really_differ() -> None:
-    a, b = ({h for h, _ in v} for v in TALLY_VARIANTS)
-    assert "Supplier Invoice No." in a and "Bill No" in b and a != b
+    headers = [tuple(h for h, _ in v) for v in TALLY_VARIANTS]
+    assert len(set(headers)) == len(headers)
+    assert "Supplier Invoice No." in headers[0] and "Bill No" in headers[1]
 
 
 @pytest.mark.parametrize("variant", range(len(SHEET_VARIANTS)))

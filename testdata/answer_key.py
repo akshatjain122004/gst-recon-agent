@@ -8,17 +8,15 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from testdata.errors import Sides
-from testdata.model import BookRecord, Gstr2bRecord, Truth
+from testdata.model import BookRecord, Gstr2bRecord
 
 COLUMNS = (
     "row_id",
     "side",
     "client_key",
-    "client_gstin",
     "period",
     "file",
     "json_index",
-    "xlsx_file",
     "xlsx_sheet",
     "xlsx_row",
     "supplier_gstin",
@@ -38,8 +36,9 @@ COLUMNS = (
 
 @dataclass(frozen=True)
 class Position:
-    """Where a row ended up. For 2B: JSON file + document index, and the Excel copy.
-    For books: the Excel file + row (json_index unused)."""
+    """Where a row ended up. For 2B: the JSON file + document index, and the sheet + row in
+    the Excel copy (same name, .xlsx). For books: the Excel file + row (no json_index).
+    Client GSTINs are in manifest.json."""
 
     file: str
     json_index: int | None
@@ -58,10 +57,7 @@ def itc_eligibility(g: Gstr2bRecord) -> str:
     return "eligible"
 
 
-def answer_key_rows(
-    truth: Truth, sides: Sides, positions: dict[str, Position]
-) -> list[dict[str, str]]:
-    clients = {c.key: c for c in truth.clients}
+def answer_key_rows(sides: Sides, positions: dict[str, Position]) -> list[dict[str, str]]:
     rows = []
     records: list[BookRecord | Gstr2bRecord] = [*sides.books, *sides.gstr2b]
     for rec in sorted(records, key=lambda r: r.row_id):
@@ -73,11 +69,9 @@ def answer_key_rows(
                 "row_id": rec.row_id,
                 "side": "gstr2b" if is_2b else "books",
                 "client_key": rec.client_key,
-                "client_gstin": clients[rec.client_key].gstin,
                 "period": rec.return_period if is_2b else rec.period,
                 "file": pos.file,
                 "json_index": "" if pos.json_index is None else str(pos.json_index),
-                "xlsx_file": pos.xlsx_file,
                 "xlsx_sheet": pos.xlsx_sheet,
                 "xlsx_row": str(pos.xlsx_row),
                 "supplier_gstin": rec.supplier_gstin,

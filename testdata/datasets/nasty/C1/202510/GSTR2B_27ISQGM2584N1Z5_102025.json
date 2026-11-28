@@ -1,0 +1,2960 @@
+{
+  "data": {
+    "gstin": "27ISQGM2584N1Z5",
+    "rtnprd": "102025",
+    "version": "GSTN_2B_V2.0-synthetic",
+    "gendt": "14-11-2025",
+    "docdata": {
+      "b2b": [
+        {
+          "ctin": "01KEFFI3143U1ZO",
+          "trdnm": "WADHWA BALAY TRADERS",
+          "supfildt": "12-11-2025",
+          "supprd": "102025",
+          "inv": [
+            {
+              "inum": "GST-0421",
+              "typ": "R",
+              "dt": "08-10-2025",
+              "val": 21375.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "a79827289a0dd2ca6c0f9b3472840f68d50ffadd66da9aa913cf8a0cf248eb5e",
+              "irngendate": "08-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 18114.26,
+                  "igst": 3260.57,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "GST-0432",
+              "typ": "R",
+              "dt": "09-10-2025",
+              "val": 385513.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "39dbb3cf1854ef614834e8c3597717df8e073b6f0e383dc3c80a38805177d99d",
+              "irngendate": "09-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 367155.22,
+                  "igst": 18357.76,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "GST-0450",
+              "typ": "R",
+              "dt": "12-10-2025",
+              "val": 1289.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "d3e6d8bdca2677f6ea5d2e79f086f07cc819c50fd9fdac70d1182eb324be4b74",
+              "irngendate": "12-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 1227.80,
+                  "igst": 61.39,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "GST-0474",
+              "typ": "R",
+              "dt": "12-10-2025",
+              "val": 260112.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "dbceda4b781fa3097a7995c47b6533ed06c0d1252782162100908253e39ee220",
+              "irngendate": "12-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 0,
+                  "txval": 564.35,
+                  "igst": 0.00,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                },
+                {
+                  "num": 2,
+                  "rt": 18,
+                  "txval": 219956.00,
+                  "igst": 39592.08,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "INV/24-25/92945",
+              "typ": "R",
+              "dt": "16-10-2025",
+              "val": 114864.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "9267c2698f600365efcee041ea9e1b2552263bc2c5f62c53585bb5581aedf65a",
+              "irngendate": "16-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 97342.39,
+                  "igst": 17521.63,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "GST-0494",
+              "typ": "R",
+              "dt": "18-10-2025",
+              "val": 5028.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "35ae2212965254c2bae8b36fab68ee97fecfd052d18ed68f14bcab6aa95caa3d",
+              "irngendate": "18-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 4260.62,
+                  "igst": 766.91,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "GST-0508",
+              "typ": "R",
+              "dt": "19-10-2025",
+              "val": 33206.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "84133daf6c55652c21c27c4e321a50ee9b5703e5a50e318c642e57f28ace24ff",
+              "irngendate": "19-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 31624.35,
+                  "igst": 1581.22,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "GST-0528",
+              "typ": "R",
+              "dt": "20-10-2025",
+              "val": 708.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "abbe2b7ec6e26afaaf9f41bfca72ac97c42a451868de7fbf7aff78c43b04b523",
+              "irngendate": "20-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 600.32,
+                  "igst": 108.06,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "GST-0542",
+              "typ": "R",
+              "dt": "21-10-2025",
+              "val": 1189.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "380c1c40b579f4f55e01eae6796301088aa0297a2662a8f5a52bb1e789312829",
+              "irngendate": "21-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 1007.41,
+                  "igst": 181.33,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "GST-0550",
+              "typ": "R",
+              "dt": "25-10-2025",
+              "val": 3689.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "96a855b5962f6fa0bcdb919cdc796a71ad6766fc149152fbc8cf475645b9b073",
+              "irngendate": "25-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 3126.22,
+                  "igst": 562.72,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "GST-0554",
+              "typ": "R",
+              "dt": "26-10-2025",
+              "val": 93996.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "4da7c239767f285278b37390c437e6b24ccef6af309df2a9cae9ac3a3f892101",
+              "irngendate": "26-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 79658.04,
+                  "igst": 14338.45,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "GST-0555",
+              "typ": "R",
+              "dt": "27-10-2025",
+              "val": 5542.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "7c2fe7ad8fcf4c18198b20f054b7bd5a51599e4f8531f2661d63b73a1e532d70",
+              "irngendate": "27-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 5277.65,
+                  "igst": 263.88,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "GST-0567",
+              "typ": "R",
+              "dt": "27-10-2025",
+              "val": 148739.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "58c3503ee26b5e1410cce7c8946e3634a7b2f44d6e7d8c6fe89317c17a6f37ef",
+              "irngendate": "27-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 126049.95,
+                  "igst": 22688.99,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "GST-0569",
+              "typ": "R",
+              "dt": "27-10-2025",
+              "val": 3179.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "e00b3280ab9f4c081f3fe8e450c00b5b0c81b5e1daa1eb97dbaccdfabb9f64c4",
+              "irngendate": "27-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 0,
+                  "txval": 3179.05,
+                  "igst": 0.00,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "GST-0577",
+              "typ": "R",
+              "dt": "28-10-2025",
+              "val": 134692.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "345ab23ddc188d88eb6f6f1e9d0413e98c37b6b0d3e20afefc07340b91b08d2d",
+              "irngendate": "28-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 0,
+                  "txval": 134692.17,
+                  "igst": 0.00,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "GST-0591",
+              "typ": "R",
+              "dt": "28-10-2025",
+              "val": 1553.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "e92f8eb2fa10266a18f52784f30eaaec8e36e26a05513a8d99a111e996f9e925",
+              "irngendate": "28-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 1316.46,
+                  "igst": 236.96,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "GST-0612",
+              "typ": "R",
+              "dt": "30-10-2025",
+              "val": 4755.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "97226f7084aa437afac52e3918d3b80b7cd6ece24e61614e59a9e2a41f0e13af",
+              "irngendate": "30-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 4029.48,
+                  "igst": 725.31,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "02DKEFD9684E1ZT",
+          "trdnm": "SHREE JOHAL & SONS",
+          "supfildt": "11-11-2025",
+          "supprd": "102025",
+          "inv": [
+            {
+              "inum": "D-090151",
+              "typ": "R",
+              "dt": "18-10-2025",
+              "val": 230278.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 195150.81,
+                  "igst": 35127.15,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "02YIZAW2092Z1ZV",
+          "trdnm": "HOTEL CHAKRABARTI RESIDENCY",
+          "supfildt": "10-11-2025",
+          "supprd": "102025",
+          "inv": [
+            {
+              "inum": "2025-26/343",
+              "typ": "R",
+              "dt": "01-10-2025",
+              "val": 75952.00,
+              "pos": "02",
+              "rev": "N",
+              "itcavl": "N",
+              "rsn": "P",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 72335.34,
+                  "igst": 0.00,
+                  "cgst": 1808.38,
+                  "sgst": 1808.38,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "2025-26/363",
+              "typ": "R",
+              "dt": "01-10-2025",
+              "val": 548.00,
+              "pos": "02",
+              "rev": "N",
+              "itcavl": "N",
+              "rsn": "P",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 522.19,
+                  "igst": 0.00,
+                  "cgst": 13.05,
+                  "sgst": 13.05,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "2025-26/375",
+              "typ": "R",
+              "dt": "16-10-2025",
+              "val": 10312.00,
+              "pos": "02",
+              "rev": "N",
+              "itcavl": "N",
+              "rsn": "P",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 9821.38,
+                  "igst": 0.00,
+                  "cgst": 245.53,
+                  "sgst": 245.53,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "2025-26/389",
+              "typ": "R",
+              "dt": "26-10-2025",
+              "val": 102283.00,
+              "pos": "02",
+              "rev": "N",
+              "itcavl": "N",
+              "rsn": "P",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 97412.33,
+                  "igst": 0.00,
+                  "cgst": 2435.31,
+                  "sgst": 2435.31,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "2025-26/401",
+              "typ": "R",
+              "dt": "30-10-2025",
+              "val": 25066.00,
+              "pos": "02",
+              "rev": "N",
+              "itcavl": "N",
+              "rsn": "P",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 23872.59,
+                  "igst": 0.00,
+                  "cgst": 596.81,
+                  "sgst": 596.81,
+                  "cess": 0.00
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "12KDFBV7757W1ZU",
+          "trdnm": "MAMMEN PACKAGING",
+          "supfildt": "12-11-2025",
+          "supprd": "102025",
+          "inv": [
+            {
+              "inum": "244",
+              "typ": "R",
+              "dt": "05-10-2025",
+              "val": 35007.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "9983a42f6de8496323c41f55cf3292c754a95b7da0192e68f84771a0f14fb107",
+              "irngendate": "05-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 40,
+                  "txval": 25005.03,
+                  "igst": 10002.01,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "259",
+              "typ": "R",
+              "dt": "09-10-2025",
+              "val": 2048.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "cb3f7cbab417e1b5560e9001cd39e2e6fd8cc5c0cb5dc05d366a5263e3d5e9cc",
+              "irngendate": "09-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 40,
+                  "txval": 1462.74,
+                  "igst": 585.10,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "18TSJGN9733N1ZU",
+          "trdnm": "MEMON INDUSTRIES",
+          "supfildt": "11-11-2025",
+          "supprd": "102025",
+          "inv": [
+            {
+              "inum": "TI/25-26/0306",
+              "typ": "R",
+              "dt": "12-10-2025",
+              "val": 112331.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "16d32b5254460c1d8ab4827445fc80d1ccac1109d2913b84f72bc2c120647010",
+              "irngendate": "12-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 106981.43,
+                  "igst": 5349.07,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "TI/25-26/0306",
+              "typ": "R",
+              "dt": "12-10-2025",
+              "val": 112331.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "16d32b5254460c1d8ab4827445fc80d1ccac1109d2913b84f72bc2c120647010",
+              "irngendate": "12-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 106981.43,
+                  "igst": 5349.07,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "TI/25-26/0316",
+              "typ": "R",
+              "dt": "30-10-2025",
+              "val": 327447.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "1419ecf3c81a90e0ddc8c78a2fdd3f2a230e916d113af0c0635c9fc8cb1cb83d",
+              "irngendate": "30-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 311853.83,
+                  "igst": 15592.69,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "TI/25-26/0336",
+              "typ": "R",
+              "dt": "31-10-2025",
+              "val": 17975.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "71d55469cfb577e4b6e084186421bd13007953117003b7b25604c23d3df6a391",
+              "irngendate": "31-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 15233.15,
+                  "igst": 2741.97,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "22FYSJN1161A1Z0",
+          "trdnm": "BARAD KARNIK & SONS",
+          "supfildt": "10-11-2025",
+          "supprd": "102025",
+          "inv": [
+            {
+              "inum": "GST-0203",
+              "typ": "R",
+              "dt": "26-09-2025",
+              "val": 780.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "b47d69ebb1441ddb2aa174c05127731ba40202dd354b6163de092fab5734e8f7",
+              "irngendate": "26-09-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 661.37,
+                  "igst": 119.05,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "GST-0226",
+              "typ": "R",
+              "dt": "02-10-2025",
+              "val": 55645.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "16261993225de8484302b8f8910e5d18d6a118b2c5d34aee4dd9976e19fc7c17",
+              "irngendate": "02-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 37819.75,
+                  "igst": 1890.99,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                },
+                {
+                  "num": 2,
+                  "rt": 5,
+                  "txval": 15175.69,
+                  "igst": 758.78,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "GST-091784",
+              "typ": "R",
+              "dt": "02-10-2025",
+              "val": 115913.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "1aa487242573baf712f554444edb3a2a7e499ac5d31b2c4314aa69f3a292353f",
+              "irngendate": "02-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 98230.95,
+                  "igst": 17681.57,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "GST-0231",
+              "typ": "R",
+              "dt": "07-10-2025",
+              "val": 3144.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "4938ddf7c0c66b7cf7cc2da749e0e118296873233b4b6de34b8ba493da6169ec",
+              "irngendate": "07-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 2664.05,
+                  "igst": 479.53,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "GST-0242",
+              "typ": "R",
+              "dt": "26-10-2025",
+              "val": 758.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "c38d5c170a96beb6e1758930ae16d3794b640a52764bf83df4357e3c34ca32b8",
+              "irngendate": "26-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 642.13,
+                  "igst": 115.58,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "27EDVJX2854P1ZG",
+          "trdnm": "KUNDA & SONS",
+          "supfildt": "12-11-2025",
+          "supprd": "102025",
+          "inv": [
+            {
+              "inum": "R434",
+              "typ": "R",
+              "dt": "23-09-2025",
+              "val": 360697.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "93884d1040e8f0e7340f55af8ab5cb11fa047bba19502412eaee89604e12b3a6",
+              "irngendate": "23-09-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 305675.20,
+                  "igst": 0.00,
+                  "cgst": 27510.77,
+                  "sgst": 27510.77,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R549",
+              "typ": "R",
+              "dt": "01-10-2025",
+              "val": 15636.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "b5062047a740a2fd85c5b8c595d14b922545f2f63653767590d5ba81ef3666aa",
+              "irngendate": "01-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 13251.21,
+                  "igst": 0.00,
+                  "cgst": 1192.61,
+                  "sgst": 1192.61,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R558",
+              "typ": "R",
+              "dt": "01-10-2025",
+              "val": 6549.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "d94a07dbd221b3b233b3c553cc5d2a6d5d3fd4b1ac50fb9f1605a924510f9af3",
+              "irngendate": "01-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 5549.84,
+                  "igst": 0.00,
+                  "cgst": 499.49,
+                  "sgst": 499.49,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R567",
+              "typ": "R",
+              "dt": "01-10-2025",
+              "val": 6995.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "25b035d1c2becad8bc0798dc461d6f71b3e9565f91cfca1230a60fb67f3b16fb",
+              "irngendate": "01-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 5928.21,
+                  "igst": 0.00,
+                  "cgst": 533.54,
+                  "sgst": 533.54,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R587",
+              "typ": "R",
+              "dt": "01-10-2025",
+              "val": 7639.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "7cfa79ccc6e82a11418e3510fa3140ff970be420d3baf8d5a5243f809a745d41",
+              "irngendate": "01-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 6473.54,
+                  "igst": 0.00,
+                  "cgst": 582.62,
+                  "sgst": 582.62,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R611",
+              "typ": "R",
+              "dt": "01-10-2025",
+              "val": 354051.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "4166a7ade4e1722a45b4c98c4d4b1583bacb337b0b34f0f30cdd52483f101372",
+              "irngendate": "01-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 300043.52,
+                  "igst": 0.00,
+                  "cgst": 27003.92,
+                  "sgst": 27003.92,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R619",
+              "typ": "R",
+              "dt": "05-10-2025",
+              "val": 513598.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "14b7cd4210042c8bb6767fbc94bbc21d0a2e53e118df9f70d4ab8818f7feb271",
+              "irngendate": "05-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 435252.90,
+                  "igst": 0.00,
+                  "cgst": 39172.76,
+                  "sgst": 39172.76,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R621",
+              "typ": "R",
+              "dt": "06-10-2025",
+              "val": 22399.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "096f629711128a84f0f9268fb690392f1c12307b6240fd06773eb5d9e210fbc0",
+              "irngendate": "06-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 18982.34,
+                  "igst": 0.00,
+                  "cgst": 1708.41,
+                  "sgst": 1708.41,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R635",
+              "typ": "R",
+              "dt": "06-10-2025",
+              "val": 3801.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "879584d2b907b8d8bf049d4a8931bff16185cc7a61e1be112812989d45dd4508",
+              "irngendate": "06-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 3221.33,
+                  "igst": 0.00,
+                  "cgst": 289.92,
+                  "sgst": 289.92,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R651",
+              "typ": "R",
+              "dt": "07-10-2025",
+              "val": 2773.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "13894e7ca5321e6a396ccf23dbd07fb1280329e211ee6b11a8d1560dee3e0faa",
+              "irngendate": "07-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 2349.98,
+                  "igst": 0.00,
+                  "cgst": 211.50,
+                  "sgst": 211.50,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R672",
+              "typ": "R",
+              "dt": "07-10-2025",
+              "val": 14514.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "9821d807d3e6af3bb8ed875b27fb64a845230c3f3a32bbe1e536ee0cb2616228",
+              "irngendate": "07-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 13822.81,
+                  "igst": 0.00,
+                  "cgst": 345.57,
+                  "sgst": 345.57,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R695",
+              "typ": "R",
+              "dt": "07-10-2025",
+              "val": 1698.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "5dfbe78a50e646a2624234d3256581c5c67779bedb387769d60952b3ac7bd6bd",
+              "irngendate": "07-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 1617.39,
+                  "igst": 0.00,
+                  "cgst": 40.43,
+                  "sgst": 40.43,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R721",
+              "typ": "R",
+              "dt": "09-10-2025",
+              "val": 735.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "6d2f7e0816c8f6d9ab4a13a9ef00f050c7fba98a23b292cc868b44698c1ee0d2",
+              "irngendate": "09-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 699.60,
+                  "igst": 0.00,
+                  "cgst": 17.49,
+                  "sgst": 17.49,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R732",
+              "typ": "R",
+              "dt": "10-10-2025",
+              "val": 6609.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "1cf9da780fc3e5bd97ec6f7644d0a2b85b4281c421472c4a189a84ae60473449",
+              "irngendate": "10-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 5600.66,
+                  "igst": 0.00,
+                  "cgst": 504.06,
+                  "sgst": 504.06,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R755",
+              "typ": "R",
+              "dt": "12-10-2025",
+              "val": 88278.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "e5bc79fae7393384b42a40fde078ab81d635a95f6670a06a7b5195cdb16510be",
+              "irngendate": "12-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 74811.80,
+                  "igst": 0.00,
+                  "cgst": 6733.06,
+                  "sgst": 6733.06,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R762",
+              "typ": "R",
+              "dt": "13-10-2025",
+              "val": 6151.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "eded7150e2e696e73d3465e93d9e072ec0bb6227d6e10097abaae71de9b90ed6",
+              "irngendate": "13-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 5212.65,
+                  "igst": 0.00,
+                  "cgst": 469.14,
+                  "sgst": 469.14,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R775",
+              "typ": "R",
+              "dt": "15-10-2025",
+              "val": 38398.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "43fe9ce6dcdc661e24de75ff8bae276fb1dfc740ed185fb05c2f2e7df0ffee28",
+              "irngendate": "15-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 32540.79,
+                  "igst": 0.00,
+                  "cgst": 2928.67,
+                  "sgst": 2928.67,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R789",
+              "typ": "R",
+              "dt": "15-10-2025",
+              "val": 49624.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "11939309843801a721f71a4941ae0e1b0875f4cb9bb2e8111f56d891ded83ed3",
+              "irngendate": "15-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 16512.73,
+                  "igst": 0.00,
+                  "cgst": 1486.15,
+                  "sgst": 1486.15,
+                  "cess": 0.00
+                },
+                {
+                  "num": 2,
+                  "rt": 5,
+                  "txval": 28703.68,
+                  "igst": 0.00,
+                  "cgst": 717.59,
+                  "sgst": 717.59,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R796",
+              "typ": "R",
+              "dt": "15-10-2025",
+              "val": 40446.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "d3b4d45db6401fbdb5e27a0fb0227b5a3c4e690adb9cd5e3131f31681490177a",
+              "irngendate": "15-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 34276.68,
+                  "igst": 0.00,
+                  "cgst": 3084.90,
+                  "sgst": 3084.90,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R801",
+              "typ": "R",
+              "dt": "16-10-2025",
+              "val": 54636.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "cce3c4cbbe3f59a2eb3adbed2697bfbf847a923e8e2d1ea145c6f4b9d79cf1a5",
+              "irngendate": "16-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 52034.57,
+                  "igst": 0.00,
+                  "cgst": 1300.86,
+                  "sgst": 1300.86,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R828",
+              "typ": "R",
+              "dt": "17-10-2025",
+              "val": 108366.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "f489051640a0e7ad630fa5182ac60a51d37df6db715e0e82683ddca168f04c1d",
+              "irngendate": "17-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 91835.80,
+                  "igst": 0.00,
+                  "cgst": 8265.22,
+                  "sgst": 8265.22,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R830",
+              "typ": "R",
+              "dt": "17-10-2025",
+              "val": 571692.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "61851a852de987ee7a8b894f39b2a6e425cdaabc4f217c8cf493bab7825b7344",
+              "irngendate": "17-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 484484.60,
+                  "igst": 0.00,
+                  "cgst": 43603.61,
+                  "sgst": 43603.61,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R843",
+              "typ": "R",
+              "dt": "19-10-2025",
+              "val": 90951.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "23448e699402a19dd02807adf657a74792f5e76bf581e8d9e88fae8f3ba82ae1",
+              "irngendate": "19-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 76237.38,
+                  "igst": 0.00,
+                  "cgst": 6861.36,
+                  "sgst": 6861.36,
+                  "cess": 0.00
+                },
+                {
+                  "num": 2,
+                  "rt": 5,
+                  "txval": 944.01,
+                  "igst": 0.00,
+                  "cgst": 23.60,
+                  "sgst": 23.60,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R854",
+              "typ": "R",
+              "dt": "21-10-2025",
+              "val": 977.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "c7deb078f1719f9382e58d17d9d588dcfa4dbca0a6ed4150e80d26288b73c875",
+              "irngendate": "21-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 828.20,
+                  "igst": 0.00,
+                  "cgst": 74.54,
+                  "sgst": 74.54,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R873",
+              "typ": "R",
+              "dt": "23-10-2025",
+              "val": 2210.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "2291d2d49ea12aa910931ffea8ef8f8af2ad32265fec8bc332e99dd2e8281f4f",
+              "irngendate": "23-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 1872.85,
+                  "igst": 0.00,
+                  "cgst": 168.56,
+                  "sgst": 168.56,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R888",
+              "typ": "R",
+              "dt": "23-10-2025",
+              "val": 651.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "131b7633f7c9d1928e92cfd5cedfac3143f15ef1b5d42a472522cc6459c1b002",
+              "irngendate": "23-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 620.43,
+                  "igst": 0.00,
+                  "cgst": 15.51,
+                  "sgst": 15.51,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R901",
+              "typ": "R",
+              "dt": "24-10-2025",
+              "val": 119080.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "e2df242d6e6bd570b3702037e003332c00ec8607fc2e485bef550a75f028767f",
+              "irngendate": "24-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 113409.33,
+                  "igst": 0.00,
+                  "cgst": 2835.23,
+                  "sgst": 2835.23,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R926",
+              "typ": "R",
+              "dt": "24-10-2025",
+              "val": 283665.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "3236d4e2b3357f65d3616080c0da9af032a1887477bb19bd23b109527df072ae",
+              "irngendate": "24-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 77775.09,
+                  "igst": 0.00,
+                  "cgst": 6999.76,
+                  "sgst": 6999.76,
+                  "cess": 0.00
+                },
+                {
+                  "num": 2,
+                  "rt": 18,
+                  "txval": 162618.86,
+                  "igst": 0.00,
+                  "cgst": 14635.70,
+                  "sgst": 14635.70,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R933",
+              "typ": "R",
+              "dt": "24-10-2025",
+              "val": 92656.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "469e2ebf80c1b78fbb1b5091e38f71441f2fa3047696bfdcc0c09cd68afbe890",
+              "irngendate": "24-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 40,
+                  "txval": 66182.79,
+                  "igst": 0.00,
+                  "cgst": 13236.56,
+                  "sgst": 13236.56,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R942",
+              "typ": "R",
+              "dt": "26-10-2025",
+              "val": 7557.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "70e4110ab326f12f81461a1f0e1bcf99855243227d11d7c3abc1b7d30e03092f",
+              "irngendate": "26-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 6403.91,
+                  "igst": 0.00,
+                  "cgst": 576.35,
+                  "sgst": 576.35,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R949",
+              "typ": "R",
+              "dt": "29-10-2025",
+              "val": 93971.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "6cb3fe34941649ac0bfc392fce968603996aa522ff419feeff7eb1e551b56eaa",
+              "irngendate": "29-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 89496.07,
+                  "igst": 0.00,
+                  "cgst": 2237.40,
+                  "sgst": 2237.40,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R962",
+              "typ": "R",
+              "dt": "29-10-2025",
+              "val": 26092.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "e699637da1e85f8a37fdd63371e7726c6b8a47e11c1f5e576d4a7a933929cfcf",
+              "irngendate": "29-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 3,
+                  "txval": 25332.38,
+                  "igst": 0.00,
+                  "cgst": 379.99,
+                  "sgst": 379.99,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "INV/24-25/97271",
+              "typ": "R",
+              "dt": "30-10-2025",
+              "val": 172434.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "d03ee1c287b9a31b730fd197af1a1f5fd50be37be79f11ab274cb777baaf0ab2",
+              "irngendate": "30-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 146130.21,
+                  "igst": 0.00,
+                  "cgst": 13151.72,
+                  "sgst": 13151.72,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R1018",
+              "typ": "R",
+              "dt": "30-10-2025",
+              "val": 3072.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "7f3a85816979bea68bfde9ed2139f95f45ab6725b86dc7dc405bcffda28a1320",
+              "irngendate": "30-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 2926.07,
+                  "igst": 0.00,
+                  "cgst": 73.15,
+                  "sgst": 73.15,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R1037",
+              "typ": "R",
+              "dt": "30-10-2025",
+              "val": 89944.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "ba94404f473449422d757bfdc7f70f20615cdda8d08849e7b09df54989f164fd",
+              "irngendate": "30-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 76223.41,
+                  "igst": 0.00,
+                  "cgst": 6860.11,
+                  "sgst": 6860.11,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R1040",
+              "typ": "R",
+              "dt": "30-10-2025",
+              "val": 40311.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "179216d262dd9dda424b70e4bfc4a1dbe12a61102c7c4c0eb94fcf6dc3fb0fad",
+              "irngendate": "30-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 34162.23,
+                  "igst": 0.00,
+                  "cgst": 3074.60,
+                  "sgst": 3074.60,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R975",
+              "typ": "R",
+              "dt": "30-10-2025",
+              "val": 1163.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "e73c1ad60061a19bf0c652d4915a88749139c666b795c4741a9a9ad12dd5c09f",
+              "irngendate": "30-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 985.93,
+                  "igst": 0.00,
+                  "cgst": 88.73,
+                  "sgst": 88.73,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "R996",
+              "typ": "R",
+              "dt": "30-10-2025",
+              "val": 28064.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "db4c7d36e25f29689a80f5038a4714c2b02f24e4e3e61945002d55f0a1cd8eb6",
+              "irngendate": "30-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 23782.81,
+                  "igst": 0.00,
+                  "cgst": 2140.45,
+                  "sgst": 2140.45,
+                  "cess": 0.00
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "27EGQBO5725Q1Z3",
+          "trdnm": "RAMAN TRADERS",
+          "supfildt": "12-11-2025",
+          "supprd": "102025",
+          "inv": [
+            {
+              "inum": "BILL/25-26/0532",
+              "typ": "R",
+              "dt": "01-10-2025",
+              "val": 6237.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 5285.73,
+                  "igst": 0.00,
+                  "cgst": 475.72,
+                  "sgst": 475.72,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "BILL/25-26/0553",
+              "typ": "R",
+              "dt": "02-10-2025",
+              "val": 265401.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 4922.21,
+                  "igst": 0.00,
+                  "cgst": 443.00,
+                  "sgst": 443.00,
+                  "cess": 0.00
+                },
+                {
+                  "num": 2,
+                  "rt": 18,
+                  "txval": 219994.30,
+                  "igst": 0.00,
+                  "cgst": 19799.49,
+                  "sgst": 19799.49,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "BILL/25-26/0563",
+              "typ": "R",
+              "dt": "05-10-2025",
+              "val": 4705.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 3986.95,
+                  "igst": 0.00,
+                  "cgst": 358.83,
+                  "sgst": 358.83,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "BILL/25-26/0569",
+              "typ": "R",
+              "dt": "06-10-2025",
+              "val": 1243.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 1183.63,
+                  "igst": 0.00,
+                  "cgst": 29.59,
+                  "sgst": 29.59,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "BILL/25-26/0579",
+              "typ": "R",
+              "dt": "28-10-2025",
+              "val": 11129.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 9431.61,
+                  "igst": 0.00,
+                  "cgst": 848.84,
+                  "sgst": 848.84,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "M91854",
+              "typ": "R",
+              "dt": "30-10-2025",
+              "val": 170413.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 144417.53,
+                  "igst": 0.00,
+                  "cgst": 12997.58,
+                  "sgst": 12997.58,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "BILL/25-26/0587",
+              "typ": "R",
+              "dt": "31-10-2025",
+              "val": 79457.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 75673.12,
+                  "igst": 0.00,
+                  "cgst": 1891.83,
+                  "sgst": 1891.83,
+                  "cess": 0.00
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "27EMXAY7623O1ZE",
+          "trdnm": "SHREE KALE STEEL",
+          "supfildt": "11-11-2025",
+          "supprd": "102025",
+          "inv": [
+            {
+              "inum": "TAX/25-26/0231",
+              "typ": "R",
+              "dt": "16-10-2025",
+              "val": 17540.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 14864.75,
+                  "igst": 0.00,
+                  "cgst": 1337.83,
+                  "sgst": 1337.83,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "H97952",
+              "typ": "R",
+              "dt": "25-10-2025",
+              "val": 154094.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 130588.53,
+                  "igst": 0.00,
+                  "cgst": 11752.97,
+                  "sgst": 11752.97,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "TAX/25-26/0278",
+              "typ": "R",
+              "dt": "30-10-2025",
+              "val": 3009.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 2550.04,
+                  "igst": 0.00,
+                  "cgst": 229.50,
+                  "sgst": 229.50,
+                  "cess": 0.00
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "27EZKPI5504U1ZI",
+          "trdnm": "TAILOR CHEMICALS",
+          "supfildt": "10-11-2025",
+          "supprd": "102025",
+          "inv": [
+            {
+              "inum": "SI-0489",
+              "typ": "R",
+              "dt": "06-10-2025",
+              "val": 16695.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 14148.28,
+                  "igst": 0.00,
+                  "cgst": 1273.35,
+                  "sgst": 1273.35,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "SI-0508",
+              "typ": "R",
+              "dt": "18-10-2025",
+              "val": 296232.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 251044.45,
+                  "igst": 0.00,
+                  "cgst": 22594.00,
+                  "sgst": 22594.00,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "SI-0533",
+              "typ": "R",
+              "dt": "27-10-2025",
+              "val": 75161.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 63696.10,
+                  "igst": 0.00,
+                  "cgst": 5732.65,
+                  "sgst": 5732.65,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "SI-0548",
+              "typ": "R",
+              "dt": "28-10-2025",
+              "val": 114771.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 109305.84,
+                  "igst": 0.00,
+                  "cgst": 2732.65,
+                  "sgst": 2732.65,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "SI-0550",
+              "typ": "R",
+              "dt": "31-10-2025",
+              "val": 201841.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 192229.20,
+                  "igst": 0.00,
+                  "cgst": 4805.73,
+                  "sgst": 4805.73,
+                  "cess": 0.00
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "27GQWAF6174B1ZB",
+          "trdnm": "SHREE DARA & SONS",
+          "supfildt": "12-11-2025",
+          "supprd": "102025",
+          "inv": [
+            {
+              "inum": "311",
+              "typ": "R",
+              "dt": "01-10-2025",
+              "val": 56645.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "2a1e01edc92222aaf909c1bc5307ab49ac2b243be8c958854447882f61dfc319",
+              "irngendate": "01-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 48003.89,
+                  "igst": 0.00,
+                  "cgst": 4320.35,
+                  "sgst": 4320.35,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "323",
+              "typ": "R",
+              "dt": "01-10-2025",
+              "val": 10771.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "90aa601708611e8a73cb6224a81b69cb85912016130ebf9b081265de699268a9",
+              "irngendate": "01-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 9127.78,
+                  "igst": 0.00,
+                  "cgst": 821.50,
+                  "sgst": 821.50,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "347",
+              "typ": "R",
+              "dt": "13-10-2025",
+              "val": 86804.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "9e60433ffd0d1678c67c034f1a0ffdb91b6ce99dd66da5af01ce1b8beec4d26d",
+              "irngendate": "13-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 73562.41,
+                  "igst": 0.00,
+                  "cgst": 6620.62,
+                  "sgst": 6620.62,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "360",
+              "typ": "R",
+              "dt": "13-10-2025",
+              "val": 200943.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "877dd63dce027c4b277d2b677a3d51b93024e17dc22b68cbad04d7471a205784",
+              "irngendate": "13-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 3,
+                  "txval": 195089.86,
+                  "igst": 0.00,
+                  "cgst": 2926.35,
+                  "sgst": 2926.35,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "375",
+              "typ": "R",
+              "dt": "14-10-2025",
+              "val": 1600.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "58aa49e47985a50bee26d7a04127e5cf87794434178feec5fba0800b2bb92bc5",
+              "irngendate": "14-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 1524.13,
+                  "igst": 0.00,
+                  "cgst": 38.10,
+                  "sgst": 38.10,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "386",
+              "typ": "R",
+              "dt": "19-10-2025",
+              "val": 147619.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "73ea3f1b5bf7a76bdb9f43de4ee069477c02ad56b93a8beb46a5df73761d82e6",
+              "irngendate": "19-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 125100.94,
+                  "igst": 0.00,
+                  "cgst": 11259.08,
+                  "sgst": 11259.08,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "408",
+              "typ": "R",
+              "dt": "30-10-2025",
+              "val": 169161.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "8b1c58995544189d6305b1b73143323ed89851495bbdb5602d919b6963ee1c75",
+              "irngendate": "30-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 143356.77,
+                  "igst": 0.00,
+                  "cgst": 12902.11,
+                  "sgst": 12902.11,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "413",
+              "typ": "R",
+              "dt": "30-10-2025",
+              "val": 452970.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "097a1894968ef172a8854d19bb6b9cb94dd58f81c54a382dc895bac5b1b1277c",
+              "irngendate": "30-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 383872.97,
+                  "igst": 0.00,
+                  "cgst": 34548.57,
+                  "sgst": 34548.57,
+                  "cess": 0.00
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "27HKVAJ8335E1ZE",
+          "trdnm": "MANN INDUSTRIES",
+          "supfildt": "12-11-2025",
+          "supprd": "102025",
+          "inv": [
+            {
+              "inum": "BILL/25-26/0258",
+              "typ": "R",
+              "dt": "04-10-2025",
+              "val": 59249.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 56427.22,
+                  "igst": 0.00,
+                  "cgst": 1410.68,
+                  "sgst": 1410.68,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "BILL/25-26/0270",
+              "typ": "R",
+              "dt": "04-10-2025",
+              "val": 98727.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 83667.06,
+                  "igst": 0.00,
+                  "cgst": 7530.04,
+                  "sgst": 7530.04,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "BILL/25-26/0293",
+              "typ": "R",
+              "dt": "08-10-2025",
+              "val": 3011.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 2551.33,
+                  "igst": 0.00,
+                  "cgst": 229.62,
+                  "sgst": 229.62,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "BILL/25-26/0306",
+              "typ": "R",
+              "dt": "13-10-2025",
+              "val": 750.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 714.61,
+                  "igst": 0.00,
+                  "cgst": 17.87,
+                  "sgst": 17.87,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "BILL/25-26/0375",
+              "typ": "R",
+              "dt": "21-10-2025",
+              "val": 386808.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 662.82,
+                  "igst": 0.00,
+                  "cgst": 16.57,
+                  "sgst": 16.57,
+                  "cess": 0.00
+                },
+                {
+                  "num": 2,
+                  "rt": 5,
+                  "txval": 367725.71,
+                  "igst": 0.00,
+                  "cgst": 9193.14,
+                  "sgst": 9193.14,
+                  "cess": 0.00
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "27IUIFT0429N1ZG",
+          "trdnm": "AGRAWAL SACHAR CHEMICALS",
+          "supfildt": "09-11-2025",
+          "supprd": "102025",
+          "inv": [
+            {
+              "inum": "A365",
+              "typ": "R",
+              "dt": "18-10-2025",
+              "val": 916.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "c0f74ab2ea26ac4f632fe5c055530950a51d12cc285eb1d5c0f9c1799781bc2c",
+              "irngendate": "18-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 872.37,
+                  "igst": 0.00,
+                  "cgst": 21.81,
+                  "sgst": 21.81,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "A370",
+              "typ": "R",
+              "dt": "24-10-2025",
+              "val": 69615.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "c792d50c642e5b8e73871853ee200189256d89ffcf9ad087f3daa63f91fd1764",
+              "irngendate": "24-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 66299.67,
+                  "igst": 0.00,
+                  "cgst": 1657.49,
+                  "sgst": 1657.49,
+                  "cess": 0.00
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "27JATLV6763I1ZN",
+          "trdnm": "RAO FACILITY SERVICES",
+          "supfildt": "12-11-2025",
+          "supprd": "102025",
+          "inv": [
+            {
+              "inum": "INV-0128",
+              "typ": "R",
+              "dt": "01-10-2025",
+              "val": 62540.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "5859e9ce21a29c7a1ad422740f62e158a094a94ccb17327060b4cc47bd19c291",
+              "irngendate": "01-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 53000,
+                  "igst": 0.00,
+                  "cgst": 4770.00,
+                  "sgst": 4770.00,
+                  "cess": 0.00
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "27JZDGW4074W1ZE",
+          "trdnm": "ROUT ROADWAYS",
+          "supfildt": "11-11-2025",
+          "supprd": "102025",
+          "inv": [
+            {
+              "inum": "TAX-0423",
+              "typ": "R",
+              "dt": "06-10-2025",
+              "val": 12462.00,
+              "pos": "27",
+              "rev": "Y",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 12461.74,
+                  "igst": 0.00,
+                  "cgst": 311.54,
+                  "sgst": 311.54,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "TAX-0433",
+              "typ": "R",
+              "dt": "07-10-2025",
+              "val": 37934.00,
+              "pos": "27",
+              "rev": "Y",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 37934.10,
+                  "igst": 0.00,
+                  "cgst": 948.35,
+                  "sgst": 948.35,
+                  "cess": 0.00
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "27MNCAG7503Q1Z8",
+          "trdnm": "DEVI & SONS",
+          "supfildt": "10-11-2025",
+          "supprd": "102025",
+          "inv": [
+            {
+              "inum": "2025-26/208",
+              "typ": "R",
+              "dt": "08-10-2025",
+              "val": 20708.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "0d0f01d30f07341bde4eeab23a81f32bf3e14986940d5328b4406f51786c939c",
+              "irngendate": "08-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 13243.45,
+                  "igst": 0.00,
+                  "cgst": 1191.91,
+                  "sgst": 1191.91,
+                  "cess": 0.00
+                },
+                {
+                  "num": 2,
+                  "rt": 18,
+                  "txval": 4306.06,
+                  "igst": 0.00,
+                  "cgst": 387.55,
+                  "sgst": 387.55,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "2025-26/211",
+              "typ": "R",
+              "dt": "19-10-2025",
+              "val": 349239.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "783ad8e832e8daf107ef071ca2df74bde11de302a912f67e99744aa419c93767",
+              "irngendate": "19-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 3,
+                  "txval": 825.29,
+                  "igst": 0.00,
+                  "cgst": 12.38,
+                  "sgst": 12.38,
+                  "cess": 0.00
+                },
+                {
+                  "num": 2,
+                  "rt": 18,
+                  "txval": 295244.84,
+                  "igst": 0.00,
+                  "cgst": 26572.04,
+                  "sgst": 26572.04,
+                  "cess": 0.00
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "27PFDFD7436L1ZG",
+          "trdnm": "NAZARETH DIXIT PHARMA",
+          "supfildt": "09-11-2025",
+          "supprd": "102025",
+          "inv": [
+            {
+              "inum": "237",
+              "typ": "R",
+              "dt": "15-10-2025",
+              "val": 154110.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 146771.62,
+                  "igst": 0.00,
+                  "cgst": 3669.29,
+                  "sgst": 3669.29,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "248",
+              "typ": "R",
+              "dt": "25-10-2025",
+              "val": 322228.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 273074.45,
+                  "igst": 0.00,
+                  "cgst": 24576.70,
+                  "sgst": 24576.70,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "256",
+              "typ": "R",
+              "dt": "27-10-2025",
+              "val": 5608.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 5340.95,
+                  "igst": 0.00,
+                  "cgst": 133.52,
+                  "sgst": 133.52,
+                  "cess": 0.00
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "27TLGTY5308X1Z3",
+          "trdnm": "CHOKSHI LOGISTICS",
+          "supfildt": "10-11-2025",
+          "supprd": "102025",
+          "inv": [
+            {
+              "inum": "R383",
+              "typ": "R",
+              "dt": "27-10-2025",
+              "val": 5200.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "b009c64fe9cccbd83b1dca0a83554c235a31089cb5b3066fa4fd467bf9d42953",
+              "irngendate": "27-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 3,
+                  "txval": 5048.38,
+                  "igst": 0.00,
+                  "cgst": 75.73,
+                  "sgst": 75.73,
+                  "cess": 0.00
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "27ZSCLI8660R1ZI",
+          "trdnm": "KURUVILLA PROPERTIES",
+          "supfildt": "09-11-2025",
+          "supprd": "102025",
+          "inv": [
+            {
+              "inum": "INV-0007",
+              "typ": "R",
+              "dt": "01-10-2025",
+              "val": 59000.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 50000,
+                  "igst": 0.00,
+                  "cgst": 4500.00,
+                  "sgst": 4500.00,
+                  "cess": 0.00
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "cdnr": [
+        {
+          "ctin": "27EDVJX2854P1ZG",
+          "trdnm": "KUNDA & SONS",
+          "supfildt": "12-11-2025",
+          "supprd": "102025",
+          "nt": [
+            {
+              "ntnum": "CN/195",
+              "typ": "C",
+              "suptyp": "R",
+              "dt": "01-10-2025",
+              "val": 44870.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "03bbb1b605d089efb64fbd080233c5be841062cb1dd94b4f0b0ce213471a19f4",
+              "irngendate": "01-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 38025.24,
+                  "igst": 0.00,
+                  "cgst": 3422.27,
+                  "sgst": 3422.27,
+                  "cess": 0.00
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "27GQWAF6174B1ZB",
+          "trdnm": "SHREE DARA & SONS",
+          "supfildt": "12-11-2025",
+          "supprd": "102025",
+          "nt": [
+            {
+              "ntnum": "CN287",
+              "typ": "C",
+              "suptyp": "R",
+              "dt": "05-10-2025",
+              "val": 387.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "95ab3f70d55d40c077e7b8dde304eb723e42f936e6614c2dc0bf2784e0dfc403",
+              "irngendate": "05-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 368.70,
+                  "igst": 0.00,
+                  "cgst": 9.22,
+                  "sgst": 9.22,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "ntnum": "CN288",
+              "typ": "C",
+              "suptyp": "R",
+              "dt": "05-10-2025",
+              "val": 487.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "4e49e8fd924d0f4b60d24b36c24e8b153fdc12511db9fa4c41642d5910bf2256",
+              "irngendate": "05-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 412.37,
+                  "igst": 0.00,
+                  "cgst": 37.11,
+                  "sgst": 37.11,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "ntnum": "CN289",
+              "typ": "C",
+              "suptyp": "R",
+              "dt": "10-10-2025",
+              "val": 177.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "bdafe8bdadae6749bc6e821f65a289357716b8a35f3da8ca2ae6b25c22fc5e21",
+              "irngendate": "10-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 168.11,
+                  "igst": 0.00,
+                  "cgst": 4.20,
+                  "sgst": 4.20,
+                  "cess": 0.00
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

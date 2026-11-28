@@ -70,6 +70,20 @@ TALLY_VARIANTS: tuple[tuple[tuple[str, Getter], ...], ...] = (
         ("Cess", lambda b: b.cess),
         ("Total", lambda b: b.total),
     ),
+    (  # messy: odd names, stray spaces, totals before taxes
+        ("Voucher Date", lambda b: b.invoice_date),
+        ("Supplier Name ", lambda b: b.supplier_name),
+        ("Inv. No.", lambda b: b.number),
+        ("Type", _vch_type),
+        ("Vch #", lambda b: b.voucher_no),
+        ("Party GSTIN", lambda b: b.supplier_gstin),
+        ("Invoice Value", lambda b: b.total),
+        ("Taxable Amt", lambda b: b.taxable_value),
+        ("CGST Amt", lambda b: b.cgst),
+        ("SGST Amt", lambda b: b.sgst),
+        ("IGST Amt", lambda b: b.igst),
+        ("CESS", lambda b: b.cess),
+    ),
 )
 TALLY_HEADER_ROW = 7
 _TALLY_DATE_FORMAT = "d-mmm-yy"
@@ -109,7 +123,7 @@ def write_tally_register(
     # Tally puts a grand total line under the register.
     ws.cell(row, 2, "Grand Total").font = Font(bold=True)
     for col, (header, get) in enumerate(columns, start=1):
-        if header in {"Date", "Voucher No.", "Vch No."}:
+        if header in {"Date", "Voucher Date", "Voucher No.", "Vch No.", "Vch #"}:
             continue
         values = [get(r) for r in records if r.client_key == client.key and r.period == period]
         if values and all(isinstance(v, Decimal) for v in values):

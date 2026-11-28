@@ -1,0 +1,96 @@
+{
+  "name": "easy",
+  "periods": [
+    "202509",
+    "202510"
+  ],
+  "generator": {
+    "clients": 3,
+    "invoices_per_period": 80,
+    "periods": [
+      "202509",
+      "202510"
+    ],
+    "seed": 101,
+    "client_sheet_share": 0.0,
+    "intra_state_share": 0.6,
+    "branch_share": 0.15,
+    "credit_note_share": 0.03,
+    "pos_mismatch_share": 0.02
+  },
+  "errors": {
+    "error_rate": 0.05,
+    "trap_rate": 0.01,
+    "every_type": false,
+    "seed": 101
+  },
+  "decisions": [
+    "docs/decisions/0003-gst-rates.md",
+    "docs/decisions/0004-answer-key-semantics.md"
+  ],
+  "clients": [
+    {
+      "key": "C1",
+      "name": "Shree Hayer Garments",
+      "gstin": "27OBVTQ3515T1ZX",
+      "files": {
+        "202509": {
+          "gstr2b_json": "C1/202509/GSTR2B_27OBVTQ3515T1ZX_092025.json",
+          "gstr2b_xlsx": "C1/202509/GSTR2B_27OBVTQ3515T1ZX_092025.xlsx",
+          "books": "C1/202509/purchase_register_C1_092025.xlsx",
+          "books_style": "tally",
+          "books_header_variant": "0"
+        },
+        "202510": {
+          "gstr2b_json": "C1/202510/GSTR2B_27OBVTQ3515T1ZX_102025.json",
+          "gstr2b_xlsx": "C1/202510/GSTR2B_27OBVTQ3515T1ZX_102025.xlsx",
+          "books": "C1/202510/purchase_register_C1_102025.xlsx",
+          "books_style": "tally",
+          "books_header_variant": "0"
+        }
+      }
+    },
+    {
+      "key": "C2",
+      "name": "Yogi Manufacturing Co",
+      "gstin": "24QSSLR4839H1ZW",
+      "files": {
+        "202509": {
+          "gstr2b_json": "C2/202509/GSTR2B_24QSSLR4839H1ZW_092025.json",
+          "gstr2b_xlsx": "C2/202509/GSTR2B_24QSSLR4839H1ZW_092025.xlsx",
+          "books": "C2/202509/purchase_register_C2_092025.xlsx",
+          "books_style": "tally",
+          "books_header_variant": "0"
+        },
+        "202510": {
+          "gstr2b_json": "C2/202510/GSTR2B_24QSSLR4839H1ZW_102025.json",
+          "gstr2b_xlsx": "C2/202510/GSTR2B_24QSSLR4839H1ZW_102025.xlsx",
+          "books": "C2/202510/purchase_register_C2_102025.xlsx",
+          "books_style": "tally",
+          "books_header_variant": "0"
+        }
+      }
+    },
+    {
+      "key": "C3",
+      "name": "Bose Auto Parts",
+      "gstin": "09YBSHY0729Q1Z9",
+      "files": {
+        "202509": {
+          "gstr2b_json": "C3/202509/GSTR2B_09YBSHY0729Q1Z9_092025.json",
+          "gstr2b_xlsx": "C3/202509/GSTR2B_09YBSHY0729Q1Z9_092025.xlsx",
+          "books": "C3/202509/purchase_register_C3_092025.xlsx",
+          "books_style": "tally",
+          "books_header_variant": "0"
+        },
+        "202510": {
+          "gstr2b_json": "C3/202510/GSTR2B_09YBSHY0729Q1Z9_102025.json",
+          "gstr2b_xlsx": "C3/202510/GSTR2B_09YBSHY0729Q1Z9_102025.xlsx",
+          "books": "C3/202510/purchase_register_C3_102025.xlsx",
+          "books_style": "tally",
+          "books_header_variant": "0"
+        }
+      }
+    }
+  ]
+}

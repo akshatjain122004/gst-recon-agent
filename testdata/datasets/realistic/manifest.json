@@ -1,0 +1,138 @@
+{
+  "name": "realistic",
+  "periods": [
+    "202509",
+    "202510"
+  ],
+  "generator": {
+    "clients": 5,
+    "invoices_per_period": 120,
+    "periods": [
+      "202509",
+      "202510"
+    ],
+    "seed": 202,
+    "client_sheet_share": 0.3,
+    "intra_state_share": 0.6,
+    "branch_share": 0.15,
+    "credit_note_share": 0.03,
+    "pos_mismatch_share": 0.02
+  },
+  "errors": {
+    "error_rate": 0.15,
+    "trap_rate": 0.02,
+    "every_type": false,
+    "seed": 202
+  },
+  "decisions": [
+    "docs/decisions/0003-gst-rates.md",
+    "docs/decisions/0004-answer-key-semantics.md"
+  ],
+  "clients": [
+    {
+      "key": "C1",
+      "name": "Rajan Retail Pvt Ltd",
+      "gstin": "27VMBHN7253O1ZE",
+      "files": {
+        "202509": {
+          "gstr2b_json": "C1/202509/GSTR2B_27VMBHN7253O1ZE_092025.json",
+          "gstr2b_xlsx": "C1/202509/GSTR2B_27VMBHN7253O1ZE_092025.xlsx",
+          "books": "C1/202509/purchase_register_C1_092025.xlsx",
+          "books_style": "tally",
+          "books_header_variant": "0"
+        },
+        "202510": {
+          "gstr2b_json": "C1/202510/GSTR2B_27VMBHN7253O1ZE_102025.json",
+          "gstr2b_xlsx": "C1/202510/GSTR2B_27VMBHN7253O1ZE_102025.xlsx",
+          "books": "C1/202510/purchase_register_C1_102025.xlsx",
+          "books_style": "tally",
+          "books_header_variant": "0"
+        }
+      }
+    },
+    {
+      "key": "C2",
+      "name": "Sinha Foods",
+      "gstin": "24EPVHL2664V1Z2",
+      "files": {
+        "202509": {
+          "gstr2b_json": "C2/202509/GSTR2B_24EPVHL2664V1Z2_092025.json",
+          "gstr2b_xlsx": "C2/202509/GSTR2B_24EPVHL2664V1Z2_092025.xlsx",
+          "books": "C2/202509/purchase_sheet_C2_092025.xlsx",
+          "books_style": "client_sheet",
+          "books_header_variant": "1"
+        },
+        "202510": {
+          "gstr2b_json": "C2/202510/GSTR2B_24EPVHL2664V1Z2_102025.json",
+          "gstr2b_xlsx": "C2/202510/GSTR2B_24EPVHL2664V1Z2_102025.xlsx",
+          "books": "C2/202510/purchase_sheet_C2_102025.xlsx",
+          "books_style": "client_sheet",
+          "books_header_variant": "1"
+        }
+      }
+    },
+    {
+      "key": "C3",
+      "name": "Palla Manufacturing Co",
+      "gstin": "09DFPHM0005R1ZE",
+      "files": {
+        "202509": {
+          "gstr2b_json": "C3/202509/GSTR2B_09DFPHM0005R1ZE_092025.json",
+          "gstr2b_xlsx": "C3/202509/GSTR2B_09DFPHM0005R1ZE_092025.xlsx",
+          "books": "C3/202509/purchase_register_C3_092025.xlsx",
+          "books_style": "tally",
+          "books_header_variant": "0"
+        },
+        "202510": {
+          "gstr2b_json": "C3/202510/GSTR2B_09DFPHM0005R1ZE_102025.json",
+          "gstr2b_xlsx": "C3/202510/GSTR2B_09DFPHM0005R1ZE_102025.xlsx",
+          "books": "C3/202510/purchase_register_C3_102025.xlsx",
+          "books_style": "tally",
+          "books_header_variant": "0"
+        }
+      }
+    },
+    {
+      "key": "C4",
+      "name": "Deol Foods",
+      "gstin": "08EMYGS1424L1ZQ",
+      "files": {
+        "202509": {
+          "gstr2b_json": "C4/202509/GSTR2B_08EMYGS1424L1ZQ_092025.json",
+          "gstr2b_xlsx": "C4/202509/GSTR2B_08EMYGS1424L1ZQ_092025.xlsx",
+          "books": "C4/202509/purchase_sheet_C4_092025.xlsx",
+          "books_style": "client_sheet",
+          "books_header_variant": "1"
+        },
+        "202510": {
+          "gstr2b_json": "C4/202510/GSTR2B_08EMYGS1424L1ZQ_102025.json",
+          "gstr2b_xlsx": "C4/202510/GSTR2B_08EMYGS1424L1ZQ_102025.xlsx",
+          "books": "C4/202510/purchase_sheet_C4_102025.xlsx",
+          "books_style": "client_sheet",
+          "books_header_variant": "1"
+        }
+      }
+    },
+    {
+      "key": "C5",
+      "name": "Kumar Foods",
+      "gstin": "23PHETX6287C1ZI",
+      "files": {
+        "202509": {
+          "gstr2b_json": "C5/202509/GSTR2B_23PHETX6287C1ZI_092025.json",
+          "gstr2b_xlsx": "C5/202509/GSTR2B_23PHETX6287C1ZI_092025.xlsx",
+          "books": "C5/202509/purchase_register_C5_092025.xlsx",
+          "books_style": "tally",
+          "books_header_variant": "0"
+        },
+        "202510": {
+          "gstr2b_json": "C5/202510/GSTR2B_23PHETX6287C1ZI_102025.json",
+          "gstr2b_xlsx": "C5/202510/GSTR2B_23PHETX6287C1ZI_102025.xlsx",
+          "books": "C5/202510/purchase_register_C5_102025.xlsx",
+          "books_style": "tally",
+          "books_header_variant": "0"
+        }
+      }
+    }
+  ]
+}

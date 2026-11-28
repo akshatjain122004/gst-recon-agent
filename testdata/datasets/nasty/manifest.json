@@ -1,0 +1,138 @@
+{
+  "name": "nasty",
+  "periods": [
+    "202509",
+    "202510"
+  ],
+  "generator": {
+    "clients": 5,
+    "invoices_per_period": 120,
+    "periods": [
+      "202509",
+      "202510"
+    ],
+    "seed": 303,
+    "client_sheet_share": 0.4,
+    "intra_state_share": 0.6,
+    "branch_share": 0.3,
+    "credit_note_share": 0.03,
+    "pos_mismatch_share": 0.04
+  },
+  "errors": {
+    "error_rate": 0.35,
+    "trap_rate": 0.05,
+    "every_type": true,
+    "seed": 303
+  },
+  "decisions": [
+    "docs/decisions/0003-gst-rates.md",
+    "docs/decisions/0004-answer-key-semantics.md"
+  ],
+  "clients": [
+    {
+      "key": "C1",
+      "name": "Balay Khatri Garments",
+      "gstin": "27ISQGM2584N1Z5",
+      "files": {
+        "202509": {
+          "gstr2b_json": "C1/202509/GSTR2B_27ISQGM2584N1Z5_092025.json",
+          "gstr2b_xlsx": "C1/202509/GSTR2B_27ISQGM2584N1Z5_092025.xlsx",
+          "books": "C1/202509/purchase_sheet_C1_092025.xlsx",
+          "books_style": "client_sheet",
+          "books_header_variant": "1"
+        },
+        "202510": {
+          "gstr2b_json": "C1/202510/GSTR2B_27ISQGM2584N1Z5_102025.json",
+          "gstr2b_xlsx": "C1/202510/GSTR2B_27ISQGM2584N1Z5_102025.xlsx",
+          "books": "C1/202510/purchase_sheet_C1_102025.xlsx",
+          "books_style": "client_sheet",
+          "books_header_variant": "1"
+        }
+      }
+    },
+    {
+      "key": "C2",
+      "name": "Shree Kothari Manufacturing Co",
+      "gstin": "24BNKHF6620O1Z8",
+      "files": {
+        "202509": {
+          "gstr2b_json": "C2/202509/GSTR2B_24BNKHF6620O1Z8_092025.json",
+          "gstr2b_xlsx": "C2/202509/GSTR2B_24BNKHF6620O1Z8_092025.xlsx",
+          "books": "C2/202509/purchase_sheet_C2_092025.xlsx",
+          "books_style": "client_sheet",
+          "books_header_variant": "0"
+        },
+        "202510": {
+          "gstr2b_json": "C2/202510/GSTR2B_24BNKHF6620O1Z8_102025.json",
+          "gstr2b_xlsx": "C2/202510/GSTR2B_24BNKHF6620O1Z8_102025.xlsx",
+          "books": "C2/202510/purchase_sheet_C2_102025.xlsx",
+          "books_style": "client_sheet",
+          "books_header_variant": "0"
+        }
+      }
+    },
+    {
+      "key": "C3",
+      "name": "Shree Deshmukh Auto Parts",
+      "gstin": "09WFNLV1765P1ZY",
+      "files": {
+        "202509": {
+          "gstr2b_json": "C3/202509/GSTR2B_09WFNLV1765P1ZY_092025.json",
+          "gstr2b_xlsx": "C3/202509/GSTR2B_09WFNLV1765P1ZY_092025.xlsx",
+          "books": "C3/202509/purchase_sheet_C3_092025.xlsx",
+          "books_style": "client_sheet",
+          "books_header_variant": "1"
+        },
+        "202510": {
+          "gstr2b_json": "C3/202510/GSTR2B_09WFNLV1765P1ZY_102025.json",
+          "gstr2b_xlsx": "C3/202510/GSTR2B_09WFNLV1765P1ZY_102025.xlsx",
+          "books": "C3/202510/purchase_sheet_C3_102025.xlsx",
+          "books_style": "client_sheet",
+          "books_header_variant": "1"
+        }
+      }
+    },
+    {
+      "key": "C4",
+      "name": "Seshadri Retail Pvt Ltd",
+      "gstin": "08GOZFK0612T1ZH",
+      "files": {
+        "202509": {
+          "gstr2b_json": "C4/202509/GSTR2B_08GOZFK0612T1ZH_092025.json",
+          "gstr2b_xlsx": "C4/202509/GSTR2B_08GOZFK0612T1ZH_092025.xlsx",
+          "books": "C4/202509/purchase_sheet_C4_092025.xlsx",
+          "books_style": "client_sheet",
+          "books_header_variant": "0"
+        },
+        "202510": {
+          "gstr2b_json": "C4/202510/GSTR2B_08GOZFK0612T1ZH_102025.json",
+          "gstr2b_xlsx": "C4/202510/GSTR2B_08GOZFK0612T1ZH_102025.xlsx",
+          "books": "C4/202510/purchase_sheet_C4_102025.xlsx",
+          "books_style": "client_sheet",
+          "books_header_variant": "0"
+        }
+      }
+    },
+    {
+      "key": "C5",
+      "name": "Keer Auto Parts",
+      "gstin": "23ITHTJ5291E1ZD",
+      "files": {
+        "202509": {
+          "gstr2b_json": "C5/202509/GSTR2B_23ITHTJ5291E1ZD_092025.json",
+          "gstr2b_xlsx": "C5/202509/GSTR2B_23ITHTJ5291E1ZD_092025.xlsx",
+          "books": "C5/202509/purchase_register_C5_092025.xlsx",
+          "books_style": "tally",
+          "books_header_variant": "2"
+        },
+        "202510": {
+          "gstr2b_json": "C5/202510/GSTR2B_23ITHTJ5291E1ZD_102025.json",
+          "gstr2b_xlsx": "C5/202510/GSTR2B_23ITHTJ5291E1ZD_102025.xlsx",
+          "books": "C5/202510/purchase_register_C5_102025.xlsx",
+          "books_style": "tally",
+          "books_header_variant": "2"
+        }
+      }
+    }
+  ]
+}
