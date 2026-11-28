@@ -277,3 +277,15 @@ def test_standard_2b_files_load_and_match_their_own_totals(
         assert row.invoice_number == key["invoice_number"]
         assert row.invoice_date.isoformat() == key["invoice_date"]
         assert row.invoice_value == Decimal(key["total"])
+
+
+def test_document_numbers_kept_as_typed() -> None:
+    sections = {"b2ba": _b2b(_doc(inum=" INV-1 ", oinum=" INV-0 ", oidt="28-09-2025"))["b2b"]}
+    (row,) = parse_gstr2b_json(_file(sections)).rows
+    assert (row.invoice_number, row.original_invoice_number) == (" INV-1 ", " INV-0 ")
+
+
+def test_blank_document_number_is_an_error() -> None:
+    result = parse_gstr2b_json(_file(_b2b(_doc(inum="   "))))
+    assert result.rows == []
+    assert [i.field for i in result.issues] == [F.INVOICE_NUMBER]

@@ -289,3 +289,13 @@ def test_accepts_a_path(tmp_path: Path) -> None:
     path = tmp_path / "2b.xlsx"
     path.write_bytes(_workbook([_b2b_row()]))
     assert len(parse_gstr2b_xlsx(path).rows) == 1
+
+
+def test_document_numbers_kept_as_typed() -> None:
+    headers = [h for h, _ in F.XLSX_B2BA_EXTRA_COLUMNS + F.XLSX_B2B_COLUMNS]
+    rows = [[" INV-0 ", "28/09/2025", *_b2b_row(**{"Invoice number": " INV-1 "})],
+            ["INV-7", "28/09/2025", *_b2b_row(**{"Invoice number": 45})]]  # fmt: skip
+    first, second = parse_gstr2b_xlsx(_workbook(rows, sheet=F.XLSX_SHEET_B2BA,
+                                                headers=headers)).rows  # fmt: skip
+    assert (first.invoice_number, first.original_invoice_number) == (" INV-1 ", " INV-0 ")
+    assert second.invoice_number == "45"

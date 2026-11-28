@@ -59,6 +59,13 @@ def _text(obj: dict[str, Any], key: str) -> str:
     return value.strip()
 
 
+def _raw_text(obj: dict[str, Any], key: str) -> str:
+    """Like _text, but kept exactly as written (document numbers: the Phase 3 normaliser
+    cleans them and the raw value is stored)."""
+    _text(obj, key)
+    return obj[key]
+
+
 def _opt_text(obj: dict[str, Any], key: str) -> str | None:
     return None if obj.get(key) in (None, "") else _text(obj, key)
 
@@ -181,7 +188,7 @@ def _row(
         trade_name=_opt_text(block, F.TRADE_NAME),
         supplier_period=_opt_period(block, F.SUPPLIER_PERIOD),
         supplier_filing_date=_opt_dmy(block, F.SUPPLIER_FILING_DATE),
-        invoice_number=_text(doc, number_key),
+        invoice_number=_raw_text(doc, number_key),
         invoice_date=_dmy(doc, F.DATE),
         invoice_value=_money(doc, F.VALUE),
         place_of_supply=pos,
@@ -193,7 +200,9 @@ def _row(
         ),
         source_type=_opt_text(doc, F.SOURCE_TYPE),
         irn=_opt_text(doc, F.IRN),
-        original_invoice_number=(_text(doc, F.ORIGINAL_INVOICE_NUMBER) if is_amendment else None),
+        original_invoice_number=(
+            _raw_text(doc, F.ORIGINAL_INVOICE_NUMBER) if is_amendment else None
+        ),
         original_invoice_date=_dmy(doc, F.ORIGINAL_INVOICE_DATE) if is_amendment else None,
         items=items,
         taxable_value=sum((i.taxable_value for i in items), ZERO),
