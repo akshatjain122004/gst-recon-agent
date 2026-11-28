@@ -1,0 +1,29 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Real client data: never committed
+private_data/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Local storage of uploaded files
+storage/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
