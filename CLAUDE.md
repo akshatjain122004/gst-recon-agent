@@ -221,7 +221,7 @@ The project is built in phases, one feature each. Work only on the current phase
 | 10 | Multi-client firm dashboard |
 | 11 | Pilot with a real CA firm + security hardening |
 
-Current phase: **Phase 2** (update this line as the project moves forward). Phases 0 and 1 are done. Phase −1 is still open: interviews 2–3, masked samples, competitor check and GST questions continue in parallel.
+Current phase: **Phase 3** (update this line as the project moves forward). Phases 0, 1 and 2 are done. Phase −1 is still open: interviews 2–3, masked samples, competitor check and GST questions continue in parallel.
 
 ## Git workflow
 
