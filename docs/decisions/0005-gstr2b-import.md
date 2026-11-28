@@ -17,3 +17,4 @@
 9. **Cell values**: amounts via `Decimal(str(value))`; text amounts with thousands commas are accepted. Dates as date cells, Excel serials, or DD/MM/YYYY text (the portal's Excel is always day-first). Place of supply as a state name, `27-Maharashtra` or a code. Reason text maps back to the `rsn` code; unknown text is kept as is.
 10. **Recipient GSTIN and tax period** come from the "Read me" sheet's `GSTIN` / `Tax period` labels. The real portal's layout is unverified.
 11. The Excel copy has no totals summary yet, so `summary_checked = False`. The real portal's Excel has summary sheets; check them once a real file is available.
+12. **Document numbers are kept exactly as written** (`inum`, `ntnum`, `oinum`, and the Excel number columns), stray spaces included, as on the books side (0006 item 10). The Phase 3 normaliser cleans them; the raw value is what gets stored.

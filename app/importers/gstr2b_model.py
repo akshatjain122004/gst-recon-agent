@@ -82,7 +82,8 @@ class ParseIssue(BaseModel):
     position: int | None  # row / document number; None for file-level issues
     location: str  # JSON path ("b2b[0].inv[3]") or Excel cell area ("B2B row 12")
     field: str | None
-    message: str
+    message: str  # English
+    message_hi: str | None = None  # Hindi, where the module provides one
 
 
 class Gstr2bFile(BaseModel):

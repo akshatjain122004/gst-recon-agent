@@ -158,6 +158,12 @@ class _Cells:
             raise BadValue(header, f"{header} is blank")
         return value
 
+    def raw_text(self, header: str) -> str:
+        """Like text, but a text cell is kept exactly as typed (document numbers)."""
+        value = self.text(header)
+        raw = self.raw(header)
+        return raw if isinstance(raw, str) else value
+
     def opt_text(self, header: str) -> str | None:
         return self._read(header, cell_text)
 
@@ -263,7 +269,7 @@ def _document(
         trade_name=head.opt_text(F.XLSX_COL_TRADE_NAME),
         supplier_period=_period(head, F.XLSX_COL_SUPPLIER_PERIOD),
         supplier_filing_date=head.opt_day(F.XLSX_COL_SUPPLIER_FILING_DATE),
-        invoice_number=head.text(layout.number),
+        invoice_number=head.raw_text(layout.number),
         invoice_date=head.day(layout.when),
         invoice_value=head.money(layout.value),
         place_of_supply=_place_of_supply(head),
@@ -273,7 +279,7 @@ def _document(
         diff_percent=_diff_percent(head),
         source_type=head.opt_text(F.XLSX_COL_SOURCE),
         irn=head.opt_text(F.XLSX_COL_IRN),
-        original_invoice_number=head.text(F.XLSX_COL_ORIGINAL_NUMBER) if is_amendment else None,
+        original_invoice_number=head.raw_text(F.XLSX_COL_ORIGINAL_NUMBER) if is_amendment else None,
         original_invoice_date=head.day(F.XLSX_COL_ORIGINAL_DATE) if is_amendment else None,
         items=items,
         taxable_value=sum((i.taxable_value for i in items), ZERO),
