@@ -42,6 +42,7 @@ from sqlalchemy import Engine, create_engine, insert, text  # noqa: E402
 
 from app.core.security import hash_password  # noqa: E402
 from app.db import models as m  # noqa: E402
+from testdata.gstin import make_gstin  # noqa: E402
 
 PASSWORD = "correct horse battery staple"
 
@@ -104,7 +105,7 @@ class SeededFirm:
 
 def seed_firm(engine: Engine, name: str, email: str, state: str) -> SeededFirm:
     """One firm with a user and one row in every client-data table."""
-    gstin = f"{state}ABCDE1234F1Z5"
+    gstin = make_gstin(state, "ABCDE1234F")
     with engine.begin() as conn:
         firm_id = conn.execute(insert(m.Firm).values(name=name).returning(m.Firm.id)).scalar_one()
         user_id = conn.execute(
@@ -149,7 +150,7 @@ def seed_firm(engine: Engine, name: str, email: str, state: str) -> SeededFirm:
         invoice = {
             **common,
             "source_row": 2,
-            "supplier_gstin": "27AAACR5055K1Z7",
+            "supplier_gstin": make_gstin("27", "AAACR5055K"),
             "invoice_number_raw": "INV/24-25/0045",
             "invoice_date": date(2026, 10, 5),
             "taxable_value": Decimal("1000.00"),

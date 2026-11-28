@@ -1,4 +1,3 @@
-import re
 import uuid
 from datetime import datetime
 
@@ -8,12 +7,19 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
 from app.api.deps import Ctx
+from app.core.gstin import gstin_problem
 from app.db.models import Client
 
 router = APIRouter(prefix="/clients", tags=["clients"])
 
-# Shape only. The mod-36 checksum validator arrives with Phase 1.1.
-_GSTIN_RE = re.compile(r"^[0-9]{2}[A-Z0-9]{13}$")
+_GSTIN_ERRORS = {
+    "length": "GSTIN must be exactly 15 characters",
+    "charset": "GSTIN may contain only letters and digits",
+    "state": "GSTIN must start with a valid 2-digit state code",
+    "pan": "Characters 3-12 of the GSTIN must be a PAN (5 letters, 4 digits, 1 letter)",
+    "entity": "Character 13 of the GSTIN (entity number) cannot be 0",
+    "checksum": "GSTIN check character is wrong: please re-check for a typo",
+}
 
 
 class ClientCreate(BaseModel):
@@ -23,10 +29,11 @@ class ClientCreate(BaseModel):
 
     @field_validator("gstin")
     @classmethod
-    def _gstin_shape(cls, value: str) -> str:
+    def _valid_gstin(cls, value: str) -> str:
         value = value.strip().upper()
-        if not _GSTIN_RE.fullmatch(value):
-            raise ValueError("GSTIN must be 15 characters: 2-digit state code + 13 letters/digits")
+        problem = gstin_problem(value)
+        if problem is not None:
+            raise ValueError(_GSTIN_ERRORS[problem])
         return value
 
 

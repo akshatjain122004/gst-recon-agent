@@ -39,12 +39,12 @@ def test_list_shows_only_own_firm(
 def test_create_client_derives_state_code(client: TestClient, firm_a: SeededFirm) -> None:
     headers = login(client, firm_a.email)
     resp = client.post(
-        "/clients", headers=headers, json={"name": "Sharma Traders", "gstin": "08aaacs1234k1z2"}
+        "/clients", headers=headers, json={"name": "Sharma Traders", "gstin": " 29aagcb7383j1z4 "}
     )
     assert resp.status_code == 201, resp.text
     body = resp.json()
-    assert body["gstin"] == "08AAACS1234K1Z2"
-    assert body["state_code"] == "08"
+    assert body["gstin"] == "29AAGCB7383J1Z4"
+    assert body["state_code"] == "29"
     assert client.get(f"/clients/{body['id']}", headers=headers).status_code == 200
 
 
@@ -60,12 +60,22 @@ def test_duplicate_gstin_is_409_within_firm_but_allowed_across_firms(
     )
 
 
-@pytest.mark.parametrize("gstin", ["", "27ABCDE1234F1Z", "AB1234567890123", "27ABCDE1234F1Z5X"])
-def test_bad_gstin_shape_is_422(client: TestClient, firm_a: SeededFirm, gstin: str) -> None:
+@pytest.mark.parametrize(
+    ("gstin", "message"),
+    [
+        ("", "15 characters"),
+        ("AB1234567890123", "state code"),
+        ("27AAPFU0939F1ZW", "check character"),  # one-character typo of a valid GSTIN
+    ],
+)
+def test_invalid_gstin_is_422_with_a_clear_reason(
+    client: TestClient, firm_a: SeededFirm, gstin: str, message: str
+) -> None:
     resp = client.post(
         "/clients", headers=login(client, firm_a.email), json={"name": "X", "gstin": gstin}
     )
     assert resp.status_code == 422
+    assert message in resp.text
 
 
 def test_clients_require_auth(client: TestClient) -> None:
