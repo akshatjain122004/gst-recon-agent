@@ -6,7 +6,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
-from enum import StrEnum
+from enum import IntEnum, StrEnum
 
 from app.db.enums import DocumentType
 from app.recon.defaults import AMOUNT_TOLERANCE, DATE_TOLERANCE_DAYS
@@ -72,6 +72,17 @@ class Tolerances:
     date_days: int = DATE_TOLERANCE_DAYS
 
 
+class Rank(IntEnum):
+    """Which candidate wins when two compete for a row: lower first. A sure match beats a
+    flag, and a flag on a compatible number beats a guess on a conflicting one."""
+
+    EXACT = 0
+    TAX_HEAD = 1
+    FUZZY = 2
+    GSTIN = 3
+    PROBABLE = 4
+
+
 @dataclass(frozen=True, slots=True)
 class Pair:
     """A candidate pairing found by a pass. Lower `rank` is better (a match before a
@@ -81,7 +92,7 @@ class Pair:
     gstr2b: ReconInvoice
     status: MatchStatus
     method: MatchMethod
-    rank: int
+    rank: Rank
     distance: tuple[int, ...]
     reason: str = ""
 

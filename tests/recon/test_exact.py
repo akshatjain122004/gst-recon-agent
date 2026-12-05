@@ -120,7 +120,11 @@ def test_tolerance_is_configurable() -> None:
     ],
 )
 def test_never_matched(book: ReconInvoice) -> None:
-    assert_unpaired(reconcile([book, inv("G1")]), "B1", "G1")
+    # Some of these are flagged by later passes (gstin_mismatch, probable_match): fine,
+    # as long as none is ever `matched`.
+    out = by_id(reconcile([book, inv("G1")]))
+    assert out["B1"].status is not M.MATCHED
+    assert out["G1"].status is not M.MATCHED
 
 
 def test_date_within_tolerance_matches() -> None:
