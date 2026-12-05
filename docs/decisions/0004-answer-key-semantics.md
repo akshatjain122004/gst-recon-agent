@@ -33,3 +33,10 @@ Defaults live in `app/recon/defaults.py` (amount tolerance ±₹1 per head, date
 **Open questions for a CA**
 - What date tolerance do firms actually use (question 4)?
 - Should a booked-twice invoice show both rows as duplicates instead of matching the first?
+
+**How the harness grades (`app/recon/evaluate.py`, phase 3.2)**
+- A row is **correct** when status *and* partner equal the key. Rows held back at import (`import_flag`) are correct only if the engine never saw them and gave no status.
+- A **false match** is any row the engine marks `matched` whose expected status isn't `matched`, or whose partner differs. CI fails on any false match on any dataset.
+- **Contract problems** also fail CI: a row with no result, two results, or an id not in the key.
+- ITC eligibility is counted separately (`ITC wrong`), not part of accuracy. `expected_method` is not graded: partners already show carry-forward pairs across periods.
+- The 95% accuracy floor on `nasty` is switched on (`ENFORCE_ACCURACY`) once the engine is complete in 3.5.
