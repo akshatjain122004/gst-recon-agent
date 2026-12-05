@@ -1,0 +1,63 @@
+"""What the matching engine takes in and gives back. Plain frozen values, no DB access:
+the caller (RQ job, evaluation harness) builds these from stored or parsed rows."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import date
+from decimal import Decimal
+from enum import StrEnum
+
+from app.db.enums import DocumentType
+from app.recon.normalise import InvoiceNumber
+from app.recon.status import ItcEligibility, MatchMethod, MatchStatus, itc_eligibility
+
+
+class Side(StrEnum):
+    BOOKS = "books"
+    GSTR2B = "gstr2b"
+
+
+@dataclass(frozen=True, slots=True)
+class ReconInvoice:
+    """One document on one side, for one client. `order` is its position in its own
+    file: with `period` it decides which copy is "first" (duplicates, tie-breaks)."""
+
+    id: str
+    side: Side
+    period: str  # YYYYMM of the file it came from
+    order: int
+    supplier_gstin: str | None
+    number: InvoiceNumber
+    invoice_date: date
+    document_type: DocumentType
+    taxable_value: Decimal
+    igst: Decimal
+    cgst: Decimal
+    sgst: Decimal
+    cess: Decimal
+    total: Decimal
+    # 2B only
+    itc_available: bool = True
+    reverse_charge: bool = False
+    itc_reason: str | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class RowResult:
+    """The engine's verdict on one row. `partner_id` is the row on the other side it was
+    paired with (matched, or a mismatch / probable pair), else None."""
+
+    id: str
+    side: Side
+    status: MatchStatus
+    partner_id: str | None = None
+    method: MatchMethod | None = None
+    itc: ItcEligibility | None = None  # 2B rows only
+    reason: str = ""
+
+
+def itc_of(inv: ReconInvoice) -> ItcEligibility | None:
+    if inv.side is not Side.GSTR2B:
+        return None
+    return itc_eligibility(inv.document_type, inv.itc_available, inv.reverse_charge)

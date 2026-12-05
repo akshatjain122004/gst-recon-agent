@@ -45,6 +45,9 @@ jobs:
       - name: Standard datasets are reproducible
         run: uv run python -m testdata check
 
+      - name: Reconciliation accuracy (0 false matches)
+        run: uv run python -m app.recon.evaluate
+
       - name: Create app role and test database
         env:
           PGHOST: localhost
