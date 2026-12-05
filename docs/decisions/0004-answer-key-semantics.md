@@ -39,4 +39,4 @@ Defaults live in `app/recon/defaults.py` (amount tolerance ±₹1 per head, date
 - A **false match** is any row the engine marks `matched` whose expected status isn't `matched`, or whose partner differs. CI fails on any false match on any dataset.
 - **Contract problems** also fail CI: a row with no result, two results, or an id not in the key.
 - ITC eligibility is counted separately (`ITC wrong`), not part of accuracy. `expected_method` is not graded: partners already show carry-forward pairs across periods.
-- The 95% accuracy floor on `nasty` is switched on (`ENFORCE_ACCURACY`) once the engine is complete in 3.5.
+- The 95% accuracy floor on `nasty` is on (`ENFORCE_ACCURACY`) since 3.5.
