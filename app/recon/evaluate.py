@@ -42,9 +42,8 @@ Engine = Callable[[Sequence[ReconInvoice]], list[RowResult]]
 ENGINE: Engine = reconcile
 ACCURACY_FLOOR: Final = 0.95
 ACCURACY_DATASET: Final = "nasty"
-# Flip to True when the engine is complete (end of 3.5); until then CI enforces only
-# the false-match rule (build plan 3.2).
-ENFORCE_ACCURACY: Final = False
+# On since the engine was completed (3.5): CI also fails if nasty drops below 95%.
+ENFORCE_ACCURACY: Final = True
 
 
 # ---- Loading ----------------------------------------------------------------------------

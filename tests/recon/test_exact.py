@@ -116,7 +116,7 @@ def test_tolerance_is_configurable() -> None:
         inv("B1", number="SI/25-26/0045"),  # prefix conflict
         inv("B1", number="INV/25-26/0046"),  # another invoice
         inv("B1", doc=DocumentType.CREDIT_NOTE),  # credit note vs invoice
-        inv("B1", period="202509"),  # other period: carry-forward is a later pass
+        inv("B1", period="202511"),  # 2B from an earlier period: never carried
     ],
 )
 def test_never_matched(book: ReconInvoice) -> None:
@@ -166,8 +166,9 @@ def test_reported_twice_in_2b_matches_the_first_row_only() -> None:
 
 
 def test_closer_amount_wins_over_order() -> None:
-    far = inv("G1", order=1, taxable="1000.90")
-    near = inv("G2", order=2)
+    # Dates 4 days apart, so the two 2B rows aren't one document reported twice.
+    far = inv("G1", order=1, taxable="1000.90", on=DAY - timedelta(days=2))
+    near = inv("G2", order=2, on=DAY + timedelta(days=2))
     out = reconcile([inv("B1"), far, near])
     assert_pair(out, "B1", "G2", M.MATCHED)
 

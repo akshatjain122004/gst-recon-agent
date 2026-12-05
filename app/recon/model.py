@@ -56,6 +56,7 @@ class RowResult:
     method: MatchMethod | None = None
     itc: ItcEligibility | None = None  # 2B rows only
     reason: str = ""
+    partner_period: str | None = None  # the partner's period (differs when carried forward)
 
 
 def itc_of(inv: ReconInvoice) -> ItcEligibility | None:
@@ -77,10 +78,13 @@ class Rank(IntEnum):
     flag, and a flag on a compatible number beats a guess on a conflicting one."""
 
     EXACT = 0
-    TAX_HEAD = 1
-    FUZZY = 2
-    GSTIN = 3
-    PROBABLE = 4
+    CARRIED_FORWARD = 1  # same period first, then a later 2B
+    TAX_HEAD = 2
+    FUZZY = 3
+    GSTIN = 4
+    DATE = 5
+    AMOUNT = 6
+    PROBABLE = 7
 
 
 @dataclass(frozen=True, slots=True)
