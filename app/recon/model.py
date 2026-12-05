@@ -9,6 +9,7 @@ from decimal import Decimal
 from enum import StrEnum
 
 from app.db.enums import DocumentType
+from app.recon.defaults import AMOUNT_TOLERANCE, DATE_TOLERANCE_DAYS
 from app.recon.normalise import InvoiceNumber
 from app.recon.status import ItcEligibility, MatchMethod, MatchStatus, itc_eligibility
 
@@ -61,3 +62,31 @@ def itc_of(inv: ReconInvoice) -> ItcEligibility | None:
     if inv.side is not Side.GSTR2B:
         return None
     return itc_eligibility(inv.document_type, inv.itc_available, inv.reverse_charge)
+
+
+@dataclass(frozen=True, slots=True)
+class Tolerances:
+    """Per-firm settings; defaults in app/recon/defaults.py (decision 0004)."""
+
+    amount: Decimal = AMOUNT_TOLERANCE  # on taxable value and on each tax head
+    date_days: int = DATE_TOLERANCE_DAYS
+
+
+@dataclass(frozen=True, slots=True)
+class Pair:
+    """A candidate pairing found by a pass. Lower `rank` is better (a match before a
+    mismatch); `distance` orders candidates of the same rank (closest first)."""
+
+    book: ReconInvoice
+    gstr2b: ReconInvoice
+    status: MatchStatus
+    method: MatchMethod
+    rank: int
+    distance: tuple[int, ...]
+    reason: str = ""
+
+    def sort_key(self) -> tuple:
+        """Best first; ties broken by book then 2B (period, position, id), so runs are
+        deterministic and the first of two duplicates wins."""
+        b, g = self.book, self.gstr2b
+        return (self.rank, self.distance, b.period, b.order, b.id, g.period, g.order, g.id)

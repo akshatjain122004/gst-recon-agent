@@ -1,27 +1,53 @@
 """Reconciliation engine: one client's book and 2B documents (all periods) in, one result
 per row out. Deterministic and pure: no DB, no LLM.
 
-Phase 3.2 stub: everything is unmatched. The matching passes arrive in 3.3-3.5, each
-measured by `python -m app.recon.evaluate`.
+Passes so far: exact (3.3). Candidates from every pass are assigned one-to-one, best
+first, so a 2B row can never be paired with two book rows. Unpaired rows are
+`missing_in_2b` / `missing_in_books` until the leftover classifier (3.5).
 """
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 
-from app.recon.model import ReconInvoice, RowResult, Side, itc_of
+from app.recon import exact
+from app.recon.model import Pair, ReconInvoice, RowResult, Side, Tolerances, itc_of
 from app.recon.status import MatchStatus
 
+__all__ = ["Tolerances", "assign", "reconcile"]
 
-def reconcile(invoices: Sequence[ReconInvoice]) -> list[RowResult]:
-    return [
-        RowResult(
-            id=inv.id,
-            side=inv.side,
-            status=MatchStatus.MISSING_IN_2B
-            if inv.side is Side.BOOKS
-            else MatchStatus.MISSING_IN_BOOKS,
-            itc=itc_of(inv),
-        )
-        for inv in invoices
-    ]
+
+def assign(candidates: Iterable[Pair]) -> list[Pair]:
+    """Greedy one-to-one: best candidate first; each row is used at most once."""
+    used: set[str] = set()
+    chosen: list[Pair] = []
+    for p in sorted(candidates, key=Pair.sort_key):
+        if p.book.id in used or p.gstr2b.id in used:
+            continue
+        used |= {p.book.id, p.gstr2b.id}
+        chosen.append(p)
+    return chosen
+
+
+def reconcile(invoices: Sequence[ReconInvoice], tol: Tolerances | None = None) -> list[RowResult]:
+    tol = tol or Tolerances()
+    books = [i for i in invoices if i.side is Side.BOOKS]
+    gstr2b = [i for i in invoices if i.side is Side.GSTR2B]
+
+    results: dict[str, RowResult] = {}
+    for p in assign(exact.candidates(books, gstr2b, tol)):
+        b, g = p.book, p.gstr2b
+        results[b.id] = RowResult(b.id, b.side, p.status, g.id, p.method, None, p.reason)
+        results[g.id] = RowResult(g.id, g.side, p.status, b.id, p.method, itc_of(g), p.reason)
+
+    out: list[RowResult] = []
+    for inv in invoices:
+        if inv.id not in results:
+            status = (
+                MatchStatus.MISSING_IN_2B
+                if inv.side is Side.BOOKS
+                else MatchStatus.MISSING_IN_BOOKS
+            )
+            results[inv.id] = RowResult(inv.id, inv.side, status, itc=itc_of(inv))
+        out.append(results[inv.id])
+    return out
