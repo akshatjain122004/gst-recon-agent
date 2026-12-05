@@ -12,20 +12,17 @@ from collections import defaultdict
 from collections.abc import Iterable, Sequence
 from decimal import Decimal
 
-from app.recon.model import Pair, ReconInvoice, Tolerances
+from app.recon.model import Pair, Rank, ReconInvoice, Tolerances
 from app.recon.normalise import Compatibility, compare
 from app.recon.status import MatchMethod, MatchStatus
 
-RANK_MATCHED = 0
-RANK_TAX_HEAD = 1
 
-
-def _paise(v: Decimal) -> int:
+def paise(v: Decimal) -> int:
     return int(v * 100)
 
 
-def _diff(a: Decimal, b: Decimal) -> int:
-    return abs(_paise(a) - _paise(b))
+def diff(a: Decimal, b: Decimal) -> int:
+    return abs(paise(a) - paise(b))
 
 
 def _block_key(inv: ReconInvoice) -> tuple:
@@ -39,7 +36,7 @@ def candidates(
     for g in gstr2b:
         if g.supplier_gstin and g.number.core:
             by_block[_block_key(g)].append(g)
-    limit = _paise(tol.amount)
+    limit = paise(tol.amount)
     for b in books:
         if not b.supplier_gstin:
             continue
@@ -50,15 +47,15 @@ def candidates(
             if days > tol.date_days:
                 continue
             heads = [
-                _diff(b.taxable_value, g.taxable_value),
-                _diff(b.igst, g.igst),
-                _diff(b.cgst, g.cgst),
-                _diff(b.sgst, g.sgst),
-                _diff(b.cess, g.cess),
+                diff(b.taxable_value, g.taxable_value),
+                diff(b.igst, g.igst),
+                diff(b.cgst, g.cgst),
+                diff(b.sgst, g.sgst),
+                diff(b.cess, g.cess),
             ]
             if all(h <= limit for h in heads):
                 yield Pair(b, g, MatchStatus.MATCHED, MatchMethod.EXACT,
-                           RANK_MATCHED, (sum(heads), days))  # fmt: skip
+                           Rank.EXACT, (sum(heads), days))  # fmt: skip
                 continue
             tax_b = b.igst + b.cgst + b.sgst
             tax_g = g.igst + g.cgst + g.sgst
@@ -67,10 +64,10 @@ def candidates(
                 split_differs
                 and heads[0] <= limit
                 and heads[4] <= limit
-                and _diff(tax_b, tax_g) <= limit
+                and diff(tax_b, tax_g) <= limit
             ):
                 yield Pair(
-                    b, g, MatchStatus.TAX_HEAD_MISMATCH, MatchMethod.EXACT, RANK_TAX_HEAD,
-                    (heads[0] + _diff(tax_b, tax_g), days),
+                    b, g, MatchStatus.TAX_HEAD_MISMATCH, MatchMethod.EXACT, Rank.TAX_HEAD,
+                    (heads[0] + diff(tax_b, tax_g), days),
                     reason="IGST in one, CGST+SGST in the other",
                 )  # fmt: skip
