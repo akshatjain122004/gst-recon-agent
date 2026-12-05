@@ -87,7 +87,7 @@ app/
   core/         settings, auth, logging, llm wrapper
   db/           SQLAlchemy models, Alembic migrations
   importers/    GSTR-2B JSON/Excel + purchase register parsers
-  recon/        status.py, normalise.py, exact.py, fuzzy.py, classify.py, explain.py, summary.py, evaluate.py
+  recon/        status.py, normalise.py, model.py, engine.py, exact.py, fuzzy.py, gstin_check.py, classify.py, explain.py, summary.py, evaluate.py, defaults.py
   extraction/   PDF text, e-invoice QR decode, vision LLM, validation
   whatsapp/     webhook, media download, client lookup, replies
   followup/     supplier contacts, drafts, approval, sending, tracking
@@ -221,7 +221,7 @@ The project is built in phases, one feature each. Work only on the current phase
 | 10 | Multi-client firm dashboard |
 | 11 | Pilot with a real CA firm + security hardening |
 
-Current phase: **Phase 3** (update this line as the project moves forward). Phases 0, 1 and 2 are done. Phase −1 is still open: interviews 2–3, masked samples, competitor check and GST questions continue in parallel.
+Current phase: **Phase 4** (update this line as the project moves forward). Phases 0–3 are done. Phase −1 is still open: interviews 2–3, masked samples, competitor check and GST questions continue in parallel.
 
 ## Git workflow
 
