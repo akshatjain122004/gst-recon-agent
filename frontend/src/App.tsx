@@ -4,6 +4,7 @@ import { AuthProvider, RequireAuth } from './auth'
 import Layout from './components/Layout'
 import ClientsPage from './pages/ClientsPage'
 import LoginPage from './pages/LoginPage'
+import PeriodPage from './pages/PeriodPage'
 
 function Protected({ children }: { children: ReactNode }) {
   return (
@@ -24,6 +25,14 @@ export default function App() {
             element={
               <Protected>
                 <ClientsPage />
+              </Protected>
+            }
+          />
+          <Route
+            path="/clients/:clientId/periods/:period"
+            element={
+              <Protected>
+                <PeriodPage />
               </Protected>
             }
           />

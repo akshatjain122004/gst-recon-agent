@@ -30,6 +30,7 @@ test('lists exactly the clients the API returns, with state names', async () => 
   const body = rows.slice(1).map((r) => within(r).getAllByRole('cell')[0].textContent)
   expect(body).toEqual(['Gupta Steel', 'Sharma Traders'])
   expect(screen.getByText('27 – Maharashtra')).toBeInTheDocument()
+  expect(screen.getAllByRole('button', { name: en.open })).toHaveLength(2)
 })
 
 test('search filters by name or GSTIN, case-insensitive', async () => {

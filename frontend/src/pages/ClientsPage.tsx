@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router'
 import { apiFetch, type Client, type StateRow } from '../api'
 import AddClientForm from '../components/AddClientForm'
+import PeriodPicker from '../components/PeriodPicker'
 import { useT } from '../i18n'
-import { defaultPeriod } from '../period'
 
 type Loaded = { clients: Client[]; states: StateRow[] }
 
@@ -90,9 +89,7 @@ export default function ClientsPage() {
                 <td className="px-3 py-2 font-mono">{c.gstin}</td>
                 <td className="px-3 py-2">{`${c.state_code} – ${stateName(c.state_code)}`}</td>
                 <td className="px-3 py-2">
-                  <Link to={`/clients/${c.id}/periods/${defaultPeriod(new Date())}`} className="underline">
-                    {t.open}
-                  </Link>
+                  <PeriodPicker clientId={c.id} />
                 </td>
               </tr>
             ))}
