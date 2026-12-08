@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from app.api import auth, clients, health, uploads
+from app.api import auth, clients, health, meta, uploads
 from app.core.config import get_settings
 from app.core.errors import install_error_handling
 from app.core.logging import configure_logging
@@ -16,6 +16,7 @@ def create_app() -> FastAPI:
     app.include_router(health.router)
     app.include_router(auth.router)
     app.include_router(clients.router)
+    app.include_router(meta.router)
     app.include_router(uploads.router)
     return app
 

@@ -80,3 +80,14 @@ def test_invalid_gstin_is_422_with_a_clear_reason(
 
 def test_clients_require_auth(client: TestClient) -> None:
     assert client.get("/clients").status_code == 401
+
+
+def test_frontend_has_every_api_gstin_message() -> None:
+    """The frontend maps API messages to Hindi by exact English text (strings.ts)."""
+    from pathlib import Path
+
+    from app.api.clients import _GSTIN_ERRORS
+
+    strings = (Path(__file__).parents[2] / "frontend" / "src" / "strings.ts").read_text("utf-8")
+    for message in [*_GSTIN_ERRORS.values(), "A client with this GSTIN already exists"]:
+        assert f"'{message}'" in strings, message
