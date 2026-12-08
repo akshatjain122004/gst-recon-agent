@@ -45,21 +45,30 @@
 
 ```python
 # tests/api/test_meta.py
-def test_states_requires_auth(client): assert client.get("/meta/states").status_code == 401
+def test_states_requires_auth(client):
+    assert client.get("/meta/states").status_code == 401
+
+
 def test_states_lists_codes(client, firm_a):
     rows = client.get("/meta/states", headers=login(client, firm_a.email)).json()
     assert {"code": "27", "name": "Maharashtra"} in rows
     assert [r["code"] for r in rows] == sorted(r["code"] for r in rows)
+
 
 # tests/test_devseed.py  (pytestmark = pytest.mark.db; uses clean_db, client)
 def test_seed_creates_two_isolated_firms(clean_db, client):
     seed_demo(clean_db, PASSWORD)
     names = [c["name"] for c in client.get("/clients", headers=login(client, "a@demo.test")).json()]
     assert names == ["Gupta Steel", "Sharma Traders"]
-    names_b = [c["name"] for c in client.get("/clients", headers=login(client, "b@demo.test")).json()]
+    names_b = [
+        c["name"] for c in client.get("/clients", headers=login(client, "b@demo.test")).json()
+    ]
     assert names_b == ["Verma Textiles"]
+
+
 def test_seed_is_idempotent(clean_db, client):
-    seed_demo(clean_db, PASSWORD); seed_demo(clean_db, PASSWORD)
+    seed_demo(clean_db, PASSWORD)
+    seed_demo(clean_db, PASSWORD)
     assert len(client.get("/clients", headers=login(client, "a@demo.test")).json()) == 2
 ```
 
