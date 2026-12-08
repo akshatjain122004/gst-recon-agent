@@ -32,6 +32,8 @@ class Settings(BaseSettings):
     jwt_secret: SecretStr = SecretStr("")
     jwt_algorithm: Literal["HS256"] = "HS256"
     jwt_expire_minutes: int = 480
+    # Demo users' password for `make seed` (dev/test databases only).
+    dev_seed_password: SecretStr = SecretStr("")
 
     # LLM provider and region are settings: bills sent to a provider may leave India.
     llm_provider: str = ""
