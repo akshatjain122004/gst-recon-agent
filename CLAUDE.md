@@ -112,7 +112,10 @@ pytest tests/recon -q                # one module
 python -m testdata generate --clients 5 --invoices 200 --error-rate 0.15 --seed 42
 python -m app.recon.evaluate         # accuracy against answer keys (runs in CI)
 ruff check . && ruff format .
-cd frontend && npm run dev
+make seed                            # demo firms A/B for local use (needs DEV_SEED_PASSWORD; dev/test DB only)
+cd frontend && npm run dev           # React app on :5173, proxies /api to the API on :8000
+cd frontend && npm test -- --run     # frontend unit tests (Vitest)
+make e2e                             # Playwright end-to-end (API running on a seeded DB, E2E_PASSWORD set)
 ```
 
 If a command above doesn't exist yet, the current phase hasn't built it. Check `docs/build-plan.md` before inventing an alternative.
@@ -221,7 +224,7 @@ The project is built in phases, one feature each. Work only on the current phase
 | 10 | Multi-client firm dashboard |
 | 11 | Pilot with a real CA firm + security hardening |
 
-Current phase: **Phase 4** (update this line as the project moves forward). Phases 0–3 are done. Phase −1 is still open: interviews 2–3, masked samples, competitor check and GST questions continue in parallel.
+Current phase: **Phase 4** (update this line as the project moves forward). Phases 0–3 are done; in Phase 4, 4.1 (app shell) is done and 4.2 is next. Phase −1 is still open: interviews 2–3, masked samples, competitor check and GST questions continue in parallel.
 
 ## Git workflow
 

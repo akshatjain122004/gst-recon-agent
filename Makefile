@@ -1,7 +1,7 @@
 UV ?= uv
 RUN := $(UV) run
 
-.PHONY: install dev db up down migrate seed test lint fmt
+.PHONY: install dev db up down migrate seed test e2e lint fmt
 
 install:
 	$(UV) sync
@@ -27,6 +27,9 @@ seed:
 
 test:
 	$(RUN) pytest
+
+e2e:
+	cd frontend && npm run e2e
 
 lint:
 	$(RUN) ruff check .

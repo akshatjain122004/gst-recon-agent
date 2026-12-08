@@ -61,6 +61,40 @@ jobs:
       - name: Test
         run: uv run pytest -q
 
+      # Phase 4.1 "Done when": end to end, a staff user sees only their own firm's clients.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: E2E - seed and start the API on the test database
+        env:
+          ENV: test
+          # CI-only throwaway values for a disposable database.
+          MIGRATION_DATABASE_URL: postgresql+psycopg://gst_owner:ci-owner-pw@localhost:5432/gst_recon_test
+          DATABASE_URL: postgresql+psycopg://gst_app:ci-app-pw@localhost:5432/gst_recon_test
+          JWT_SECRET: ci-only-jwt-secret-not-used-anywhere-else-0123456789
+          DEV_SEED_PASSWORD: ci-e2e-demo-password
+        run: |
+          uv run alembic upgrade head
+          uv run python -m app.devseed
+          nohup uv run uvicorn app.main:app --host 127.0.0.1 --port 8000 > api.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/health && break; sleep 1; done
+
+      - name: E2E - Playwright
+        working-directory: frontend
+        env:
+          E2E_PASSWORD: ci-e2e-demo-password
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npm run e2e
+
+      - name: API log on failure
+        if: failure()
+        run: cat api.log || true
+
   frontend:
     runs-on: ubuntu-latest
     defaults:

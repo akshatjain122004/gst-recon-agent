@@ -378,6 +378,7 @@ Phases −1 to 4 make up the MVP. Phases 5–10 add one feature each, and Phase 
 - **Tasks:** React + Vite + Tailwind app with a login page, a client list, a client-add form (name, GSTIN, state) and a period picker (month/year).
 - **Output:** a logged-in user can reach any client's month.
 - **Done when:** a staff user sees only their own firm's clients.
+- **Status:** done (2026-12-09). Frontend in `frontend/`; checked by `frontend/e2e/isolation.spec.ts` in CI.
 
 ### 4.2 Reconciliation run screen
 
