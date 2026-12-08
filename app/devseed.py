@@ -12,7 +12,7 @@ from dataclasses import dataclass
 
 from sqlalchemy import Engine, create_engine, func, insert, select, update
 
-from app.core.config import get_settings
+from app.core.config import Settings, get_settings
 from app.core.security import hash_password
 from app.db import models as m
 from testdata.gstin import make_gstin
@@ -72,15 +72,23 @@ def seed_demo(engine: Engine, password: str) -> list[SeededDemoFirm]:
     return seeded
 
 
+def seed_refusal(settings: Settings) -> str | None:
+    """Why seeding must not run, or None. ENV must be *explicitly* dev or test: the
+    settings default is "dev", and a production box that never set ENV must not pass."""
+    if "env" not in settings.model_fields_set or settings.env not in ("dev", "test"):
+        return "Refusing to seed: set ENV=dev or ENV=test explicitly (.env or environment)."
+    if not settings.dev_seed_password.get_secret_value():
+        return "Set DEV_SEED_PASSWORD in .env or the environment."
+    return None
+
+
 def main() -> int:
     settings = get_settings()
-    if settings.env not in ("dev", "test"):
-        print("Refusing to seed: ENV must be dev or test.", file=sys.stderr)
+    refusal = seed_refusal(settings)
+    if refusal is not None:
+        print(refusal, file=sys.stderr)
         return 1
     password = settings.dev_seed_password.get_secret_value()
-    if not password:
-        print("Set DEV_SEED_PASSWORD in .env or the environment.", file=sys.stderr)
-        return 1
     engine = create_engine(settings.migration_database_url)
     for firm in seed_demo(engine, password):
         print(f"seeded {firm.firm_name}: {firm.email} -> {', '.join(firm.client_names)}")

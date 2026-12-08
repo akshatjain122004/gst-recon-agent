@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { ApiError, apiFetch, type Client, type StateRow } from '../api'
-import { fieldErrors, normaliseGstin, statePreview } from '../gstin'
+import { fieldErrors, normaliseGstin, statePreview, translateFieldError } from '../gstin'
 import { useT } from '../i18n'
 
 type Props = {
@@ -12,7 +12,7 @@ type Props = {
 const inputClass = 'mt-1 w-full rounded border border-slate-300 px-3 py-2'
 
 export default function AddClientForm({ states, onCreated, onCancel }: Props) {
-  const { t } = useT()
+  const { t, lang } = useT()
   const [name, setName] = useState('')
   const [gstin, setGstin] = useState('')
   const [phone, setPhone] = useState('')
@@ -32,9 +32,11 @@ export default function AddClientForm({ states, onCreated, onCancel }: Props) {
       onCreated(client)
     } catch (err) {
       if (err instanceof ApiError && err.status === 409) {
-        setErrors({ gstin: String(err.detail) })
+        setErrors({ gstin: t.gstinExists })
       } else if (err instanceof ApiError && err.status === 422) {
-        const byField = fieldErrors(err.detail)
+        const byField = Object.fromEntries(
+          Object.entries(fieldErrors(err.detail)).map(([f, msg]) => [f, translateFieldError(f, msg, t, lang)]),
+        )
         setErrors(Object.keys(byField).length > 0 ? byField : { form: t.loadFailed })
       } else {
         setErrors({ form: t.loadFailed })

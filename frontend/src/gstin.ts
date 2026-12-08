@@ -1,4 +1,5 @@
 import type { StateRow } from './api'
+import { en, type Lang, type Strings } from './strings'
 
 /** What the user typed -> what the API stores: no spaces, upper-case. */
 export function normaliseGstin(s: string): string {
@@ -26,4 +27,13 @@ export function fieldErrors(detail: unknown): Record<string, string> {
     }
   }
   return out
+}
+
+/** An API field error in the user's language: a known API message maps to its
+ *  translation; an unknown one is shown as-is in English and generically in Hindi. */
+export function translateFieldError(field: string, message: string, t: Strings, lang: Lang): string {
+  const key = (Object.keys(en) as (keyof Strings)[]).find((k) => en[k] === message)
+  if (key !== undefined) return t[key]
+  if (lang === 'en') return message
+  return field === 'gstin' ? t.gstinInvalid : t.fieldInvalid
 }

@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test, vi } from 'vitest'
 import { LangProvider } from '../i18n'
-import { en } from '../strings'
+import { en, hi } from '../strings'
 import { fakeFetch } from '../test-utils'
 import AddClientForm from './AddClientForm'
 
@@ -71,4 +71,48 @@ test('cancel calls onCancel', async () => {
   const { onCancel } = setup()
   await userEvent.click(screen.getByRole('button', { name: en.cancel }))
   expect(onCancel).toHaveBeenCalled()
+})
+
+function setupHindi() {
+  localStorage.setItem('gst.lang', 'hi')
+  return setup()
+}
+
+async function fillHindi(gstin: string) {
+  await userEvent.type(screen.getByLabelText(hi.name), 'Sharma Traders')
+  await userEvent.type(screen.getByLabelText(hi.gstin), gstin)
+  await userEvent.click(screen.getByRole('button', { name: hi.save }))
+}
+
+test('in Hindi, a duplicate GSTIN shows the Hindi message', async () => {
+  fakeFetch({
+    'POST /api/clients': { status: 409, body: { detail: 'A client with this GSTIN already exists' } },
+  })
+  setupHindi()
+  await fillHindi('27AAPFS1234K1Z5')
+  expect(await screen.findByText(hi.gstinExists)).toBeInTheDocument()
+})
+
+test('in Hindi, a known GSTIN validation reason is translated', async () => {
+  fakeFetch({
+    'POST /api/clients': {
+      status: 422,
+      body: { detail: [{ loc: ['body', 'gstin'], msg: 'Value error, GSTIN check character is wrong: please re-check for a typo', type: 'value_error' }] },
+    },
+  })
+  setupHindi()
+  await fillHindi('27AAPFS1234K1Z6')
+  expect(await screen.findByText(hi.gstinChecksum)).toBeInTheDocument()
+})
+
+test('in Hindi, an unknown GSTIN reason falls back to a generic Hindi message', async () => {
+  fakeFetch({
+    'POST /api/clients': {
+      status: 422,
+      body: { detail: [{ loc: ['body', 'gstin'], msg: 'Value error, something new', type: 'value_error' }] },
+    },
+  })
+  setupHindi()
+  await fillHindi('27AAPFS1234K1Z6')
+  expect(await screen.findByText(hi.gstinInvalid)).toBeInTheDocument()
 })

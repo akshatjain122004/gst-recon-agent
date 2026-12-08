@@ -4,7 +4,8 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine
 
-from app.devseed import seed_demo
+from app.core.config import Settings
+from app.devseed import seed_demo, seed_refusal
 from tests.conftest import PASSWORD, login
 
 pytestmark = pytest.mark.db
@@ -36,3 +37,25 @@ def test_reseeding_resets_demo_password(clean_db: Engine, client: TestClient) ->
         ).status_code
         == 401
     )
+
+
+@pytest.mark.parametrize(
+    ("env", "password", "refused"),
+    [
+        (None, "pw", True),  # ENV never set: the "dev" default must not count
+        ("prod", "pw", True),
+        ("dev", "", True),
+        ("dev", "pw", False),
+        ("test", "pw", False),
+    ],
+)
+def test_seed_refuses_unless_env_explicitly_dev_or_test(
+    monkeypatch: pytest.MonkeyPatch, env: str | None, password: str, refused: bool
+) -> None:
+    monkeypatch.delenv("ENV", raising=False)
+    monkeypatch.delenv("DEV_SEED_PASSWORD", raising=False)
+    if env is not None:
+        monkeypatch.setenv("ENV", env)
+    monkeypatch.setenv("DEV_SEED_PASSWORD", password)
+    settings = Settings(_env_file=None)  # type: ignore[call-arg]
+    assert (seed_refusal(settings) is not None) is refused
