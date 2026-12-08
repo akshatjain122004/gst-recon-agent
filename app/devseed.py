@@ -3,13 +3,14 @@
     ENV=dev DEV_SEED_PASSWORD=... python -m app.devseed
 
 Uses the owner (migration) connection, like the test fixtures. Idempotent: a firm whose
-user email already exists is skipped. The password comes from `.env` only.
+user email already exists is not created again; its user's password is reset. The
+password comes from `.env` only.
 """
 
 import sys
 from dataclasses import dataclass
 
-from sqlalchemy import Engine, create_engine, func, insert, select
+from sqlalchemy import Engine, create_engine, func, insert, select, update
 
 from app.core.config import get_settings
 from app.core.security import hash_password
@@ -43,6 +44,11 @@ def seed_demo(engine: Engine, password: str) -> list[SeededDemoFirm]:
         for firm_name, email, full_name, clients in _DEMO:
             exists = conn.scalar(select(m.User.id).where(func.lower(m.User.email) == email))
             if exists is not None:
+                # Already seeded: only reset the password, so re-running with a new
+                # DEV_SEED_PASSWORD always leaves the demo logins usable.
+                conn.execute(
+                    update(m.User).where(m.User.id == exists).values(password_hash=password_hash)
+                )
                 continue
             firm_id = conn.execute(
                 insert(m.Firm).values(name=firm_name).returning(m.Firm.id)

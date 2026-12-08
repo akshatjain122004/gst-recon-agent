@@ -24,3 +24,15 @@ def test_seed_is_idempotent(clean_db: Engine, client: TestClient) -> None:
     seed_demo(clean_db, PASSWORD)
     seed_demo(clean_db, PASSWORD)
     assert len(_names(client, "a@demo.test")) == 2
+
+
+def test_reseeding_resets_demo_password(clean_db: Engine, client: TestClient) -> None:
+    seed_demo(clean_db, "first-password")
+    seed_demo(clean_db, PASSWORD)
+    assert len(_names(client, "a@demo.test")) == 2  # login() uses PASSWORD
+    assert (
+        client.post(
+            "/auth/login", data={"username": "a@demo.test", "password": "first-password"}
+        ).status_code
+        == 401
+    )
