@@ -20,3 +20,5 @@ Rates live in `app/core/gst_rates.py`, keyed by effective date. An invoice is va
 **How the synthetic data uses it:** the standard datasets cover periods 202509 and 202510, so invoices before 22 Sep 2025 get legacy rates and later ones get GST 2.0 rates.
 
 Sources: [PIB explainer (Sep 2025)](https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/sep/doc202594628401.pdf), [Tally: new GST rates](https://tallysolutions.com/gst/new-gst-rates-september-2025-business-impact/), [ClearTax: GST reforms](https://cleartax.in/s/next-generation-gst-reforms).
+
+**Interim answers (decision 0014, not yet confirmed by a CA):** 28% plus cess stayed legal for tobacco and pan masala from 22 Sep 2025 to 31 Jan 2026. From 1 Feb 2026 those goods moved to 40%, biris to 18%, and the cess became nil. 12% still applies to flats in ongoing projects under the legacy option (SAC 9954). A late-reported old invoice keeps its old rate. Without HSN/SAC these stay warnings: `gst_rates.SPECIAL_RATES` names the legal uses in the warning text.

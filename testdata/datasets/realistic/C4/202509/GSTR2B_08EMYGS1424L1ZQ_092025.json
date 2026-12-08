@@ -7,6 +7,35 @@
     "docdata": {
       "b2b": [
         {
+          "ctin": "02MYJHU4478M1ZV",
+          "trdnm": "VIG ENTERPRISES",
+          "supfildt": "10-10-2025",
+          "supprd": "092025",
+          "inv": [
+            {
+              "inum": "INV/24-25/98790",
+              "typ": "R",
+              "dt": "11-09-2025",
+              "val": 120172.00,
+              "pos": "08",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 101840.42,
+                  "igst": 18331.28,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                }
+              ]
+            }
+          ]
+        },
+        {
           "ctin": "02ZYALM5985E1Z1",
           "trdnm": "HOTEL BALA RESIDENCY",
           "supfildt": "09-10-2025",
@@ -283,30 +312,6 @@
           "supfildt": "10-10-2025",
           "supprd": "092025",
           "inv": [
-            {
-              "inum": "INV/25-26/0247",
-              "typ": "R",
-              "dt": "17-09-2025",
-              "val": 189443.00,
-              "pos": "08",
-              "rev": "N",
-              "itcavl": "Y",
-              "diffprcnt": 1,
-              "srctyp": "e-Invoice",
-              "irn": "1e7a5e833c0abbe859870118dc5fa34a2b826a27b6885df1f86f98ff6f1aabf0",
-              "irngendate": "17-09-2025",
-              "items": [
-                {
-                  "num": 1,
-                  "rt": 18,
-                  "txval": 160545.12,
-                  "igst": 0.00,
-                  "cgst": 14449.06,
-                  "sgst": 14449.06,
-                  "cess": 0.00
-                }
-              ]
-            },
             {
               "inum": "INV/25-26/0247",
               "typ": "R",
@@ -643,30 +648,6 @@
                   "igst": 0.00,
                   "cgst": 4917.01,
                   "sgst": 4917.01,
-                  "cess": 0.00
-                }
-              ]
-            },
-            {
-              "inum": "TAX-095502",
-              "typ": "R",
-              "dt": "17-09-2025",
-              "val": 139826.00,
-              "pos": "08",
-              "rev": "N",
-              "itcavl": "Y",
-              "diffprcnt": 1,
-              "srctyp": "e-Invoice",
-              "irn": "0610e69e93d06c13560c6e838da8c85cc12b8730eb1a7b4aef0268da93464e7b",
-              "irngendate": "17-09-2025",
-              "items": [
-                {
-                  "num": 1,
-                  "rt": 18,
-                  "txval": 118496.34,
-                  "igst": 0.00,
-                  "cgst": 10664.67,
-                  "sgst": 10664.67,
                   "cess": 0.00
                 }
               ]
@@ -1588,6 +1569,27 @@
               ]
             },
             {
+              "inum": "TAX/25-26/0253",
+              "typ": "R",
+              "dt": "19-09-2025",
+              "val": 442942.00,
+              "pos": "08",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 375374.79,
+                  "igst": 0.00,
+                  "cgst": 33783.73,
+                  "sgst": 33783.73,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
               "inum": "TAX/25-26/0278",
               "typ": "R",
               "dt": "24-09-2025",
@@ -1722,6 +1724,27 @@
               ]
             },
             {
+              "inum": "E98161",
+              "typ": "R",
+              "dt": "17-09-2025",
+              "val": 77762.00,
+              "pos": "08",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 65900.25,
+                  "igst": 0.00,
+                  "cgst": 5931.02,
+                  "sgst": 5931.02,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
               "inum": "INV/25-26/0373",
               "typ": "R",
               "dt": "24-09-2025",
@@ -1743,10 +1766,10 @@
               ]
             },
             {
-              "inum": "E98500",
+              "inum": "INV/25-26/0374",
               "typ": "R",
-              "dt": "26-09-2025",
-              "val": 119973.00,
+              "dt": "27-09-2025",
+              "val": 1192.00,
               "pos": "08",
               "rev": "N",
               "itcavl": "Y",
@@ -1755,10 +1778,10 @@
                 {
                   "num": 1,
                   "rt": 18,
-                  "txval": 101672.38,
+                  "txval": 1009.80,
                   "igst": 0.00,
-                  "cgst": 9150.51,
-                  "sgst": 9150.51,
+                  "cgst": 90.88,
+                  "sgst": 90.88,
                   "cess": 0.00
                 }
               ]
@@ -2764,6 +2787,16 @@
     "cpsumm": {
       "b2b": [
         {
+          "ctin": "02MYJHU4478M1ZV",
+          "trdnm": "VIG ENTERPRISES",
+          "ttldocs": 1,
+          "txval": 101840.42,
+          "igst": 18331.28,
+          "cgst": 0.00,
+          "sgst": 0.00,
+          "cess": 0.00
+        },
+        {
           "ctin": "02ZYALM5985E1Z1",
           "trdnm": "HOTEL BALA RESIDENCY",
           "ttldocs": 2,
@@ -2806,11 +2839,11 @@
         {
           "ctin": "08KEIPM7141P1ZM",
           "trdnm": "BHATIA PHARMA",
-          "ttldocs": 4,
-          "txval": 397311.82,
+          "ttldocs": 3,
+          "txval": 236766.70,
           "igst": 0.00,
-          "cgst": 35758.06,
-          "sgst": 35758.06,
+          "cgst": 21309.00,
+          "sgst": 21309.00,
           "cess": 0.00
         },
         {
@@ -2826,11 +2859,11 @@
         {
           "ctin": "08NMYTN0641L1ZU",
           "trdnm": "GUHA DUGAR AGENCIES",
-          "ttldocs": 10,
-          "txval": 879039.00,
+          "ttldocs": 9,
+          "txval": 760542.66,
           "igst": 0.00,
-          "cgst": 64312.81,
-          "sgst": 64312.81,
+          "cgst": 53648.14,
+          "sgst": 53648.14,
           "cess": 0.00
         },
         {
@@ -2876,21 +2909,21 @@
         {
           "ctin": "08UJXGR1933K1ZE",
           "trdnm": "PERI PVT LTD",
-          "ttldocs": 6,
-          "txval": 399045.01,
+          "ttldocs": 7,
+          "txval": 774419.80,
           "igst": 0.00,
-          "cgst": 19994.70,
-          "sgst": 19994.70,
+          "cgst": 53778.43,
+          "sgst": 53778.43,
           "cess": 0.00
         },
         {
           "ctin": "08YXAHN0286V1ZH",
           "trdnm": "TANEJA PACKAGING",
-          "ttldocs": 7,
-          "txval": 464350.71,
+          "ttldocs": 8,
+          "txval": 429588.38,
           "igst": 0.00,
-          "cgst": 22202.09,
-          "sgst": 22202.09,
+          "cgst": 19073.48,
+          "sgst": 19073.48,
           "cess": 0.00
         },
         {

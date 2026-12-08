@@ -127,9 +127,11 @@ def test_never_matched(book: ReconInvoice) -> None:
     assert out["G1"].status is not M.MATCHED
 
 
-def test_date_within_tolerance_matches() -> None:
-    out = reconcile([inv("B1", on=DAY + timedelta(days=3)), inv("G1")])
-    assert_pair(out, "B1", "G1", M.MATCHED)
+@pytest.mark.parametrize("days", [1, 3])
+def test_any_date_difference_is_a_date_mismatch_not_a_match(days: int) -> None:
+    """Interim rule B1: matched needs the same invoice date; a few days apart is review."""
+    out = reconcile([inv("B1", on=DAY + timedelta(days=days)), inv("G1")])
+    assert_pair(out, "B1", "G1", M.DATE_MISMATCH)
 
 
 def test_date_beyond_tolerance_is_not_matched() -> None:
@@ -151,24 +153,25 @@ def test_tax_split_with_a_different_total_is_not_a_tax_head_mismatch() -> None:
 # ---- One-to-one assignment ---------------------------------------------------------------
 
 
-def test_booked_twice_matches_the_first_voucher_only() -> None:
+def test_booked_twice_holds_the_whole_group_and_its_2b_row() -> None:
+    """Interim rule B3: input order never decides which copy is claimed."""
     books = [inv("B2", order=7), inv("B1", order=3)]
     for invoices in ([*books, inv("G1")], [inv("G1"), *reversed(books)]):
-        out = reconcile(invoices)
-        assert_pair(out, "B1", "G1", M.MATCHED)
-        assert by_id(out)["B2"].partner_id is None
+        out = by_id(reconcile(invoices))
+        for i in ("B1", "B2", "G1"):
+            assert (out[i].status, out[i].partner_id) == (M.DUPLICATE_IN_BOOKS, None), i
 
 
-def test_reported_twice_in_2b_matches_the_first_row_only() -> None:
-    out = reconcile([inv("B1"), inv("G2", order=9), inv("G1", order=2)])
-    assert_pair(out, "B1", "G1", M.MATCHED)
-    assert by_id(out)["G2"].partner_id is None
+def test_reported_twice_in_2b_holds_both_rows_and_the_book_row() -> None:
+    out = by_id(reconcile([inv("B1"), inv("G2", order=9), inv("G1", order=2)]))
+    for i in ("B1", "G1", "G2"):
+        assert (out[i].status, out[i].partner_id) == (M.DUPLICATE_IN_2B, None), i
 
 
 def test_closer_amount_wins_over_order() -> None:
     # Dates 4 days apart, so the two 2B rows aren't one document reported twice.
-    far = inv("G1", order=1, taxable="1000.90", on=DAY - timedelta(days=2))
-    near = inv("G2", order=2, on=DAY + timedelta(days=2))
+    far = inv("G1", order=1, taxable="1000.90", on=DAY - timedelta(days=4))
+    near = inv("G2", order=2)
     out = reconcile([inv("B1"), far, near])
     assert_pair(out, "B1", "G2", M.MATCHED)
 

@@ -50,9 +50,10 @@ def test_conflicting_numbers_with_equal_amounts_are_probable_matches(book: str, 
     assert by_id(out)["B1"].method is MatchMethod.FUZZY
 
 
-def test_long_near_identical_letters_match_fuzzily() -> None:
+def test_near_identical_letters_are_never_auto_matched() -> None:
+    """Interim rule B6: a prefix can be a branch or series, so one letter off is review."""
     out = reconcile([inv("B1", number="TAXINVOICEMH-45"), inv("G1", number="TAXINVOICEMN-45")])
-    assert_pair(out, "B1", "G1", M.MATCHED)
+    assert_pair(out, "B1", "G1", M.PROBABLE_MATCH)
     assert by_id(out)["B1"].method is MatchMethod.FUZZY
 
 

@@ -233,6 +233,27 @@
               ]
             },
             {
+              "inum": "INV/24-25/91740",
+              "typ": "R",
+              "dt": "06-10-2025",
+              "val": 29178.00,
+              "pos": "24",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 24727.07,
+                  "igst": 0.00,
+                  "cgst": 2225.44,
+                  "sgst": 2225.44,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
               "inum": "SI-0543",
               "typ": "R",
               "dt": "07-10-2025",
@@ -767,30 +788,6 @@
                   "igst": 0.00,
                   "cgst": 700.50,
                   "sgst": 700.50,
-                  "cess": 0.00
-                }
-              ]
-            },
-            {
-              "inum": "BILL-098331",
-              "typ": "R",
-              "dt": "11-10-2025",
-              "val": 19661.00,
-              "pos": "24",
-              "rev": "N",
-              "itcavl": "Y",
-              "diffprcnt": 1,
-              "srctyp": "e-Invoice",
-              "irn": "1bdd1ee33c3e712990a6dd0990ac2c1d64216d4e40321b2340f0870609bdbeab",
-              "irngendate": "11-10-2025",
-              "items": [
-                {
-                  "num": 1,
-                  "rt": 18,
-                  "txval": 16662.23,
-                  "igst": 0.00,
-                  "cgst": 1499.60,
-                  "sgst": 1499.60,
                   "cess": 0.00
                 }
               ]
@@ -1955,11 +1952,11 @@
         {
           "ctin": "24BMSGW8446H1ZQ",
           "trdnm": "BHATNAGAR STEEL",
-          "ttldocs": 22,
-          "txval": 1921822.73,
+          "ttldocs": 23,
+          "txval": 1946549.80,
           "igst": 0.00,
-          "cgst": 130857.68,
-          "sgst": 130857.68,
+          "cgst": 133083.12,
+          "sgst": 133083.12,
           "cess": 0.00
         },
         {
@@ -1995,11 +1992,11 @@
         {
           "ctin": "24GJNLK3394X1Z3",
           "trdnm": "SHREE RANA CHEMICALS",
-          "ttldocs": 6,
-          "txval": 68071.53,
+          "ttldocs": 5,
+          "txval": 51409.30,
           "igst": 0.00,
-          "cgst": 7788.65,
-          "sgst": 7788.65,
+          "cgst": 6289.05,
+          "sgst": 6289.05,
           "cess": 0.00
         },
         {

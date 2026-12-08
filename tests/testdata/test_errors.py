@@ -5,7 +5,7 @@ from decimal import Decimal
 import pytest
 
 from app.core.gstin import is_valid_gstin, same_pan
-from app.recon.defaults import AMOUNT_TOLERANCE, DATE_TOLERANCE_DAYS
+from app.recon.defaults import AMOUNT_TOLERANCE, MATCH_DATE_DAYS
 from app.recon.status import MatchMethod, MatchStatus
 from testdata.errors import ErrorConfig, ErrorType, ImportFlag, Sides, TrapType, inject
 from testdata.invoices import GenConfig, generate_truth
@@ -68,7 +68,7 @@ def test_expected_matched_pairs_are_really_within_tolerance(world: tuple) -> Non
         assert _digits(book.number) == _digits(g.number), (book.number, g.number)
         for head in ("taxable_value", "igst", "cgst", "sgst", "cess"):
             assert abs(getattr(book, head) - getattr(g, head)) <= AMOUNT_TOLERANCE, head
-        assert abs((book.invoice_date - g.invoice_date).days) <= DATE_TOLERANCE_DAYS
+        assert abs((book.invoice_date - g.invoice_date).days) <= MATCH_DATE_DAYS
         checked += 1
     assert checked > 100
 
@@ -123,20 +123,21 @@ def test_gstin_errors(world: tuple) -> None:
             assert is_valid_gstin(row.supplier_gstin), row_id
 
 
-def test_duplicates_keep_the_first_row_matched(world: tuple) -> None:
+def test_duplicates_hold_the_whole_group_and_the_other_side(world: tuple) -> None:
+    """Interim rule B3: two copies on the duplicated side, one row on the other side,
+    all three held with the same status and no partner."""
     _, sides = world
     rows = _rows(sides)
+    groups: dict[str, list[str]] = {}
     for row_id, e in sides.expected.items():
         if e.status in (S.DUPLICATE_IN_BOOKS, S.DUPLICATE_IN_2B):
-            dup = rows[row_id]
-            twins = [
-                r for r in rows.values()
-                if r is not dup and r.uid == dup.uid and r.row_id[0] == row_id[0]
-            ]  # fmt: skip
-            assert len(twins) == 1
-            first = twins[0]
-            assert first.row_id < row_id
-            assert sides.expected[first.row_id].status == S.MATCHED
+            assert e.partner is None
+            groups.setdefault(rows[row_id].uid, []).append(row_id)
+    assert groups
+    for ids in groups.values():
+        [status] = {sides.expected[i].status for i in ids}
+        dup, other = ("B", "G") if status == S.DUPLICATE_IN_BOOKS else ("G", "B")
+        assert sorted(i[0] for i in ids) == sorted([dup, dup, other])
 
 
 def test_late_filing_crosses_periods(world: tuple) -> None:

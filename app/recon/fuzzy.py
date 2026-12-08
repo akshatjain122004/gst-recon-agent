@@ -5,9 +5,11 @@ Digits are never fuzzy: if the digit groups differ they are different invoices, 
 consecutive numbers (…0123 / …0124) can never pair here. Amounts (taxable and each head)
 and dates must be within tolerance.
 
-    letters score > 90, same FY and suffix  -> matched (fuzzy)
-    any prefix / FY / suffix conflict        -> probable_match (never counts as matched)
-    letters score 75-90                      -> probable_match
+    any prefix / FY / suffix conflict, or letters score >= 75 -> probable_match
+
+Never `matched`, however close the letters (interim rule B6, decision 0014): a prefix can
+name a branch or an invoice series, so a one-letter difference is for a person to check.
+The closest letters are paired first.
 """
 
 from __future__ import annotations
@@ -22,7 +24,6 @@ from app.recon.model import Pair, Rank, ReconInvoice, Tolerances
 from app.recon.normalise import Compatibility, InvoiceNumber, compare
 from app.recon.status import MatchMethod, MatchStatus
 
-MATCH_ABOVE = 90.0
 PROBABLE_FROM = 75.0
 
 
@@ -38,6 +39,10 @@ def _core_digits(n: InvoiceNumber) -> tuple[str, ...]:
 def letters_score(a: InvoiceNumber, b: InvoiceNumber) -> float:
     """rapidfuzz ratio (0-100) on the non-digit parts only."""
     return fuzz.ratio(_letters(a), _letters(b))
+
+
+def _days(days: int) -> str:
+    return "same date" if days == 0 else f"dates {days} days apart"
 
 
 def _block_key(inv: ReconInvoice) -> tuple:
@@ -73,22 +78,13 @@ def candidates(
             fy_conflict = bool(b.number.fy and g.number.fy and b.number.fy != g.number.fy)
             same_suffix = b.number.suffix == g.number.suffix
             distance = (round((100 - score) * 100), sum(heads), days)
-            if score > MATCH_ABOVE and not fy_conflict and same_suffix:
-                yield Pair(
-                    b,
-                    g,
-                    MatchStatus.MATCHED,
-                    MatchMethod.FUZZY,
-                    Rank.FUZZY,
-                    distance,
-                    reason=f"invoice numbers differ only slightly ({score:.0f}%)",
-                )
-            elif relation is Compatibility.CONFLICT or score >= PROBABLE_FROM:
-                why = (
-                    "different financial year"
-                    if fy_conflict
-                    else "different prefix, series or suffix"
-                )
+            if relation is Compatibility.CONFLICT or score >= PROBABLE_FROM:
+                if fy_conflict:
+                    why = "different financial year"
+                elif not same_suffix:
+                    why = "different suffix"
+                else:
+                    why = f"letters differ ({score:.0f}% alike)"
                 yield Pair(
                     b,
                     g,
@@ -96,5 +92,5 @@ def candidates(
                     MatchMethod.FUZZY,
                     Rank.PROBABLE,
                     distance,
-                    reason=f"same amount and date; {why}",
+                    reason=f"same amount, {_days(days)}; {why}",
                 )

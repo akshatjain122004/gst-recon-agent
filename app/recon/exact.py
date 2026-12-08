@@ -1,5 +1,6 @@
-"""Exact pass: same supplier GSTIN, same document type, compatible invoice numbers, dates
-within tolerance, and taxable value AND each tax head within tolerance.
+"""Exact pass: same supplier GSTIN, same document type, compatible invoice numbers, the
+same invoice date (interim rule B1, decision 0014), and taxable value AND each tax head
+within tolerance.
 
 - Same period -> `matched` (exact).
 - Book from an earlier period, 2B from a later one -> `matched` (carried_forward): the
@@ -67,7 +68,7 @@ def candidates(
 ) -> Iterable[Pair]:
     limit = paise(tol.amount)
     for b, g, heads, days in compatible_pairs(books, gstr2b):
-        if days > tol.date_days:
+        if days > tol.match_date_days:
             continue
         same_period = b.period == g.period
         if not same_period and not g.period > b.period:

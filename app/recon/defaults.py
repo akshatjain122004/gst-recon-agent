@@ -8,4 +8,8 @@ from decimal import Decimal
 from typing import Final
 
 AMOUNT_TOLERANCE: Final = Decimal("1.00")  # ±₹1 on taxable value and on each tax head
-DATE_TOLERANCE_DAYS: Final = 3  # not yet confirmed by a CA (Phase -1.4, question 4)
+# Interim rule B1 (decision 0014): `matched` needs the same invoice date. Dates up to
+# DATE_TOLERANCE_DAYS apart only make a pair a candidate (fuzzy, duplicates); a pair that
+# differs in date at all is a `date_mismatch` for review.
+MATCH_DATE_DAYS: Final = 0
+DATE_TOLERANCE_DAYS: Final = 3
