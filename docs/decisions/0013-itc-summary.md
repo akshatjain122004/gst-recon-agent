@@ -20,6 +20,8 @@
 - **Unsure means not safe.** Anything not explicitly `matched` and eligible stays out of "safe". This includes `probable_match`, which never counts until a user accepts it.
 - **A book credit note missing from 2B goes to review, not "at risk".** A missing credit note reduces nothing yet, so there's no ITC at risk.
 
+Interim answers (decision 0014): C3 agrees, so no net figure. C1, C2 and C4 call for more than this summary shows: booking omitted credit notes, showing books, 2B and variance per head, and an RCM list beyond 2B. These are recorded for Phase 4 and later.
+
 **Open questions for a CA**
 1. **2B credit notes with no partner in the books** (`missing_in_books`) are in review today. Do they still have to be reversed in 3B, so they should count in "credit notes"?
 2. **Mismatch pairs are valued on the 2B side.** For an `amount_mismatch`, should the dashboard show the smaller of the two, or both?

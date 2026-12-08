@@ -9,7 +9,7 @@ from decimal import Decimal
 from enum import IntEnum, StrEnum
 
 from app.db.enums import DocumentType
-from app.recon.defaults import AMOUNT_TOLERANCE, DATE_TOLERANCE_DAYS
+from app.recon.defaults import AMOUNT_TOLERANCE, DATE_TOLERANCE_DAYS, MATCH_DATE_DAYS
 from app.recon.normalise import InvoiceNumber
 from app.recon.status import ItcEligibility, MatchMethod, MatchStatus, itc_eligibility
 
@@ -70,7 +70,8 @@ class Tolerances:
     """Per-firm settings; defaults in app/recon/defaults.py (decision 0004)."""
 
     amount: Decimal = AMOUNT_TOLERANCE  # on taxable value and on each tax head
-    date_days: int = DATE_TOLERANCE_DAYS
+    date_days: int = DATE_TOLERANCE_DAYS  # candidate window (fuzzy, duplicates)
+    match_date_days: int = MATCH_DATE_DAYS  # `matched` needs dates this close
 
 
 class Rank(IntEnum):
@@ -80,11 +81,11 @@ class Rank(IntEnum):
     EXACT = 0
     CARRIED_FORWARD = 1  # same period first, then a later 2B
     TAX_HEAD = 2
-    FUZZY = 3
     GSTIN = 4
     DATE = 5
     AMOUNT = 6
     PROBABLE = 7
+    CROSS_PERIOD = 8  # a review pair across periods: only when nothing in-period fits
 
 
 @dataclass(frozen=True, slots=True)

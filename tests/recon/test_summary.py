@@ -166,3 +166,13 @@ def test_itc_not_available_never_counts_as_safe(name: str) -> None:
     listed = {item.gstr2b_id for s in summaries for item in s.not_eligible_items}
     matched_blocked = {i for i in blocked if key[i]["expected_status"] == M.MATCHED}
     assert matched_blocked and matched_blocked <= listed
+
+
+def test_not_eligible_advice_does_not_always_say_amend() -> None:
+    """Interim answer C5: a correctly charged local tax (an out-of-state hotel stay) stays
+    blocked, so "ask the supplier to amend" is only for a wrongly reported invoice; and an
+    expired claim (16(4)) can't be revived by an amendment."""
+    pos, late = ITC_REASONS["P"], ITC_REASONS["C"]
+    assert "hotel" in pos["en"] and "wrong" in pos["en"]
+    assert "होटल" in pos["hi"]
+    assert "amendment" in late["en"] and "can't" in late["en"]

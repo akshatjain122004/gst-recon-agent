@@ -102,6 +102,19 @@ def test_rate_check_uses_the_rates_valid_on_the_invoice_date() -> None:
     assert "12%" in late.issues[0].message
 
 
+def test_removed_rate_warning_names_where_it_is_still_legal() -> None:
+    """Interim answers D1/D2: a warning, never a block; staff check the bill's HSN/SAC."""
+    twelve = {"cgst": D("60.00"), "sgst": D("60.00"), "total": D("1120.00")}
+    late = _books(_book(invoice_date=date(2025, 10, 5), **twelve))
+    assert "construction" in late.issues[0].message
+    assert "निर्माण" in late.issues[0].message_hi
+    pan = {"cgst": D("140.00"), "sgst": D("140.00"), "total": D("1280.00")}
+    oct25 = _books(_book(invoice_date=date(2025, 10, 5), **pan))
+    assert _codes(oct25) == [(5, "invalid_rate")] and "tobacco" in oct25.issues[0].message
+    feb26 = _books(_book(invoice_date=date(2026, 2, 5), **pan), period="202602")
+    assert "tobacco" not in feb26.issues[0].message
+
+
 def test_blend_near_a_removed_rate_is_not_called_that_rate() -> None:
     # 18% + 5% lines that blend to 12.05%: within a rupee of 12%, but not a 12% bill.
     blend = _book(taxable_value=D("1301.31"), cgst=D("78.40"), sgst=D("78.39"), total=D("1458.00"))
@@ -351,10 +364,18 @@ def test_planted_data_quality_errors_all_appear(
         for i in report.issues:
             assert i.position is not None, i  # no file-level problems in the standard data
             found[i.position].add(i.code)
+        # A whole duplicate group is held (interim rule B3), but import flags only the
+        # later copies: the first row of each uid in this file is the original.
+        first_of_uid: dict[str, int] = {}
+        for pos, row in sorted(key[rel].items()):
+            first_of_uid.setdefault(row["uid"], pos)
         for pos, row in key[rel].items():
             # Planted in the books; the 2B partner carries the same error_type, unchanged.
             want = set(PLANTED.get(row["error_type"], set())) if row["side"] == "books" else set()
-            if row["expected_status"] in ("duplicate_in_books", "duplicate_in_2b"):
+            if (
+                row["expected_status"] in ("duplicate_in_books", "duplicate_in_2b")
+                and first_of_uid[row["uid"]] != pos
+            ):
                 want.add("exact_duplicate")
             if row["import_flag"] == "invalid_gstin":
                 want.add("invalid_gstin")

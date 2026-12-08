@@ -44,6 +44,8 @@ class ErrorType(StrEnum):
     DATE_SHIFT_BEYOND = "date_shift_beyond"
     TAX_SPLIT = "tax_split"
     LATE_FILING = "late_filing"
+    LATE_FILING_AMOUNT_DIFF = "late_filing_amount_diff"  # filed late and amounts differ
+    LATE_BOOKING = "late_booking"  # booked in the month after its 2B
 
 
 class TrapType(StrEnum):
@@ -70,6 +72,8 @@ ERROR_WEIGHTS: dict[ErrorType, int] = {
     ErrorType.DATE_SHIFT_BEYOND: 4,
     ErrorType.TAX_SPLIT: 2,
     ErrorType.LATE_FILING: 8,
+    ErrorType.LATE_FILING_AMOUNT_DIFF: 3,
+    ErrorType.LATE_BOOKING: 3,
 }
 
 
@@ -204,6 +208,14 @@ def _book_amounts(items: tuple[Item, ...], reverse_charge: bool) -> dict[str, De
     }
 
 
+def _changed_amounts(rng: random.Random, inv: Invoice) -> dict[str, Decimal]:
+    """Book amounts 5-30% off the bill's, on every item."""
+    pct = Decimal(rng.randint(5, 30)) * rng.choice([1, -1])
+    intra = inv.supplier_gstin[:2] == inv.place_of_supply
+    items = _scaled_items(inv.items, 1 + pct / 100, intra)
+    return _book_amounts(items, inv.reverse_charge)
+
+
 def _shift_date(rng: random.Random, on: date, period: str, days: range) -> date:
     """Move a date by `days` (either direction) while staying in the same period."""
     start, end = period_dates(period)
@@ -234,7 +246,7 @@ def _feasible(
         return bool(supplier.other_gstins)
     if err == ErrorType.GSTIN_TYPO:
         return clients[inv.client_key].books_style == "client_sheet"
-    if err == ErrorType.LATE_FILING:
+    if err in (ErrorType.LATE_FILING, ErrorType.LATE_FILING_AMOUNT_DIFF, ErrorType.LATE_BOOKING):
         return inv.period != truth.periods[-1]
     if err == ErrorType.TAX_SPLIT:
         # A split needs tax to split; on a 0% bill both files would be identical.
@@ -329,20 +341,15 @@ def _apply(
             book = b.replace_book(book, **_rounding_change(rng, book))
             b.pair(book, b.add_2b(inv), S.MATCHED, err)
         case ErrorType.AMOUNT_DIFF:
-            pct = Decimal(rng.randint(5, 30)) * rng.choice([1, -1])
-            intra = inv.supplier_gstin[:2] == inv.place_of_supply
-            items = _scaled_items(inv.items, 1 + pct / 100, intra)
-            book = b.add_book(inv)
-            book = b.replace_book(book, **_book_amounts(items, inv.reverse_charge))
+            book = b.replace_book(b.add_book(inv), **_changed_amounts(rng, inv))
             b.pair(book, b.add_2b(inv), S.AMOUNT_MISMATCH, err)
         case ErrorType.DUPLICATE_IN_BOOKS:
-            first, g = b.add_book(inv), b.add_2b(inv)
-            b.pair(first, g, S.MATCHED, err)
-            b.alone(b.add_book(inv), S.DUPLICATE_IN_BOOKS, err)  # later voucher
+            # The whole group is held, with its 2B row: order never picks the claim (B3).
+            for rec in (b.add_book(inv), b.add_2b(inv), b.add_book(inv)):
+                b.alone(rec, S.DUPLICATE_IN_BOOKS, err)
         case ErrorType.DUPLICATE_IN_2B:
-            book, first = b.add_book(inv), b.add_2b(inv)
-            b.pair(book, first, S.MATCHED, err)
-            b.alone(b.add_2b(inv), S.DUPLICATE_IN_2B, err)
+            for rec in (b.add_book(inv), b.add_2b(inv), b.add_2b(inv)):
+                b.alone(rec, S.DUPLICATE_IN_2B, err)
         case ErrorType.GSTIN_BRANCH:
             branch = rng.choice(suppliers[inv.supplier_key].other_gstins)
             book = b.replace_book(b.add_book(inv), supplier_gstin=branch)
@@ -356,7 +363,7 @@ def _apply(
             days = range(1, DATE_TOLERANCE_DAYS + 1) if within else range(5, 16)
             shifted = _shift_date(rng, inv.invoice_date, inv.period, days)
             book = b.replace_book(b.add_book(inv), invoice_date=shifted)
-            b.pair(book, b.add_2b(inv), S.MATCHED if within else S.DATE_MISMATCH, err)
+            b.pair(book, b.add_2b(inv), S.DATE_MISMATCH, err)  # any gap is review (B1)
         case ErrorType.TAX_SPLIT:
             intra = inv.supplier_gstin[:2] == inv.place_of_supply
             items = tuple(make_item(i.rate, i.taxable, not intra) for i in inv.items)
@@ -369,6 +376,14 @@ def _apply(
             book = b.add_book(inv)
             g = b.add_2b(inv, supplier_period=next_period(inv.period))
             b.pair(book, g, S.MATCHED, err, method=MatchMethod.CARRIED_FORWARD)
+        case ErrorType.LATE_FILING_AMOUNT_DIFF:
+            book = b.replace_book(b.add_book(inv), **_changed_amounts(rng, inv))
+            g = b.add_2b(inv, supplier_period=next_period(inv.period))
+            b.pair(book, g, S.AMOUNT_MISMATCH, err, method=MatchMethod.CARRIED_FORWARD)
+        case ErrorType.LATE_BOOKING:
+            g = b.add_2b(inv)
+            book = b.add_book(replace(inv, period=next_period(inv.period)))
+            b.pair(book, g, S.PROBABLE_MATCH, err, method=MatchMethod.CARRIED_FORWARD)
 
 
 def _add_trap(

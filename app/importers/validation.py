@@ -28,7 +28,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel
 
-from app.core.gst_rates import RATE_SCHEDULES, valid_rates_on
+from app.core.gst_rates import RATE_SCHEDULES, special_uses, valid_rates_on
 from app.core.gstin import STATE_CODES, gstin_problem
 from app.core.money import round_money
 from app.db.enums import DocumentType
@@ -64,8 +64,8 @@ MESSAGES: dict[str, tuple[Severity, str, str]] = {
     ),
     "invalid_rate": (
         "warning",
-        "Rate {rate}% is not a GST rate valid on {when}",
-        "{rate}% की दर {when} को मान्य GST दर नहीं है",
+        "Rate {rate}% is not a GST rate valid on {when}{hint}",
+        "{rate}% की दर {when} को मान्य GST दर नहीं है{hint_hi}",
     ),
     "tax_not_matching_rate": (
         "warning",
@@ -233,6 +233,21 @@ def _check_gstin(doc: _Doc) -> Iterable[ParseIssue]:
         yield _issue(doc, "invalid_gstin", gstin=doc.gstin, problem=problem)
 
 
+def _invalid_rate(doc: _Doc, rate: Decimal) -> ParseIssue:
+    """A removed rate that is still legal for named goods/services says so (D1, D2)."""
+    en, hi = special_uses(rate, doc.when), special_uses(rate, doc.when, "hi")
+    return _issue(
+        doc,
+        "invalid_rate",
+        rate=rate.normalize(),
+        when=doc.when,
+        hint=f". It is still legal only for {'; '.join(en)}: check the HSN/SAC on the bill"
+        if en
+        else "",
+        hint_hi=f"। यह दर सिर्फ़ {'; '.join(hi)} के लिए मान्य है: बिल पर HSN/SAC जाँचें" if hi else "",
+    )
+
+
 def _check_rates(doc: _Doc) -> Iterable[ParseIssue]:
     if doc.cgst != doc.sgst:
         yield _issue(doc, "cgst_sgst_unequal", cgst=doc.cgst, sgst=doc.sgst)
@@ -244,7 +259,7 @@ def _check_rates(doc: _Doc) -> Iterable[ParseIssue]:
     if doc.items is not None:  # 2B: each rate line says its rate
         for rate, taxable, tax in doc.items:
             if rate not in valid:
-                yield _issue(doc, "invalid_rate", rate=rate.normalize(), when=doc.when)
+                yield _invalid_rate(doc, rate)
             expected = round_money(taxable * rate * doc.diff_percent / 100)
             if abs(tax - expected) > TOLERANCE:
                 yield _issue(
@@ -272,7 +287,7 @@ def _check_rates(doc: _Doc) -> Iterable[ParseIssue]:
     # Claim a removed rate only on a near-exact fit (halves rounded to the paisa), so a
     # blend that happens to land near 12% isn't reported as a 12% bill.
     if legacy := sorted(r for r in ALL_RATES - valid if fits(r, EXACT_FIT)):
-        yield _issue(doc, "invalid_rate", rate=legacy[0].normalize(), when=doc.when)
+        yield _invalid_rate(doc, legacy[0])
     elif tax > doc.taxable * max(valid) / 100 + TOLERANCE:
         implied = (tax * 100 / doc.taxable).quantize(Decimal("0.01"))
         yield _issue(doc, "unusual_rate", implied=implied, when=doc.when)

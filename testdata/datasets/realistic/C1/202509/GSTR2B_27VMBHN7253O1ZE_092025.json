@@ -455,54 +455,6 @@
               ]
             },
             {
-              "inum": "TI/25-26/0509",
-              "typ": "R",
-              "dt": "17-09-2025",
-              "val": 1316.00,
-              "pos": "27",
-              "rev": "N",
-              "itcavl": "Y",
-              "diffprcnt": 1,
-              "srctyp": "e-Invoice",
-              "irn": "58d2c516eaf5287345137d61dc7db35f4c304ffacff7cddc9c92f9f63426abd3",
-              "irngendate": "17-09-2025",
-              "items": [
-                {
-                  "num": 1,
-                  "rt": 28,
-                  "txval": 1027.74,
-                  "igst": 287.77,
-                  "cgst": 0.00,
-                  "sgst": 0.00,
-                  "cess": 0.00
-                }
-              ]
-            },
-            {
-              "inum": "TI/25-26/0509",
-              "typ": "R",
-              "dt": "17-09-2025",
-              "val": 1316.00,
-              "pos": "27",
-              "rev": "N",
-              "itcavl": "Y",
-              "diffprcnt": 1,
-              "srctyp": "e-Invoice",
-              "irn": "58d2c516eaf5287345137d61dc7db35f4c304ffacff7cddc9c92f9f63426abd3",
-              "irngendate": "17-09-2025",
-              "items": [
-                {
-                  "num": 1,
-                  "rt": 28,
-                  "txval": 1027.74,
-                  "igst": 287.77,
-                  "cgst": 0.00,
-                  "sgst": 0.00,
-                  "cess": 0.00
-                }
-              ]
-            },
-            {
               "inum": "TI/25-26/0513",
               "typ": "R",
               "dt": "17-09-2025",
@@ -616,6 +568,39 @@
                   "rt": 18,
                   "txval": 38991.89,
                   "igst": 7018.54,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "TI/25-26/0566",
+              "typ": "R",
+              "dt": "20-09-2025",
+              "val": 50326.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "6940eb147f79c28106f7d1b3f94320fe2cb0349c91c9e2bd1fb01d38903d1dbd",
+              "irngendate": "20-09-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 5893.33,
+                  "igst": 1060.80,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                },
+                {
+                  "num": 2,
+                  "rt": 12,
+                  "txval": 38724.99,
+                  "igst": 4647.00,
                   "cgst": 0.00,
                   "sgst": 0.00,
                   "cess": 0.00
@@ -1754,6 +1739,27 @@
                   "igst": 0.00,
                   "cgst": 320.35,
                   "sgst": 320.35,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "2025-26/49",
+              "typ": "R",
+              "dt": "19-09-2025",
+              "val": 1954.00,
+              "pos": "27",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 12,
+                  "txval": 1744.86,
+                  "igst": 0.00,
+                  "cgst": 104.69,
+                  "sgst": 104.69,
                   "cess": 0.00
                 }
               ]
@@ -3031,9 +3037,9 @@
         {
           "ctin": "13MQYBS5672L1ZB",
           "trdnm": "BANIK WABLE DISTRIBUTORS",
-          "ttldocs": 26,
-          "txval": 655422.38,
-          "igst": 81682.38,
+          "ttldocs": 25,
+          "txval": 697985.22,
+          "igst": 86814.64,
           "cgst": 0.00,
           "sgst": 0.00,
           "cess": 0.00
@@ -3101,11 +3107,11 @@
         {
           "ctin": "27MBVFS7386L1ZL",
           "trdnm": "SHREE SHROFF PACKAGING",
-          "ttldocs": 3,
-          "txval": 8601.61,
+          "ttldocs": 4,
+          "txval": 10346.47,
           "igst": 0.00,
-          "cgst": 423.02,
-          "sgst": 423.02,
+          "cgst": 527.71,
+          "sgst": 527.71,
           "cess": 0.00
         },
         {

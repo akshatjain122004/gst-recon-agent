@@ -28,20 +28,33 @@ def test_book_invoice_found_in_a_later_2b_is_carried_forward() -> None:
     assert (r["B1"].partner_period, r["G1"].partner_period) == ("202510", "202509")
 
 
-def test_2b_from_an_earlier_period_is_not_carried_forward() -> None:
-    out = reconcile([inv("B1"), inv("G1", period="202509")])
-    assert by_id(out)["B1"].status is not M.MATCHED
+def test_booked_after_its_2b_month_is_paired_for_review() -> None:
+    """Interim rule B8: pair it, but check it wasn't claimed already: never auto-matched."""
+    out = reconcile([inv("B1", period="202511"), inv("G1")])
+    assert_pair(out, "B1", "G1", M.PROBABLE_MATCH)
+    r = by_id(out)
+    assert r["B1"].method is MatchMethod.CARRIED_FORWARD
+    assert (r["B1"].partner_period, r["G1"].partner_period) == ("202510", "202511")
 
 
-def test_carry_forward_needs_amounts_within_tolerance() -> None:
+def test_filed_late_with_another_amount_is_an_amount_mismatch_across_periods() -> None:
+    """Interim rule B9: link across months and flag the amount difference."""
     out = reconcile([inv("B1", period="202509", taxable="1500.00"), inv("G1")])
-    assert by_id(out)["B1"].status is not M.MATCHED
+    assert_pair(out, "B1", "G1", M.AMOUNT_MISMATCH)
+    assert by_id(out)["B1"].method is MatchMethod.CARRIED_FORWARD
+
+
+def test_filed_late_with_another_date_is_a_date_mismatch_across_periods() -> None:
+    out = reconcile(
+        [inv("B1", period="202509", on=SEP_DAY), inv("G1", on=SEP_DAY + timedelta(days=2))]
+    )
+    assert_pair(out, "B1", "G1", M.DATE_MISMATCH)
 
 
 def test_same_period_match_beats_carry_forward() -> None:
-    # Dates 4 days apart: two different book rows, both within 3 days of G1.
-    early = inv("B0", period="202509", on=DAY - timedelta(days=3))
-    out = reconcile([early, inv("B1", order=2, on=DAY + timedelta(days=1)), inv("G1")])
+    # Dates 4 days apart: two different book rows; only B1 has G1's exact date.
+    early = inv("B0", period="202509", on=DAY - timedelta(days=4))
+    out = reconcile([early, inv("B1", order=2), inv("G1")])
     assert_pair(out, "B1", "G1", M.MATCHED)
     assert by_id(out)["B1"].method is MatchMethod.EXACT
 
@@ -71,31 +84,33 @@ def test_date_beyond_tolerance_is_a_date_mismatch() -> None:
 # ---- Duplicates -------------------------------------------------------------------------
 
 
-def test_second_voucher_is_a_duplicate_in_books() -> None:
+def test_second_voucher_holds_the_whole_duplicate_group() -> None:
     out = by_id(reconcile([inv("B1", order=1), inv("B2", order=2), inv("G1")]))
-    assert (out["B2"].status, out["B2"].partner_id) == (M.DUPLICATE_IN_BOOKS, None)
-    assert out["B1"].status is M.MATCHED
+    for i in ("B1", "B2", "G1"):
+        assert (out[i].status, out[i].partner_id) == (M.DUPLICATE_IN_BOOKS, None), i
+    assert "B2" in out["B1"].reason and "B1" in out["G1"].reason
 
 
 def test_booked_twice_and_not_filed() -> None:
     out = by_id(reconcile([inv("B1", order=1), inv("B2", order=2, number="45")]))
-    assert out["B1"].status is M.MISSING_IN_2B
+    assert out["B1"].status is M.DUPLICATE_IN_BOOKS
     assert out["B2"].status is M.DUPLICATE_IN_BOOKS
 
 
-def test_booked_again_in_a_later_month_is_a_duplicate() -> None:
+def test_booked_again_in_a_later_month_holds_both_and_the_late_2b_row() -> None:
     out = by_id(
         reconcile(
             [inv("B1", period="202509", on=SEP_DAY), inv("B2", on=SEP_DAY), inv("G1", on=SEP_DAY)]
         )
     )
-    assert out["B1"].status is M.MATCHED  # carried forward
-    assert out["B2"].status is M.DUPLICATE_IN_BOOKS
+    for i in ("B1", "B2", "G1"):
+        assert out[i].status is M.DUPLICATE_IN_BOOKS, i
 
 
-def test_second_2b_row_is_a_duplicate_in_2b() -> None:
+def test_second_2b_row_holds_the_whole_duplicate_group() -> None:
     out = by_id(reconcile([inv("B1"), inv("G1", order=1), inv("G2", order=2)]))
-    assert (out["G2"].status, out["G2"].partner_id) == (M.DUPLICATE_IN_2B, None)
+    for i in ("B1", "G1", "G2"):
+        assert (out[i].status, out[i].partner_id) == (M.DUPLICATE_IN_2B, None), i
 
 
 def test_same_number_and_amount_a_year_apart_is_not_a_duplicate() -> None:
@@ -133,14 +148,17 @@ def test_every_row_gets_exactly_one_status(name: str) -> None:
 
 
 @pytest.mark.parametrize("name", STANDARD)
-def test_late_filed_invoices_are_matched_in_the_second_period(name: str) -> None:
-    """3.5 'Done when', part 2."""
+def test_late_filed_invoices_are_paired_across_periods(name: str) -> None:
+    """3.5 'Done when', part 2 (interim rules B7-B9: late filing, late booking)."""
     key = read_answer_key(DATASETS_DIR / name / "answer_key.csv")
     out = _results(name)
     late = [r for r in key if r["expected_method"] == MatchMethod.CARRIED_FORWARD]
+    assert late
+    assert {r["expected_status"] for r in late} <= {M.MATCHED, M.AMOUNT_MISMATCH, M.PROBABLE_MATCH}
     for r in late:
         got = out[r["row_id"]]
-        assert (got.status, got.partner_id) == (M.MATCHED, r["expected_partner"]), r["row_id"]
+        want = (r["expected_status"], r["expected_partner"])
+        assert (got.status, got.partner_id) == want, r["row_id"]
         assert got.method is MatchMethod.CARRIED_FORWARD
 
 

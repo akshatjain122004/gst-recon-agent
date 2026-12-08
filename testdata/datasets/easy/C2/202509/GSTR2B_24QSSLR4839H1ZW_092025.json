@@ -553,6 +553,27 @@
               ]
             },
             {
+              "inum": "G90860",
+              "typ": "R",
+              "dt": "08-09-2025",
+              "val": 98564.00,
+              "pos": "24",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 83528.99,
+                  "igst": 0.00,
+                  "cgst": 7517.61,
+                  "sgst": 7517.61,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
               "inum": "173",
               "typ": "R",
               "dt": "16-09-2025",
@@ -1509,27 +1530,6 @@
                   "cess": 0.00
                 }
               ]
-            },
-            {
-              "inum": "E95730",
-              "typ": "R",
-              "dt": "30-09-2025",
-              "val": 223770.00,
-              "pos": "24",
-              "rev": "N",
-              "itcavl": "Y",
-              "diffprcnt": 1,
-              "items": [
-                {
-                  "num": 1,
-                  "rt": 18,
-                  "txval": 189635.88,
-                  "igst": 34134.46,
-                  "cgst": 0.00,
-                  "sgst": 0.00,
-                  "cess": 0.00
-                }
-              ]
             }
           ]
         },
@@ -1882,11 +1882,11 @@
         {
           "ctin": "24CMEPZ2518O1ZH",
           "trdnm": "SAMPATH HARDWARE",
-          "ttldocs": 5,
-          "txval": 363341.47,
+          "ttldocs": 6,
+          "txval": 446870.46,
           "igst": 0.00,
-          "cgst": 11305.73,
-          "sgst": 11305.73,
+          "cgst": 18823.34,
+          "sgst": 18823.34,
           "cess": 0.00
         },
         {
@@ -1962,9 +1962,9 @@
         {
           "ctin": "26XLJPC3879Q1ZQ",
           "trdnm": "LOKE HARDWARE",
-          "ttldocs": 6,
-          "txval": 458268.25,
-          "igst": 51872.27,
+          "ttldocs": 5,
+          "txval": 268632.37,
+          "igst": 17737.81,
           "cgst": 0.00,
           "sgst": 0.00,
           "cess": 0.00

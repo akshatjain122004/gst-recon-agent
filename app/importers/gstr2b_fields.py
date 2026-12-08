@@ -86,15 +86,22 @@ ITC_REASONS: Final[dict[str, dict[str, str]]] = {
     "P": {
         "portal": "POS and supplier state are same but recipient state is different",
         "en": "The supplier charged local tax (CGST+SGST) but you are registered in "
-        "another state. Ask the supplier to amend the invoice.",
+        "another state. If the supply really took place in the supplier's state (for "
+        "example a hotel stay there), this ITC is not available to you. If the supplier "
+        "reported the wrong place of supply, ask them to correct it.",
         "hi": "सप्लायर ने लोकल टैक्स (CGST+SGST) लगाया है, पर आपका रजिस्ट्रेशन दूसरे राज्य "
-        "में है। सप्लायर से इनवॉइस संशोधित करवाएँ।",
+        "में है। अगर सप्लाई सच में सप्लायर के राज्य में हुई (जैसे वहाँ होटल में ठहरना), तो यह "
+        "ITC आपको नहीं मिलेगा। अगर सप्लायर ने प्लेस ऑफ सप्लाई गलत दिखाया है, तो उससे सुधार "
+        "करवाएँ।",
     },
     "C": {
         "portal": "Return filed post annual cut-off",
         "en": "The supplier reported this after the time limit for claiming ITC "
-        "(Section 16(4)). ITC is not available.",
-        "hi": "सप्लायर ने इसे ITC क्लेम की समय-सीमा (धारा 16(4)) के बाद दिखाया है। ITC उपलब्ध नहीं है।",
+        "(Section 16(4)). ITC is not available, and a supplier amendment can't revive it. "
+        "Check the financial year and any specific relief before writing it off.",
+        "hi": "सप्लायर ने इसे ITC क्लेम की समय-सीमा (धारा 16(4)) के बाद दिखाया है। ITC उपलब्ध "
+        "नहीं है, और सप्लायर के संशोधन से भी नहीं मिलेगा। छोड़ने से पहले वित्त वर्ष और कोई खास "
+        "छूट जाँच लें।",
     },
 }
 

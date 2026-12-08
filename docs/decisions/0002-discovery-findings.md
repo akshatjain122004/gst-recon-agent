@@ -50,3 +50,5 @@ Running log of what we learn from CA firms. Raw notes go in `private_data/interv
 **Questions to ask next**
 - Do they see invoices under "ITC not available" in 2B, and for what reasons?
 - Do their clients' suppliers file from multiple branches / GSTINs?
+
+**9 Dec 2026: interim desk answers (not an interview).** An AI-generated desk review answered the interview sheet. Its rule answers (Parts B–D) are applied as interim rules in decision 0014. Its firm profile, price and pilot answers (Parts A and E) are hypothetical: they don't count as an interview, a baseline or willingness to pay. Interviews 2–3 are still open.

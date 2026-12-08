@@ -1,16 +1,22 @@
 """Leftovers: what the matching passes couldn't match gets exactly one status.
 
-1. Mismatch pairs (same supplier GSTIN, document type and period, compatible number):
-   - amounts within tolerance, dates further apart -> `date_mismatch`
-   - taxable value or a tax head outside tolerance -> `amount_mismatch`
+1. Review pairs (same supplier GSTIN and document type, compatible number):
+   - same period: amounts within tolerance but another invoice date -> `date_mismatch`;
+     taxable value or a tax head outside tolerance -> `amount_mismatch`.
+   - across periods (interim rules B7-B9, decision 0014), method `carried_forward`:
+     - filed late (2B in a later period) with another date -> `date_mismatch`, with
+       other amounts -> `amount_mismatch`. (Same date and amounts: the exact pass
+       already matched it.)
+     - booked after its 2B month -> `probable_match`, whatever the amounts: it may have
+       been claimed from that 2B already, so a person checks before it counts.
    These compete with the other passes' candidates in one-to-one assignment, ranked
-   below every match and the GSTIN check.
-2. Duplicates, found BEFORE pairing so a repeat can't take the original's partner:
-   the same document as an EARLIER row on the same side (same GSTIN, document type,
-   compatible number, every amount and the date within tolerance; any period) ->
-   `duplicate_in_books` / `duplicate_in_2b`, no partner. The first copy is matched as
-   usual. (Booked in Sep, booked again in Oct, filed late in Oct: Sep is carried
-   forward and Oct is the duplicate, so a double ITC claim can't hide.)
+   below every match, the GSTIN check and every same-period pair.
+2. Duplicates, found BEFORE pairing (interim rule B3): the same document as an EARLIER
+   row on the same side (same GSTIN, document type, compatible number, every amount and
+   the date within tolerance; any period). The whole group is held: every copy gets
+   `duplicate_in_books` / `duplicate_in_2b`, and so does the row on the other side that
+   the first copy would have paired with. No partners: input order must never decide
+   which copy is claimed.
 3. Everything else: `missing_in_2b` (books) / `missing_in_books` (2B).
 """
 
@@ -30,15 +36,29 @@ def candidates(
 ) -> Iterable[Pair]:
     limit = paise(tol.amount)
     for b, g, heads, days in compatible_pairs(books, gstr2b):
-        if b.period != g.period:
-            continue
-        if all(h <= limit for h in heads):
-            if days > tol.date_days:
+        amounts_ok = all(h <= limit for h in heads)
+        if b.period == g.period:
+            if not amounts_ok:
+                yield Pair(b, g, MatchStatus.AMOUNT_MISMATCH, MatchMethod.EXACT, Rank.AMOUNT,
+                           (sum(heads), days), reason="amounts differ")  # fmt: skip
+            elif days > tol.match_date_days:
                 yield Pair(b, g, MatchStatus.DATE_MISMATCH, MatchMethod.EXACT, Rank.DATE,
                            (days, sum(heads)), reason=f"dates {days} days apart")  # fmt: skip
-        else:
-            yield Pair(b, g, MatchStatus.AMOUNT_MISMATCH, MatchMethod.EXACT, Rank.AMOUNT,
-                       (sum(heads), days), reason="amounts differ")  # fmt: skip
+            continue
+        cf = MatchMethod.CARRIED_FORWARD
+        where = f"booked in {b.period}, in 2B for {g.period}"
+        if b.period > g.period:
+            yield Pair(b, g, MatchStatus.PROBABLE_MATCH, cf, Rank.CROSS_PERIOD,
+                       (sum(heads), days),
+                       reason=f"{where}: booked after its 2B month; check it wasn't "
+                       "claimed from that 2B already")  # fmt: skip
+        elif not amounts_ok:
+            yield Pair(b, g, MatchStatus.AMOUNT_MISMATCH, cf, Rank.CROSS_PERIOD,
+                       (sum(heads), days), reason=f"{where}; amounts differ")  # fmt: skip
+        elif days > tol.match_date_days:
+            yield Pair(b, g, MatchStatus.DATE_MISMATCH, cf, Rank.CROSS_PERIOD,
+                       (days, sum(heads)),
+                       reason=f"{where}; dates {days} days apart")  # fmt: skip
 
 
 def _first_key(inv: ReconInvoice) -> tuple:
@@ -67,10 +87,16 @@ def duplicates(invoices: Sequence[ReconInvoice], tol: Tolerances) -> dict[str, R
             ):
                 found[inv.id] = other
                 break
+    for row_id, first in found.items():  # point every copy at the group's first row
+        while first.id in found:
+            first = found[first.id]
+        found[row_id] = first
     return found
 
 
-def leftover_status(inv: ReconInvoice, duplicate: bool) -> MatchStatus:
-    if inv.side is Side.BOOKS:
-        return MatchStatus.DUPLICATE_IN_BOOKS if duplicate else MatchStatus.MISSING_IN_2B
-    return MatchStatus.DUPLICATE_IN_2B if duplicate else MatchStatus.MISSING_IN_BOOKS
+def duplicate_status(side: Side) -> MatchStatus:
+    return MatchStatus.DUPLICATE_IN_BOOKS if side is Side.BOOKS else MatchStatus.DUPLICATE_IN_2B
+
+
+def leftover_status(inv: ReconInvoice) -> MatchStatus:
+    return MatchStatus.MISSING_IN_2B if inv.side is Side.BOOKS else MatchStatus.MISSING_IN_BOOKS

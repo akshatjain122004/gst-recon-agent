@@ -9,7 +9,7 @@
 
 | Letters score | FY | Suffix | Result |
 |---|---|---|---|
-| > 90 | no conflict | equal | `matched`, method `fuzzy` |
+| > 90 | no conflict | equal | `probable_match` † |
 | any | conflict | any | `probable_match` |
 | any | — | differs | `probable_match` |
 | any, prefix conflict | — | — | `probable_match` |
@@ -18,14 +18,14 @@
 
 - An FY conflict is never matched, however similar the rest. Dropping this rule gave 44 false matches on `nasty`.
 - A suffix difference is never matched (decision 0009: `45` vs `45A` may be a separate invoice).
-- A fuzzy `matched` needs long, near-identical letters (e.g. `TAXINVOICEMH` vs `TAXINVOICEMN`). None of the standard datasets needs it. It exists because the status rules define it. **Ask a CA** whether such pairs should be `probable_match` instead.
+- † **The fuzzy pass never returns `matched`** (interim answer B6, decision 0014). Even long, near-identical letters (`TAXINVOICEMH` vs `TAXINVOICEMN`) go to review, because a prefix can mean a branch or series. The closest letters still pair first.
 
 **GSTIN check:** compatible number, the **same PAN** but a different GSTIN, and taxable value, total tax and cess within ±₹1 → `gstin_mismatch`. Each tax head isn't compared, because a branch in another state splits the tax differently. Dates aren't checked either: this result is a flag for review, never a match.
 
 **Priority when candidates compete for a row** (`Rank` in `app/recon/model.py`):
 
 ```
-exact match > tax-head mismatch > fuzzy match > GSTIN mismatch > probable match
+exact match > carried forward > tax-head mismatch > GSTIN mismatch > date > amount > probable match > cross-period review pair
 ```
 
 Within a rank, the closer pair wins. Ties are broken by book then 2B (period, position, id).

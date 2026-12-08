@@ -1413,27 +1413,6 @@
           "supprd": "102025",
           "inv": [
             {
-              "inum": "K451",
-              "typ": "R",
-              "dt": "25-09-2025",
-              "val": 14917.00,
-              "pos": "24",
-              "rev": "N",
-              "itcavl": "Y",
-              "diffprcnt": 1,
-              "items": [
-                {
-                  "num": 1,
-                  "rt": 18,
-                  "txval": 12641.35,
-                  "igst": 0.00,
-                  "cgst": 1137.72,
-                  "sgst": 1137.72,
-                  "cess": 0.00
-                }
-              ]
-            },
-            {
               "inum": "K467",
               "typ": "R",
               "dt": "08-10-2025",
@@ -2945,11 +2924,11 @@
         {
           "ctin": "24WDSBG0598M1Z6",
           "trdnm": "KANNAN HARDWARE",
-          "ttldocs": 6,
-          "txval": 275815.40,
+          "ttldocs": 5,
+          "txval": 263174.05,
           "igst": 0.00,
-          "cgst": 20447.80,
-          "sgst": 20447.80,
+          "cgst": 19310.08,
+          "sgst": 19310.08,
           "cess": 0.00
         },
         {
