@@ -22,13 +22,13 @@
 | D5 | Out-of-month date: warning only | Warning |
 | D6 | Irrelevant | Unchanged |
 
-## Conflicts with the code — decision needed (*open*)
+## Conflicts with the code — decided 11 Dec 2026
 
-| # | CA's answer | Code today | Effect of following the CA |
-|---|---|---|---|
-| B1 | Dates may differ, but must be in the **same month** | Any date difference → `date_mismatch` (0014) | Creates new `matched` pairs (different day, same month). Loosens the rule |
-| B2 | Tolerance **₹10 per tax head** | ±₹1 per head, configurable per firm | Creates new `matched` pairs. Can be a firm setting instead of the default |
-| B9 | Filed late **and** amount differs: **keep apart** | Linked across months as `amount_mismatch` (0014) | Back to `missing_in_2b` + `missing_in_books`. No new `matched` |
+| # | CA's answer | Code today | Effect of following the CA | Decision |
+|---|---|---|---|---|
+| B1 | Dates may differ, but must be in the **same month** | Any date difference → `date_mismatch` (0014) | Creates new `matched` pairs (different day, same month). Loosens the rule | **Follow the CA.** Same GSTIN + compatible invoice number + amounts in tolerance + same calendar month → `matched`; a different month → `date_mismatch`. The date difference stays visible in review |
+| B2 | Tolerance **₹10 per tax head** | ±₹1 per head, configurable per firm | Creates new `matched` pairs. Can be a firm setting instead of the default | **Per-firm setting, default stays ±₹1.** This CA's firm sets ₹10 for the pilot |
+| B9 | Filed late **and** amount differs: **keep apart** | Linked across months as `amount_mismatch` (0014) | Back to `missing_in_2b` + `missing_in_books`. No new `matched` | **Follow the CA: keep apart.** Reverses 0014's B9 |
 
 ## Feeds Phase 4
 
