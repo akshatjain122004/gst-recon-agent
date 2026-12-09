@@ -11,7 +11,7 @@
 
 | # | Answer (short) | Change | Where |
 |---|---|---|---|
-| B1 | `matched` needs the exact supplier invoice date. ±3 days only proposes a candidate. | Any date difference → `date_mismatch`. 3 days remains the candidate window for fuzzy pairs and duplicates. | `defaults.MATCH_DATE_DAYS = 0`, `exact.py`, `classify.py` |
+| B1 | *(Replaced by 0015: same calendar month.)* `matched` needs the exact supplier invoice date. ±3 days only proposes a candidate. | Any date difference → `date_mismatch`. 3 days remains the candidate window for fuzzy pairs and duplicates. | `defaults.MATCH_DATE_DAYS = 0`, `exact.py`, `classify.py` |
 | B3 | Mark the entire duplicate group and hold its 2B record. Input order must never decide which copy is claimed. | Every copy, plus the row its first copy would pair with, gets `duplicate_in_*` with no partner. | `engine.py`, `classify.py` |
 | B6 | One letter off in a prefix (`INVKOL/45` vs `INVKQL/45`) → review. A prefix can mean a branch or series. | The fuzzy pass never returns `matched`: those pairs are always `probable_match`. | `fuzzy.py` |
 | B8 | Booked after its 2B month → pair it, but check it wasn't claimed from that 2B already. | Book period later than 2B period → `probable_match`, method `carried_forward`. | `classify.py` |

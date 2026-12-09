@@ -1,10 +1,11 @@
 """Leftovers: what the matching passes couldn't match gets exactly one status.
 
 1. Review pairs (same supplier GSTIN and document type, compatible number):
-   - same period: amounts within tolerance but another invoice date -> `date_mismatch`;
+   - same period: amounts within tolerance but the invoice dates in different calendar
+     months -> `date_mismatch` (CA rule B1, 0015: another day in the same month matches);
      taxable value or a tax head outside tolerance -> `amount_mismatch`.
    - across periods (rules B7-B9, decisions 0014 and 0015), method `carried_forward`:
-     - filed late (2B in a later period) with another date -> `date_mismatch`. With
+     - filed late (2B in a later period) with a date in another month -> `date_mismatch`. With
        other amounts they are kept apart (CA rule B9, 0015): no pair, each side stays
        missing. (Same date and amounts: the exact pass already matched it.)
      - booked after its 2B month -> `probable_match`, whatever the amounts: it may have
@@ -25,7 +26,7 @@ from __future__ import annotations
 from collections import defaultdict
 from collections.abc import Iterable, Sequence
 
-from app.recon.exact import compatible_pairs, head_gaps, paise
+from app.recon.exact import compatible_pairs, head_gaps, paise, same_month
 from app.recon.model import Pair, Rank, ReconInvoice, Side, Tolerances
 from app.recon.normalise import Compatibility, compare
 from app.recon.status import MatchMethod, MatchStatus
@@ -41,9 +42,10 @@ def candidates(
             if not amounts_ok:
                 yield Pair(b, g, MatchStatus.AMOUNT_MISMATCH, MatchMethod.EXACT, Rank.AMOUNT,
                            (sum(heads), days), reason="amounts differ")  # fmt: skip
-            elif days > tol.match_date_days:
+            elif not same_month(b, g):
                 yield Pair(b, g, MatchStatus.DATE_MISMATCH, MatchMethod.EXACT, Rank.DATE,
-                           (days, sum(heads)), reason=f"dates {days} days apart")  # fmt: skip
+                           (days, sum(heads)),
+                           reason=f"dates in different months, {days} days apart")  # fmt: skip
             continue
         cf = MatchMethod.CARRIED_FORWARD
         where = f"booked in {b.period}, in 2B for {g.period}"
@@ -54,10 +56,10 @@ def candidates(
                        "claimed from that 2B already")  # fmt: skip
         elif not amounts_ok:
             continue  # CA rule B9 (decision 0015): filed late AND amounts differ -> apart
-        elif days > tol.match_date_days:
+        elif not same_month(b, g):
             yield Pair(b, g, MatchStatus.DATE_MISMATCH, cf, Rank.CROSS_PERIOD,
                        (days, sum(heads)),
-                       reason=f"{where}; dates {days} days apart")  # fmt: skip
+                       reason=f"{where}; dates in different months, {days} days apart")  # fmt: skip
 
 
 def _first_key(inv: ReconInvoice) -> tuple:

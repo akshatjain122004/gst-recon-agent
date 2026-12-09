@@ -1129,27 +1129,6 @@
               ]
             },
             {
-              "inum": "668",
-              "typ": "R",
-              "dt": "06-10-2025",
-              "val": 994.00,
-              "pos": "23",
-              "rev": "N",
-              "itcavl": "Y",
-              "diffprcnt": 1,
-              "items": [
-                {
-                  "num": 1,
-                  "rt": 18,
-                  "txval": 842.23,
-                  "igst": 151.60,
-                  "cgst": 0.00,
-                  "sgst": 0.00,
-                  "cess": 0.00
-                }
-              ]
-            },
-            {
               "inum": "671",
               "typ": "R",
               "dt": "06-10-2025",
@@ -3009,9 +2988,9 @@
         {
           "ctin": "18QFDHA9678J1Z1",
           "trdnm": "SINGHAL ENTERPRISES",
-          "ttldocs": 26,
-          "txval": 1889026.71,
-          "igst": 254721.14,
+          "ttldocs": 25,
+          "txval": 1888184.48,
+          "igst": 254569.54,
           "cgst": 0.00,
           "sgst": 0.00,
           "cess": 0.00

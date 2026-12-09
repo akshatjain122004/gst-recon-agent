@@ -93,27 +93,6 @@
           "supprd": "092025",
           "inv": [
             {
-              "inum": "INV/24-25/95235",
-              "typ": "R",
-              "dt": "15-09-2025",
-              "val": 94928.00,
-              "pos": "23",
-              "rev": "N",
-              "itcavl": "Y",
-              "diffprcnt": 1,
-              "items": [
-                {
-                  "num": 1,
-                  "rt": 18,
-                  "txval": 80447.54,
-                  "igst": 14480.56,
-                  "cgst": 0.00,
-                  "sgst": 0.00,
-                  "cess": 0.00
-                }
-              ]
-            },
-            {
               "inum": "231",
               "typ": "R",
               "dt": "20-09-2025",
@@ -292,30 +271,6 @@
               ]
             },
             {
-              "inum": "TI/25-26/0232",
-              "typ": "R",
-              "dt": "10-09-2025",
-              "val": 769.00,
-              "pos": "23",
-              "rev": "N",
-              "itcavl": "Y",
-              "diffprcnt": 1,
-              "srctyp": "e-Invoice",
-              "irn": "51f3880370285a448893456d78db5fb740753cd15258b625f42a4d69a95b12ba",
-              "irngendate": "10-09-2025",
-              "items": [
-                {
-                  "num": 1,
-                  "rt": 28,
-                  "txval": 549.62,
-                  "igst": 153.89,
-                  "cgst": 0.00,
-                  "sgst": 0.00,
-                  "cess": 65.95
-                }
-              ]
-            },
-            {
               "inum": "TI/25-26/0244",
               "typ": "R",
               "dt": "11-09-2025",
@@ -333,30 +288,6 @@
                   "rt": 3,
                   "txval": 2265.77,
                   "igst": 67.97,
-                  "cgst": 0.00,
-                  "sgst": 0.00,
-                  "cess": 0.00
-                }
-              ]
-            },
-            {
-              "inum": "TI/25-26/0266",
-              "typ": "R",
-              "dt": "11-09-2025",
-              "val": 238633.00,
-              "pos": "23",
-              "rev": "N",
-              "itcavl": "Y",
-              "diffprcnt": 1,
-              "srctyp": "e-Invoice",
-              "irn": "6bb0a51c875c02faae5ef56b794554dee2d9b78092194b96b9b7ec3aba5aa8a1",
-              "irngendate": "11-09-2025",
-              "items": [
-                {
-                  "num": 1,
-                  "rt": 5,
-                  "txval": 227269.77,
-                  "igst": 11363.49,
                   "cgst": 0.00,
                   "sgst": 0.00,
                   "cess": 0.00
@@ -405,54 +336,6 @@
                   "rt": 5,
                   "txval": 272650.35,
                   "igst": 13632.52,
-                  "cgst": 0.00,
-                  "sgst": 0.00,
-                  "cess": 0.00
-                }
-              ]
-            },
-            {
-              "inum": "INV/24-25/91061",
-              "typ": "R",
-              "dt": "13-09-2025",
-              "val": 3468.00,
-              "pos": "23",
-              "rev": "N",
-              "itcavl": "Y",
-              "diffprcnt": 1,
-              "srctyp": "e-Invoice",
-              "irn": "b58bcaa08f3bce63ca42a3548d9ab7eb7d86bcbcfacd76d8cac19aa1163f178c",
-              "irngendate": "13-09-2025",
-              "items": [
-                {
-                  "num": 1,
-                  "rt": 18,
-                  "txval": 2938.62,
-                  "igst": 528.95,
-                  "cgst": 0.00,
-                  "sgst": 0.00,
-                  "cess": 0.00
-                }
-              ]
-            },
-            {
-              "inum": "TI/25-26/0315",
-              "typ": "R",
-              "dt": "14-09-2025",
-              "val": 2631.00,
-              "pos": "23",
-              "rev": "N",
-              "itcavl": "Y",
-              "diffprcnt": 1,
-              "srctyp": "e-Invoice",
-              "irn": "664f67309c67ccd7428ec5976242478378dbef8e7171d0ef7443b283c6c5a1b8",
-              "irngendate": "14-09-2025",
-              "items": [
-                {
-                  "num": 1,
-                  "rt": 5,
-                  "txval": 2505.98,
-                  "igst": 125.30,
                   "cgst": 0.00,
                   "sgst": 0.00,
                   "cess": 0.00
@@ -741,10 +624,10 @@
               ]
             },
             {
-              "inum": "GST-092625",
+              "inum": "INV/24-25/93551",
               "typ": "R",
-              "dt": "24-09-2025",
-              "val": 184334.00,
+              "dt": "25-09-2025",
+              "val": 16890.00,
               "pos": "23",
               "rev": "N",
               "itcavl": "Y",
@@ -753,8 +636,8 @@
                 {
                   "num": 1,
                   "rt": 18,
-                  "txval": 156215.25,
-                  "igst": 28118.75,
+                  "txval": 14313.38,
+                  "igst": 2576.41,
                   "cgst": 0.00,
                   "sgst": 0.00,
                   "cess": 0.00
@@ -832,6 +715,30 @@
           "supfildt": "11-10-2025",
           "supprd": "092025",
           "inv": [
+            {
+              "inum": "D92734",
+              "typ": "R",
+              "dt": "01-09-2025",
+              "val": 152804.00,
+              "pos": "23",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "295f8ecf8154d24aa350679b35695c338c1f79f429eadf46831f6ee3a13d3f2b",
+              "irngendate": "01-09-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 129495.13,
+                  "igst": 23309.12,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                }
+              ]
+            },
             {
               "inum": "41",
               "typ": "R",
@@ -960,10 +867,10 @@
               ]
             },
             {
-              "inum": "404",
+              "inum": "TAX-091301",
               "typ": "R",
-              "dt": "06-09-2025",
-              "val": 8354.00,
+              "dt": "03-09-2025",
+              "val": 91040.00,
               "pos": "23",
               "rev": "N",
               "itcavl": "Y",
@@ -972,8 +879,8 @@
                 {
                   "num": 1,
                   "rt": 18,
-                  "txval": 7079.63,
-                  "igst": 1274.33,
+                  "txval": 77152.56,
+                  "igst": 13887.46,
                   "cgst": 0.00,
                   "sgst": 0.00,
                   "cess": 0.00
@@ -1016,6 +923,27 @@
                   "rt": 18,
                   "txval": 934.84,
                   "igst": 168.27,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "454",
+              "typ": "R",
+              "dt": "15-09-2025",
+              "val": 66651.00,
+              "pos": "23",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 56484.18,
+                  "igst": 10167.15,
                   "cgst": 0.00,
                   "sgst": 0.00,
                   "cess": 0.00
@@ -1138,10 +1066,10 @@
               ]
             },
             {
-              "inum": "T90132",
+              "inum": "E129",
               "typ": "R",
-              "dt": "05-09-2025",
-              "val": 99004.00,
+              "dt": "09-09-2025",
+              "val": 13706.00,
               "pos": "23",
               "rev": "N",
               "itcavl": "Y",
@@ -1149,11 +1077,11 @@
               "items": [
                 {
                   "num": 1,
-                  "rt": 18,
-                  "txval": 83901.34,
+                  "rt": 0,
+                  "txval": 13706.49,
                   "igst": 0.00,
-                  "cgst": 7551.12,
-                  "sgst": 7551.12,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
                   "cess": 0.00
                 }
               ]
@@ -1301,27 +1229,6 @@
               ]
             },
             {
-              "inum": "266",
-              "typ": "R",
-              "dt": "27-09-2025",
-              "val": 1406.00,
-              "pos": "23",
-              "rev": "N",
-              "itcavl": "Y",
-              "diffprcnt": 1,
-              "items": [
-                {
-                  "num": 1,
-                  "rt": 0,
-                  "txval": 1406.13,
-                  "igst": 0.00,
-                  "cgst": 0.00,
-                  "sgst": 0.00,
-                  "cess": 0.00
-                }
-              ]
-            },
-            {
               "inum": "267",
               "typ": "R",
               "dt": "29-09-2025",
@@ -1444,27 +1351,6 @@
               ]
             },
             {
-              "inum": "C295",
-              "typ": "R",
-              "dt": "03-09-2025",
-              "val": 15735.00,
-              "pos": "23",
-              "rev": "N",
-              "itcavl": "Y",
-              "diffprcnt": 1,
-              "items": [
-                {
-                  "num": 1,
-                  "rt": 18,
-                  "txval": 13334.83,
-                  "igst": 0.00,
-                  "cgst": 1200.13,
-                  "sgst": 1200.13,
-                  "cess": 0.00
-                }
-              ]
-            },
-            {
               "inum": "C310",
               "typ": "R",
               "dt": "07-09-2025",
@@ -1546,10 +1432,10 @@
               ]
             },
             {
-              "inum": "C330",
+              "inum": "C347",
               "typ": "R",
               "dt": "09-09-2025",
-              "val": 47426.00,
+              "val": 22174.00,
               "pos": "23",
               "rev": "N",
               "itcavl": "Y",
@@ -1558,40 +1444,10 @@
                 {
                   "num": 1,
                   "rt": 5,
-                  "txval": 1451.34,
+                  "txval": 21118.08,
                   "igst": 0.00,
-                  "cgst": 36.28,
-                  "sgst": 36.28,
-                  "cess": 0.00
-                },
-                {
-                  "num": 2,
-                  "rt": 18,
-                  "txval": 38899.92,
-                  "igst": 0.00,
-                  "cgst": 3500.99,
-                  "sgst": 3500.99,
-                  "cess": 0.00
-                }
-              ]
-            },
-            {
-              "inum": "C355",
-              "typ": "R",
-              "dt": "09-09-2025",
-              "val": 9612.00,
-              "pos": "23",
-              "rev": "N",
-              "itcavl": "Y",
-              "diffprcnt": 1,
-              "items": [
-                {
-                  "num": 1,
-                  "rt": 18,
-                  "txval": 8145.64,
-                  "igst": 0.00,
-                  "cgst": 733.11,
-                  "sgst": 733.11,
+                  "cgst": 527.95,
+                  "sgst": 527.95,
                   "cess": 0.00
                 }
               ]
@@ -1639,10 +1495,10 @@
               ]
             },
             {
-              "inum": "C408",
+              "inum": "C386",
               "typ": "R",
               "dt": "11-09-2025",
-              "val": 25584.00,
+              "val": 1583.00,
               "pos": "23",
               "rev": "N",
               "itcavl": "Y",
@@ -1651,10 +1507,31 @@
                 {
                   "num": 1,
                   "rt": 18,
-                  "txval": 21681.21,
+                  "txval": 1341.54,
                   "igst": 0.00,
-                  "cgst": 1951.31,
-                  "sgst": 1951.31,
+                  "cgst": 120.74,
+                  "sgst": 120.74,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "C386",
+              "typ": "R",
+              "dt": "11-09-2025",
+              "val": 1583.00,
+              "pos": "23",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 1341.54,
+                  "igst": 0.00,
+                  "cgst": 120.74,
+                  "sgst": 120.74,
                   "cess": 0.00
                 }
               ]
@@ -1676,6 +1553,48 @@
                   "igst": 0.00,
                   "cgst": 20.71,
                   "sgst": 20.71,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "C431",
+              "typ": "R",
+              "dt": "13-09-2025",
+              "val": 432865.00,
+              "pos": "23",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 412252.54,
+                  "igst": 0.00,
+                  "cgst": 10306.31,
+                  "sgst": 10306.31,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "C431",
+              "typ": "R",
+              "dt": "13-09-2025",
+              "val": 432865.00,
+              "pos": "23",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 5,
+                  "txval": 412252.54,
+                  "igst": 0.00,
+                  "cgst": 10306.31,
+                  "sgst": 10306.31,
                   "cess": 0.00
                 }
               ]
@@ -2005,27 +1924,6 @@
               ]
             },
             {
-              "inum": "C570",
-              "typ": "R",
-              "dt": "30-09-2025",
-              "val": 175896.00,
-              "pos": "23",
-              "rev": "N",
-              "itcavl": "Y",
-              "diffprcnt": 1,
-              "items": [
-                {
-                  "num": 1,
-                  "rt": 18,
-                  "txval": 149064.33,
-                  "igst": 0.00,
-                  "cgst": 13415.79,
-                  "sgst": 13415.79,
-                  "cess": 0.00
-                }
-              ]
-            },
-            {
               "inum": "C580",
               "typ": "R",
               "dt": "30-09-2025",
@@ -2189,6 +2087,27 @@
               ]
             },
             {
+              "inum": "T95843",
+              "typ": "R",
+              "dt": "23-09-2025",
+              "val": 212967.00,
+              "pos": "23",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 180480.60,
+                  "igst": 0.00,
+                  "cgst": 16243.25,
+                  "sgst": 16243.25,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
               "inum": "2025-26/376",
               "typ": "R",
               "dt": "26-09-2025",
@@ -2208,6 +2127,27 @@
                   "cess": 0.00
                 }
               ]
+            },
+            {
+              "inum": "T90135",
+              "typ": "R",
+              "dt": "26-09-2025",
+              "val": 99004.00,
+              "pos": "23",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 83901.34,
+                  "igst": 0.00,
+                  "cgst": 7551.12,
+                  "sgst": 7551.12,
+                  "cess": 0.00
+                }
+              ]
             }
           ]
         },
@@ -2217,27 +2157,6 @@
           "supfildt": "09-10-2025",
           "supprd": "092025",
           "inv": [
-            {
-              "inum": "TAX-094841",
-              "typ": "R",
-              "dt": "05-09-2025",
-              "val": 217370.00,
-              "pos": "23",
-              "rev": "N",
-              "itcavl": "Y",
-              "diffprcnt": 1,
-              "items": [
-                {
-                  "num": 1,
-                  "rt": 18,
-                  "txval": 184211.87,
-                  "igst": 0.00,
-                  "cgst": 16579.07,
-                  "sgst": 16579.07,
-                  "cess": 0.00
-                }
-              ]
-            },
             {
               "inum": "TAX-0077",
               "typ": "R",
@@ -2294,6 +2213,27 @@
                   "igst": 0.00,
                   "cgst": 575.47,
                   "sgst": 575.47,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "E92472",
+              "typ": "R",
+              "dt": "22-09-2025",
+              "val": 232837.00,
+              "pos": "23",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 197319.81,
+                  "igst": 0.00,
+                  "cgst": 17758.78,
+                  "sgst": 17758.78,
                   "cess": 0.00
                 }
               ]
@@ -2359,30 +2299,6 @@
                   "cess": 0.00
                 }
               ]
-            },
-            {
-              "inum": "R244",
-              "typ": "R",
-              "dt": "30-09-2025",
-              "val": 12964.00,
-              "pos": "23",
-              "rev": "N",
-              "itcavl": "Y",
-              "diffprcnt": 1,
-              "srctyp": "e-Invoice",
-              "irn": "96afc00176128c767b36da9e915d24b31f592de982e3a57a57d2f7652b9e25b2",
-              "irngendate": "30-09-2025",
-              "items": [
-                {
-                  "num": 1,
-                  "rt": 5,
-                  "txval": 12346.21,
-                  "igst": 0.00,
-                  "cgst": 308.66,
-                  "sgst": 308.66,
-                  "cess": 0.00
-                }
-              ]
             }
           ]
         },
@@ -2441,25 +2357,25 @@
               ]
             },
             {
-              "inum": "M97053",
+              "inum": "GST/25-26/0093",
               "typ": "R",
-              "dt": "09-09-2025",
-              "val": 143347.00,
+              "dt": "08-09-2025",
+              "val": 12992.00,
               "pos": "23",
               "rev": "N",
               "itcavl": "Y",
               "diffprcnt": 1,
               "srctyp": "e-Invoice",
-              "irn": "87a7821fd80c6827b132ade77afc17694735204aed3b685b1460ef89d5d8acd2",
-              "irngendate": "09-09-2025",
+              "irn": "b586a2b686b636c8fb39886e10d01f1da9d7bf881af2da6ab206b0f48f5cf247",
+              "irngendate": "08-09-2025",
               "items": [
                 {
                   "num": 1,
                   "rt": 18,
-                  "txval": 121480.24,
+                  "txval": 11010.53,
                   "igst": 0.00,
-                  "cgst": 10933.22,
-                  "sgst": 10933.22,
+                  "cgst": 990.95,
+                  "sgst": 990.95,
                   "cess": 0.00
                 }
               ]
@@ -2496,6 +2412,27 @@
           "supfildt": "10-10-2025",
           "supprd": "092025",
           "inv": [
+            {
+              "inum": "INV-0252",
+              "typ": "R",
+              "dt": "04-09-2025",
+              "val": 1978.00,
+              "pos": "23",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 1676.09,
+                  "igst": 0.00,
+                  "cgst": 150.85,
+                  "sgst": 150.85,
+                  "cess": 0.00
+                }
+              ]
+            },
             {
               "inum": "INV-0264",
               "typ": "R",
@@ -2578,10 +2515,10 @@
               ]
             },
             {
-              "inum": "INV-0297",
+              "inum": "INV-0303",
               "typ": "R",
               "dt": "21-09-2025",
-              "val": 459536.00,
+              "val": 318511.00,
               "pos": "23",
               "rev": "N",
               "itcavl": "Y",
@@ -2589,11 +2526,11 @@
               "items": [
                 {
                   "num": 1,
-                  "rt": 18,
-                  "txval": 389437.37,
+                  "rt": 0,
+                  "txval": 318510.90,
                   "igst": 0.00,
-                  "cgst": 35049.36,
-                  "sgst": 35049.36,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
                   "cess": 0.00
                 }
               ]
@@ -2888,9 +2825,9 @@
         {
           "ctin": "10CGHPR8414Z1ZF",
           "trdnm": "SAINI RAMAKRISHNAN PHARMA",
-          "ttldocs": 3,
-          "txval": 125762.57,
-          "igst": 32384.31,
+          "ttldocs": 2,
+          "txval": 45315.03,
+          "igst": 17903.75,
           "cgst": 0.00,
           "sgst": 0.00,
           "cess": 0.00
@@ -2908,19 +2845,19 @@
         {
           "ctin": "10HKAAZ0942B1ZF",
           "trdnm": "NAGI PHARMA",
-          "ttldocs": 15,
-          "txval": 859601.91,
-          "igst": 80965.93,
+          "ttldocs": 11,
+          "txval": 626337.92,
+          "igst": 68794.30,
           "cgst": 0.00,
           "sgst": 0.00,
-          "cess": 65.95
+          "cess": 0.00
         },
         {
           "ctin": "10ZZXPF1565O1Z9",
           "trdnm": "SHREE KUNDA ENTERPRISES",
           "ttldocs": 12,
-          "txval": 1161967.40,
-          "igst": 141498.08,
+          "txval": 1020065.53,
+          "igst": 115955.74,
           "cgst": 0.00,
           "sgst": 0.00,
           "cess": 0.00
@@ -2928,9 +2865,9 @@
         {
           "ctin": "13CXATF2574I1ZI",
           "trdnm": "SHREE BARMAN & SONS",
-          "ttldocs": 2,
-          "txval": 649380.22,
-          "igst": 116888.44,
+          "ttldocs": 3,
+          "txval": 778875.35,
+          "igst": 140197.56,
           "cgst": 0.00,
           "sgst": 0.00,
           "cess": 0.00
@@ -2948,9 +2885,9 @@
         {
           "ctin": "18CWJTP6447D1ZY",
           "trdnm": "BAL AGENCIES",
-          "ttldocs": 6,
-          "txval": 375724.21,
-          "igst": 56487.28,
+          "ttldocs": 7,
+          "txval": 502281.32,
+          "igst": 79267.56,
           "cgst": 0.00,
           "sgst": 0.00,
           "cess": 0.00
@@ -2969,10 +2906,10 @@
           "ctin": "23EKPCC9225V1Z0",
           "trdnm": "BUTALA ENTERPRISES",
           "ttldocs": 3,
-          "txval": 128575.86,
+          "txval": 58381.01,
           "igst": 0.00,
-          "cgst": 13731.57,
-          "sgst": 13731.57,
+          "cgst": 6180.45,
+          "sgst": 6180.45,
           "cess": 0.00
         },
         {
@@ -2988,8 +2925,8 @@
         {
           "ctin": "23NBLBS4921E1Z6",
           "trdnm": "SHREE RAMASWAMY TRADERS",
-          "ttldocs": 6,
-          "txval": 174923.36,
+          "ttldocs": 5,
+          "txval": 173517.23,
           "igst": 0.00,
           "cgst": 13946.38,
           "sgst": 13946.38,
@@ -2999,10 +2936,10 @@
           "ctin": "23PIUBW1478S1ZD",
           "trdnm": "TRIVEDI DUGAL STEEL",
           "ttldocs": 31,
-          "txval": 1953334.01,
+          "txval": 2569062.98,
           "igst": 0.00,
-          "cgst": 144873.88,
-          "sgst": 144873.88,
+          "cgst": 145418.32,
+          "sgst": 145418.32,
           "cess": 0.00
         },
         {
@@ -3018,51 +2955,51 @@
         {
           "ctin": "23TNZHU1315R1Z2",
           "trdnm": "WALIA TRADERS",
-          "ttldocs": 6,
-          "txval": 276747.31,
+          "ttldocs": 8,
+          "txval": 541129.25,
           "igst": 0.00,
-          "cgst": 18528.80,
-          "sgst": 18528.80,
+          "cgst": 42323.17,
+          "sgst": 42323.17,
           "cess": 0.00
         },
         {
           "ctin": "23UQFAZ0145K1Z0",
           "trdnm": "MAGAR BAL DISTRIBUTORS",
           "ttldocs": 4,
-          "txval": 420612.57,
+          "txval": 433720.51,
           "igst": 0.00,
-          "cgst": 29035.95,
-          "sgst": 29035.95,
+          "cgst": 30215.66,
+          "sgst": 30215.66,
           "cess": 163.08
         },
         {
           "ctin": "23VNWJK1838Q1ZY",
           "trdnm": "GOEL RAU PHARMA",
-          "ttldocs": 2,
-          "txval": 194627.35,
+          "ttldocs": 1,
+          "txval": 182281.14,
           "igst": 0.00,
-          "cgst": 4865.69,
-          "sgst": 4865.69,
+          "cgst": 4557.03,
+          "sgst": 4557.03,
           "cess": 0.00
         },
         {
           "ctin": "23ZKRJA3373O1ZH",
           "trdnm": "KUNDA ENTERPRISES",
           "ttldocs": 4,
-          "txval": 219016.30,
+          "txval": 108546.59,
           "igst": 0.00,
-          "cgst": 21438.85,
-          "sgst": 21438.85,
+          "cgst": 11496.58,
+          "sgst": 11496.58,
           "cess": 4390.99
         },
         {
           "ctin": "23ZRYGX8908H1ZO",
           "trdnm": "DUGAL BAIL TEXTILES",
-          "ttldocs": 5,
-          "txval": 650817.90,
+          "ttldocs": 6,
+          "txval": 581567.52,
           "igst": 0.00,
-          "cgst": 54421.78,
-          "sgst": 54421.78,
+          "cgst": 19523.27,
+          "sgst": 19523.27,
           "cess": 0.00
         },
         {

@@ -127,16 +127,33 @@ def test_never_matched(book: ReconInvoice) -> None:
     assert out["G1"].status is not M.MATCHED
 
 
-@pytest.mark.parametrize("days", [1, 3])
-def test_any_date_difference_is_a_date_mismatch_not_a_match(days: int) -> None:
-    """Interim rule B1: matched needs the same invoice date; a few days apart is review."""
+@pytest.mark.parametrize("days", [1, 3, 15, -9])
+def test_another_day_in_the_same_month_is_matched(days: int) -> None:
+    """CA rule B1 (decision 0015): dates may differ within the same calendar month."""
     out = reconcile([inv("B1", on=DAY + timedelta(days=days)), inv("G1")])
-    assert_pair(out, "B1", "G1", M.DATE_MISMATCH)
+    assert_pair(out, "B1", "G1", M.MATCHED)
 
 
-def test_date_beyond_tolerance_is_not_matched() -> None:
-    out = reconcile([inv("B1", on=DAY + timedelta(days=4)), inv("G1")])
-    assert by_id(out)["B1"].status is not M.MATCHED
+@pytest.mark.parametrize(
+    ("book_day", "g_day"),
+    [
+        (date(2025, 9, 30), date(2025, 10, 1)),  # one day apart, across a month end
+        (date(2025, 10, 31), date(2025, 11, 1)),
+        (date(2024, 10, 10), date(2025, 10, 10)),  # same day and month, another year
+    ],
+)
+def test_another_month_is_never_matched(book_day: date, g_day: date) -> None:
+    """CA rule B1: a different calendar month is a date_mismatch for review."""
+    out = reconcile([inv("B1", on=book_day), inv("G1", on=g_day)])
+    r = by_id(out)
+    assert r["B1"].status is not M.MATCHED
+    assert r["G1"].status is not M.MATCHED
+
+
+def test_the_closer_date_wins_within_the_month() -> None:
+    far = inv("B0", order=1, on=DAY - timedelta(days=8))
+    out = reconcile([far, inv("B1", order=2), inv("G1")])
+    assert_pair(out, "B1", "G1", M.MATCHED)
 
 
 def test_igst_against_cgst_sgst_with_the_same_total_is_a_tax_head_mismatch() -> None:

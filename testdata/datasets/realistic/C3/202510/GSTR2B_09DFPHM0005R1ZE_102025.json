@@ -55,27 +55,6 @@
               ]
             },
             {
-              "inum": "INV/24-25/97111",
-              "typ": "R",
-              "dt": "02-10-2025",
-              "val": 66672.00,
-              "pos": "09",
-              "rev": "N",
-              "itcavl": "Y",
-              "diffprcnt": 1,
-              "items": [
-                {
-                  "num": 1,
-                  "rt": 18,
-                  "txval": 56501.44,
-                  "igst": 10170.26,
-                  "cgst": 0.00,
-                  "sgst": 0.00,
-                  "cess": 0.00
-                }
-              ]
-            },
-            {
               "inum": "BILL/25-26/0579",
               "typ": "R",
               "dt": "10-10-2025",
@@ -381,10 +360,10 @@
           "supprd": "102025",
           "inv": [
             {
-              "inum": "BILL/25-26/0465",
+              "inum": "BILL/25-26/0533",
               "typ": "R",
-              "dt": "12-09-2025",
-              "val": 19471.00,
+              "dt": "02-10-2025",
+              "val": 86889.00,
               "pos": "09",
               "rev": "N",
               "itcavl": "Y",
@@ -392,11 +371,11 @@
               "items": [
                 {
                   "num": 1,
-                  "rt": 12,
-                  "txval": 17384.78,
+                  "rt": 5,
+                  "txval": 82750.96,
                   "igst": 0.00,
-                  "cgst": 1043.09,
-                  "sgst": 1043.09,
+                  "cgst": 2068.77,
+                  "sgst": 2068.77,
                   "cess": 0.00
                 }
               ]
@@ -439,6 +418,27 @@
                   "igst": 0.00,
                   "cgst": 7393.58,
                   "sgst": 7393.58,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "BILL/25-26/0559",
+              "typ": "R",
+              "dt": "16-10-2025",
+              "val": 452013.00,
+              "pos": "09",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 40,
+                  "txval": 322866.12,
+                  "igst": 0.00,
+                  "cgst": 64573.22,
+                  "sgst": 64573.22,
                   "cess": 0.00
                 }
               ]
@@ -814,6 +814,27 @@
                   "igst": 0.00,
                   "cgst": 8552.35,
                   "sgst": 8552.35,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
+              "inum": "INV/24-25/91211",
+              "typ": "R",
+              "dt": "10-10-2025",
+              "val": 117383.00,
+              "pos": "09",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 99476.79,
+                  "igst": 0.00,
+                  "cgst": 8952.91,
+                  "sgst": 8952.91,
                   "cess": 0.00
                 }
               ]
@@ -1320,27 +1341,6 @@
                   "igst": 0.00,
                   "cgst": 114.74,
                   "sgst": 114.74,
-                  "cess": 0.00
-                }
-              ]
-            },
-            {
-              "inum": "BILL-0705",
-              "typ": "R",
-              "dt": "13-10-2025",
-              "val": 95211.00,
-              "pos": "09",
-              "rev": "N",
-              "itcavl": "Y",
-              "diffprcnt": 1,
-              "items": [
-                {
-                  "num": 1,
-                  "rt": 40,
-                  "txval": 68007.91,
-                  "igst": 0.00,
-                  "cgst": 13601.58,
-                  "sgst": 13601.58,
                   "cess": 0.00
                 }
               ]
@@ -1937,6 +1937,27 @@
           "supprd": "102025",
           "inv": [
             {
+              "inum": "INV/25-26/0112",
+              "typ": "R",
+              "dt": "18-09-2025",
+              "val": 279781.00,
+              "pos": "09",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 237102.40,
+                  "igst": 0.00,
+                  "cgst": 21339.22,
+                  "sgst": 21339.22,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
               "inum": "INV/25-26/0140",
               "typ": "R",
               "dt": "08-10-2025",
@@ -2214,27 +2235,6 @@
               ]
             },
             {
-              "inum": "GST-096071",
-              "typ": "R",
-              "dt": "10-10-2025",
-              "val": 185004.00,
-              "pos": "09",
-              "rev": "N",
-              "itcavl": "Y",
-              "diffprcnt": 1,
-              "items": [
-                {
-                  "num": 1,
-                  "rt": 18,
-                  "txval": 156782.95,
-                  "igst": 0.00,
-                  "cgst": 14110.47,
-                  "sgst": 14110.47,
-                  "cess": 0.00
-                }
-              ]
-            },
-            {
               "inum": "68",
               "typ": "R",
               "dt": "11-10-2025",
@@ -2345,6 +2345,38 @@
                   "igst": 0.00,
                   "cgst": 40.44,
                   "sgst": 40.44,
+                  "cess": 0.00
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ctin": "18FHTTI9546N1ZW",
+          "trdnm": "SHUKLA INDUSTRIES",
+          "supfildt": "12-11-2025",
+          "supprd": "102025",
+          "inv": [
+            {
+              "inum": "INV-093221",
+              "typ": "R",
+              "dt": "07-10-2025",
+              "val": 176796.00,
+              "pos": "09",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "srctyp": "e-Invoice",
+              "irn": "310e82163c2b0fe4ffe6464e21cc67b564419595f02652a881ef7b27a7439dd0",
+              "irngendate": "07-10-2025",
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 149827.20,
+                  "igst": 26968.90,
+                  "cgst": 0.00,
+                  "sgst": 0.00,
                   "cess": 0.00
                 }
               ]
@@ -2822,9 +2854,9 @@
         {
           "ctin": "03RCKJB3189R1Z2",
           "trdnm": "PALLA & SONS",
-          "ttldocs": 10,
-          "txval": 717318.73,
-          "igst": 113183.96,
+          "ttldocs": 9,
+          "txval": 660817.29,
+          "igst": 103013.70,
           "cgst": 0.00,
           "sgst": 0.00,
           "cess": 0.00
@@ -2862,11 +2894,11 @@
         {
           "ctin": "09GTQLM2070O1Z1",
           "trdnm": "CHOUDHRY HORA HARDWARE",
-          "ttldocs": 9,
-          "txval": 314912.79,
+          "ttldocs": 10,
+          "txval": 703145.09,
           "igst": 0.00,
-          "cgst": 21247.05,
-          "sgst": 21247.05,
+          "cgst": 86845.95,
+          "sgst": 86845.95,
           "cess": 0.00
         },
         {
@@ -2892,21 +2924,21 @@
         {
           "ctin": "09OQYJD7334O1ZV",
           "trdnm": "SHREE THAMAN TRADERS",
-          "ttldocs": 3,
-          "txval": 789244.86,
+          "ttldocs": 4,
+          "txval": 888721.65,
           "igst": 0.00,
-          "cgst": 48509.57,
-          "sgst": 48509.57,
+          "cgst": 57462.48,
+          "sgst": 57462.48,
           "cess": 0.00
         },
         {
           "ctin": "09RRCBA1542G1ZN",
           "trdnm": "KHOSLA PAPER MART",
-          "ttldocs": 45,
-          "txval": 3571878.77,
+          "ttldocs": 44,
+          "txval": 3503870.86,
           "igst": 0.00,
-          "cgst": 214274.72,
-          "sgst": 214274.72,
+          "cgst": 200673.14,
+          "sgst": 200673.14,
           "cess": 0.00
         },
         {
@@ -2932,11 +2964,11 @@
         {
           "ctin": "09VWJFP7743L1ZP",
           "trdnm": "SHREE RAMAKRISHNAN TEXTILES",
-          "ttldocs": 4,
-          "txval": 665072.18,
+          "ttldocs": 5,
+          "txval": 902174.58,
           "igst": 0.00,
-          "cgst": 59812.90,
-          "sgst": 59812.90,
+          "cgst": 81152.12,
+          "sgst": 81152.12,
           "cess": 0.00
         },
         {
@@ -2952,11 +2984,11 @@
         {
           "ctin": "09ZVIHN0306R1ZX",
           "trdnm": "BUCH ENTERPRISES",
-          "ttldocs": 5,
-          "txval": 304261.33,
+          "ttldocs": 4,
+          "txval": 147478.38,
           "igst": 0.00,
-          "cgst": 25972.30,
-          "sgst": 25972.30,
+          "cgst": 11861.83,
+          "sgst": 11861.83,
           "cess": 0.00
         },
         {
@@ -2967,6 +2999,16 @@
           "igst": 0.00,
           "cgst": 66.56,
           "sgst": 66.56,
+          "cess": 0.00
+        },
+        {
+          "ctin": "18FHTTI9546N1ZW",
+          "trdnm": "SHUKLA INDUSTRIES",
+          "ttldocs": 1,
+          "txval": 149827.20,
+          "igst": 26968.90,
+          "cgst": 0.00,
+          "sgst": 0.00,
           "cess": 0.00
         },
         {

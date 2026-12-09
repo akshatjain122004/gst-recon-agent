@@ -1,7 +1,7 @@
 """Cross-period carry-forward and classification of leftovers (phase 3.5)."""
 
 from collections import Counter
-from datetime import timedelta
+from datetime import date, timedelta
 
 import pytest
 
@@ -46,11 +46,21 @@ def test_filed_late_with_another_amount_is_kept_apart() -> None:
     assert (r["B1"].status, r["G1"].status) == (M.MISSING_IN_2B, M.MISSING_IN_BOOKS)
 
 
-def test_filed_late_with_another_date_is_a_date_mismatch_across_periods() -> None:
+def test_filed_late_with_another_day_in_the_same_month_is_matched() -> None:
+    """CA rule B1 across periods: a different day in the same month still matches."""
     out = reconcile(
         [inv("B1", period="202509", on=SEP_DAY), inv("G1", on=SEP_DAY + timedelta(days=2))]
     )
+    assert_pair(out, "B1", "G1", M.MATCHED)
+    assert by_id(out)["B1"].method is MatchMethod.CARRIED_FORWARD
+
+
+def test_filed_late_with_a_date_in_another_month_is_a_date_mismatch_across_periods() -> None:
+    out = reconcile(
+        [inv("B1", period="202509", on=date(2025, 9, 30)), inv("G1", on=date(2025, 10, 1))]
+    )
     assert_pair(out, "B1", "G1", M.DATE_MISMATCH)
+    assert by_id(out)["B1"].method is MatchMethod.CARRIED_FORWARD
 
 
 def test_same_period_match_beats_carry_forward() -> None:
@@ -78,8 +88,8 @@ def test_amount_mismatch_needs_same_supplier_and_compatible_number(change: dict)
     assert_unpaired(out, "B1", "G1")
 
 
-def test_date_beyond_tolerance_is_a_date_mismatch() -> None:
-    out = reconcile([inv("B1", on=DAY + timedelta(days=10)), inv("G1")])
+def test_date_in_another_month_is_a_date_mismatch() -> None:
+    out = reconcile([inv("B1", on=date(2025, 9, 28)), inv("G1")])
     assert_pair(out, "B1", "G1", M.DATE_MISMATCH)
 
 
@@ -198,3 +208,25 @@ def test_nasty_accuracy_floor() -> None:
 
 def test_accuracy_floor_is_enforced_in_ci() -> None:
     assert ev.ENFORCE_ACCURACY is True
+
+
+@pytest.mark.parametrize("name", STANDARD)
+def test_no_matched_pair_spans_two_calendar_months(name: str) -> None:
+    """CA rule B1 (decision 0015) on every dataset: `matched` never crosses a month."""
+    data = ev.load_dataset(name)
+    rows = {i.id: i for c in data.clients.values() for i in c}
+    matched = [r for r in _results(name).values() if r.status is M.MATCHED and r.partner_id]
+    assert matched
+    for r in matched:
+        a, b = rows[r.id].invoice_date, rows[r.partner_id].invoice_date
+        assert (a.year, a.month) == (b.year, b.month), (r.id, r.partner_id)
+
+
+@pytest.mark.parametrize("name", ["realistic", "nasty"])
+def test_date_shift_across_month_is_a_date_mismatch_in_datasets(name: str) -> None:
+    key = read_answer_key(DATASETS_DIR / name / "answer_key.csv")
+    out = _results(name)
+    rows = [r for r in key if r["error_type"] == "date_shift_across_month"]
+    assert rows
+    for r in rows:
+        assert out[r["row_id"]].status is M.DATE_MISMATCH, r["row_id"]
