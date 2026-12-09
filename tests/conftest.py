@@ -195,6 +195,11 @@ def seed_firm(engine: Engine, name: str, email: str, state: str) -> SeededFirm:
             )
         )
         conn.execute(
+            insert(m.FirmSettings).values(
+                firm_id=firm_id, amount_tolerance=Decimal("1.00"), updated_by=user_id
+            )
+        )
+        conn.execute(
             insert(m.AuditLog).values(
                 firm_id=firm_id,
                 user_id=user_id,

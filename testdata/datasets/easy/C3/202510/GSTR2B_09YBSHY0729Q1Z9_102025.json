@@ -550,6 +550,27 @@
               ]
             },
             {
+              "inum": "TI-093081",
+              "typ": "R",
+              "dt": "03-10-2025",
+              "val": 36131.00,
+              "pos": "09",
+              "rev": "N",
+              "itcavl": "Y",
+              "diffprcnt": 1,
+              "items": [
+                {
+                  "num": 1,
+                  "rt": 18,
+                  "txval": 30619.91,
+                  "igst": 0.00,
+                  "cgst": 2755.79,
+                  "sgst": 2755.79,
+                  "cess": 0.00
+                }
+              ]
+            },
+            {
               "inum": "TI-0294",
               "typ": "R",
               "dt": "04-10-2025",
@@ -1792,27 +1813,6 @@
                   "cess": 0.00
                 }
               ]
-            },
-            {
-              "inum": "INV/24-25/93010",
-              "typ": "R",
-              "dt": "31-10-2025",
-              "val": 189139.00,
-              "pos": "09",
-              "rev": "N",
-              "itcavl": "Y",
-              "diffprcnt": 1,
-              "items": [
-                {
-                  "num": 1,
-                  "rt": 18,
-                  "txval": 160286.99,
-                  "igst": 28851.66,
-                  "cgst": 0.00,
-                  "sgst": 0.00,
-                  "cess": 0.00
-                }
-              ]
             }
           ]
         }
@@ -1885,11 +1885,11 @@
         {
           "ctin": "09ICUCV2088P1ZS",
           "trdnm": "SHREE SANKARAN PAPER MART",
-          "ttldocs": 3,
-          "txval": 36809.06,
+          "ttldocs": 4,
+          "txval": 67428.97,
           "igst": 0.00,
-          "cgst": 6692.97,
-          "sgst": 6692.97,
+          "cgst": 9448.76,
+          "sgst": 9448.76,
           "cess": 0.00
         },
         {
@@ -1975,9 +1975,9 @@
         {
           "ctin": "32DHYBM1353O1ZH",
           "trdnm": "MALL HARDWARE",
-          "ttldocs": 3,
-          "txval": 306250.37,
-          "igst": 55007.18,
+          "ttldocs": 2,
+          "txval": 145963.38,
+          "igst": 26155.52,
           "cgst": 0.00,
           "sgst": 0.00,
           "cess": 0.00

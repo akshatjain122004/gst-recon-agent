@@ -52,3 +52,18 @@ Running log of what we learn from CA firms. Raw notes go in `private_data/interv
 - Do their clients' suppliers file from multiple branches / GSTINs?
 
 **9 Dec 2026: interim desk answers (not an interview).** An AI-generated desk review answered the interview sheet. Its rule answers (Parts B–D) are applied as interim rules in decision 0014. Its firm profile, price and pilot answers (Parts A and E) are hypothetical: they don't count as an interview, a baseline or willingness to pay. Interviews 2–3 are still open.
+
+## Interview 2 — CA at a firm of 20–25 staff (questionnaire, Dec 2026)
+
+**Firm and work today**
+- 20–25 staff, more than 200 GST clients. Reconciliation is done in **Excel**; time-consuming at that client count.
+- **15–20 minutes per client** for the monthly 2B reconciliation.
+- Clients send a mix: some a Tally export, some their own Excel sheet.
+- Mistakes that slip through cost notices, interest and lost ITC.
+
+**Pilot and price**
+- Would pay as a **firm subscription, ₹1,000–10,000 per month or yearly**, not priced per client.
+- Concerns: data leaving the office, staff training, Tally compatibility — "depending on situation".
+- **Yes to a free pilot** on 2–3 clients for a month, and **agreed to share masked samples** (2B JSON + Excel, Tally export, client Excel).
+
+**Rules:** see decision 0015.

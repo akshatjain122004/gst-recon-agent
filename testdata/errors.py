@@ -42,6 +42,7 @@ class ErrorType(StrEnum):
     GSTIN_TYPO = "gstin_typo"  # client sheets only; caught at import
     DATE_SHIFT_WITHIN = "date_shift_within"
     DATE_SHIFT_BEYOND = "date_shift_beyond"
+    DATE_SHIFT_ACROSS_MONTH = "date_shift_across_month"  # 1-3 days, into another month
     TAX_SPLIT = "tax_split"
     LATE_FILING = "late_filing"
     LATE_FILING_AMOUNT_DIFF = "late_filing_amount_diff"  # filed late and amounts differ
@@ -70,6 +71,7 @@ ERROR_WEIGHTS: dict[ErrorType, int] = {
     ErrorType.GSTIN_TYPO: 3,
     ErrorType.DATE_SHIFT_WITHIN: 4,
     ErrorType.DATE_SHIFT_BEYOND: 4,
+    ErrorType.DATE_SHIFT_ACROSS_MONTH: 4,
     ErrorType.TAX_SPLIT: 2,
     ErrorType.LATE_FILING: 8,
     ErrorType.LATE_FILING_AMOUNT_DIFF: 3,
@@ -363,7 +365,13 @@ def _apply(
             days = range(1, DATE_TOLERANCE_DAYS + 1) if within else range(5, 16)
             shifted = _shift_date(rng, inv.invoice_date, inv.period, days)
             book = b.replace_book(b.add_book(inv), invoice_date=shifted)
-            b.pair(book, b.add_2b(inv), S.DATE_MISMATCH, err)  # any gap is review (B1)
+            b.pair(book, b.add_2b(inv), S.MATCHED, err)  # same month: matched (B1, 0015)
+        case ErrorType.DATE_SHIFT_ACROSS_MONTH:
+            start, end = period_dates(inv.period)
+            k = timedelta(days=rng.choice(range(1, DATE_TOLERANCE_DAYS + 1)))
+            shifted = start - k if rng.random() < 0.5 else end + k
+            book = b.replace_book(b.add_book(inv), invoice_date=shifted)
+            b.pair(book, b.add_2b(inv), S.DATE_MISMATCH, err)  # another month: review (B1)
         case ErrorType.TAX_SPLIT:
             intra = inv.supplier_gstin[:2] == inv.place_of_supply
             items = tuple(make_item(i.rate, i.taxable, not intra) for i in inv.items)
@@ -379,7 +387,9 @@ def _apply(
         case ErrorType.LATE_FILING_AMOUNT_DIFF:
             book = b.replace_book(b.add_book(inv), **_changed_amounts(rng, inv))
             g = b.add_2b(inv, supplier_period=next_period(inv.period))
-            b.pair(book, g, S.AMOUNT_MISMATCH, err, method=MatchMethod.CARRIED_FORWARD)
+            # CA rule B9 (decision 0015): filed late and the amount differs -> kept apart.
+            b.alone(book, S.MISSING_IN_2B, err)
+            b.alone(g, S.MISSING_IN_BOOKS, err)
         case ErrorType.LATE_BOOKING:
             g = b.add_2b(inv)
             book = b.add_book(replace(inv, period=next_period(inv.period)))

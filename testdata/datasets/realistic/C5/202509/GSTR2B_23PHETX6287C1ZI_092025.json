@@ -2207,27 +2207,6 @@
               ]
             },
             {
-              "inum": "TAX/25-26/0375",
-              "typ": "R",
-              "dt": "10-09-2025",
-              "val": 1101.00,
-              "pos": "23",
-              "rev": "N",
-              "itcavl": "Y",
-              "diffprcnt": 1,
-              "items": [
-                {
-                  "num": 1,
-                  "rt": 18,
-                  "txval": 932.92,
-                  "igst": 167.93,
-                  "cgst": 0.00,
-                  "sgst": 0.00,
-                  "cess": 0.00
-                }
-              ]
-            },
-            {
               "inum": "TAX/25-26/0389",
               "typ": "R",
               "dt": "11-09-2025",
@@ -2693,30 +2672,6 @@
               ]
             },
             {
-              "inum": "430",
-              "typ": "R",
-              "dt": "20-09-2025",
-              "val": 10472.00,
-              "pos": "23",
-              "rev": "N",
-              "itcavl": "Y",
-              "diffprcnt": 1,
-              "srctyp": "e-Invoice",
-              "irn": "bbc2a77ba4a8aeb6d90f315e3662e70d39c679da6a156fa7b48afd0dab727327",
-              "irngendate": "20-09-2025",
-              "items": [
-                {
-                  "num": 1,
-                  "rt": 18,
-                  "txval": 8874.45,
-                  "igst": 1597.40,
-                  "cgst": 0.00,
-                  "sgst": 0.00,
-                  "cess": 0.00
-                }
-              ]
-            },
-            {
               "inum": "452",
               "typ": "R",
               "dt": "21-09-2025",
@@ -3077,9 +3032,9 @@
         {
           "ctin": "27IGIGU5789J1ZP",
           "trdnm": "SHREE JOHAL DISTRIBUTORS",
-          "ttldocs": 14,
-          "txval": 321294.47,
-          "igst": 49531.27,
+          "ttldocs": 13,
+          "txval": 320361.55,
+          "igst": 49363.34,
           "cgst": 0.00,
           "sgst": 0.00,
           "cess": 0.00
@@ -3107,9 +3062,9 @@
         {
           "ctin": "38AINPR6804A1Z5",
           "trdnm": "UPADHYAY DISTRIBUTORS",
-          "ttldocs": 6,
-          "txval": 233229.69,
-          "igst": 18038.74,
+          "ttldocs": 5,
+          "txval": 224355.24,
+          "igst": 16441.34,
           "cgst": 0.00,
           "sgst": 0.00,
           "cess": 0.00

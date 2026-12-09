@@ -63,12 +63,21 @@ def compatible_pairs(
                 yield b, g, head_gaps(b, g), abs((b.invoice_date - g.invoice_date).days)
 
 
+def same_month(a: ReconInvoice, b: ReconInvoice) -> bool:
+    """CA rule B1 (decision 0015): invoice dates count as the same when they fall in the
+    same calendar month; the day may differ. Another month is a `date_mismatch`."""
+    return (a.invoice_date.year, a.invoice_date.month) == (
+        b.invoice_date.year,
+        b.invoice_date.month,
+    )
+
+
 def candidates(
     books: Sequence[ReconInvoice], gstr2b: Sequence[ReconInvoice], tol: Tolerances
 ) -> Iterable[Pair]:
     limit = paise(tol.amount)
     for b, g, heads, days in compatible_pairs(books, gstr2b):
-        if days > tol.match_date_days:
+        if not same_month(b, g):
             continue
         same_period = b.period == g.period
         if not same_period and not g.period > b.period:
