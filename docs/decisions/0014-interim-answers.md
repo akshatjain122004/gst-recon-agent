@@ -1,5 +1,7 @@
 # 0014 — Interim answers to the CA interview sheet (NOT a CA's answers)
 
+> **Superseded in part by 0015** (first real CA answers, 11 Dec 2026). Where they differ, 0015 wins.
+
 **Status:** interim. On 9 Dec 2026 the questions on the CA interview sheet were answered by an AI-generated desk review (ChatGPT, writing "as a CA" and citing the CGST Act, the CGST Rules, GST portal FAQs and rate notifications). **No CA has confirmed any of it.** Until one does, every decision below stays provisional and these answers just replace our own guesses. The PDF is kept outside the repo.
 
 - **Parts A and E (firm profile, pilot, price) are hypothetical.** They aren't interview data: they don't count towards Phase −1 interviews, the baseline or willingness to pay.

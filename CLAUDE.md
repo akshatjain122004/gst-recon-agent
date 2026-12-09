@@ -3,7 +3,7 @@
 Instructions for Claude Code when working in this repository. Read this file fully before making changes.
 
 - **Build plan:** `docs/build-plan.md` (phases, subphases, "Done when" checks). Read the current phase's section before starting work.
-- **Decisions log:** `docs/decisions/` — one short Markdown file per GST policy or design decision (e.g. `0003-date-tolerance.md`). Answers from CAs go here. Check it before asking a question that may already be answered. Decision 0014 holds *interim* answers from an AI desk review: use them, but they are not a CA's answers.
+- **Decisions log:** `docs/decisions/` — one short Markdown file per GST policy or design decision (e.g. `0003-date-tolerance.md`). Answers from CAs go here. Check it before asking a question that may already be answered. Decision 0014 holds *interim* answers from an AI desk review: use them, but they are not a CA's answers. Decision 0015 holds the first real CA's answers and wins where it differs from 0014.
 
 ## What this project is
 
