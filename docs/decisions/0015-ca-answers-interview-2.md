@@ -28,7 +28,7 @@
 |---|---|---|---|---|
 | B1 | Dates may differ, but must be in the **same month** | Any date difference → `date_mismatch` (0014) | Creates new `matched` pairs (different day, same month). Loosens the rule | **Follow the CA.** Same GSTIN + compatible invoice number + amounts in tolerance + same calendar month → `matched`; a different month → `date_mismatch`. The date difference stays visible in review |
 | B2 | Tolerance **₹10 per tax head** | ±₹1 per head, configurable per firm | Creates new `matched` pairs. Can be a firm setting instead of the default | **Per-firm setting, default stays ±₹1.** This CA's firm sets ₹10 for the pilot |
-| B9 | Filed late **and** amount differs: **keep apart** | Linked across months as `amount_mismatch` (0014) | Back to `missing_in_2b` + `missing_in_books`. No new `matched` | **Follow the CA: keep apart.** Reverses 0014's B9 |
+| B9 | Filed late **and** amount differs: **keep apart** | Linked across months as `amount_mismatch` (0014) | Back to `missing_in_2b` + `missing_in_books`. No new `matched` | **Follow the CA: keep apart.** Reverses 0014's B9. **Applied** (`classify.py`; generator answer key for `late_filing_amount_diff`) |
 
 ## Feeds Phase 4
 
@@ -41,3 +41,9 @@
 
 - **B8** (booked after its 2B month): the CA didn't follow the question. Re-ask with an example in interview 3.
 - **B10** (same PAN, another GSTIN): the CA asked whose branch (supplier's or client's) and called it very rare. Re-ask with an example; no change meanwhile.
+
+## Applied in code
+
+| # | Change | Evaluation before → after |
+|---|---|---|
+| B9 | `classify.candidates` no longer pairs a filed-late book row with a later 2B row when amounts differ; both stay unpaired. Answer key for `late_filing_amount_diff`: `missing_in_2b` + `missing_in_books`, no partner | 100% / 0 false matches on all three → same. With the old engine and the new key: easy 963/965, nasty 2428/2442 |

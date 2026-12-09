@@ -157,7 +157,7 @@ Don't add a status without updating the classifier, evaluation script, dashboard
 3. **Fuzzy pass** (same GSTIN only): rapidfuzz on the non-digit parts. **If the digit sequences differ, they are different invoices** (consecutive invoices like `…0123` / `…0124` must never fuzzy-match). Amount within tolerance, dates within the candidate window (3 days). The result is always `probable_match`, never `matched`.
 4. **GSTIN check**: same compatible invoice and amount, different GSTIN with the **same PAN** → `gstin_mismatch`, never `matched`. Character-level GSTIN typos are caught at import by the checksum validation, not by matching.
 5. **One-to-one assignment**: best score first, ties broken by (score desc, book id, 2B id) so runs are deterministic. A 2B row can never match two book rows.
-6. **Cross-period carry-forward**: unmatched book invoices from earlier periods are matched against the new 2B before being marked `missing_in_2b`. The match records both periods. A late-filed pair with other amounts or dates is a mismatch. A book row booked after its 2B month is `probable_match`.
+6. **Cross-period carry-forward**: unmatched book invoices from earlier periods are matched against the new 2B before being marked `missing_in_2b`. The match records both periods. A late-filed pair with another date is a `date_mismatch`; with other amounts the two rows are kept apart (`missing_in_2b` + `missing_in_books`, CA rule B9, decision 0015). A book row booked after its 2B month is `probable_match`.
 7. **Classify leftovers** into exactly one match status.
 8. **LLM explainer** only for `probable_match` pairs, stored as a suggestion.
 

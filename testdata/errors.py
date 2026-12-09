@@ -379,7 +379,9 @@ def _apply(
         case ErrorType.LATE_FILING_AMOUNT_DIFF:
             book = b.replace_book(b.add_book(inv), **_changed_amounts(rng, inv))
             g = b.add_2b(inv, supplier_period=next_period(inv.period))
-            b.pair(book, g, S.AMOUNT_MISMATCH, err, method=MatchMethod.CARRIED_FORWARD)
+            # CA rule B9 (decision 0015): filed late and the amount differs -> kept apart.
+            b.alone(book, S.MISSING_IN_2B, err)
+            b.alone(g, S.MISSING_IN_BOOKS, err)
         case ErrorType.LATE_BOOKING:
             g = b.add_2b(inv)
             book = b.add_book(replace(inv, period=next_period(inv.period)))

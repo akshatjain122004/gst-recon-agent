@@ -3,10 +3,10 @@
 1. Review pairs (same supplier GSTIN and document type, compatible number):
    - same period: amounts within tolerance but another invoice date -> `date_mismatch`;
      taxable value or a tax head outside tolerance -> `amount_mismatch`.
-   - across periods (interim rules B7-B9, decision 0014), method `carried_forward`:
-     - filed late (2B in a later period) with another date -> `date_mismatch`, with
-       other amounts -> `amount_mismatch`. (Same date and amounts: the exact pass
-       already matched it.)
+   - across periods (rules B7-B9, decisions 0014 and 0015), method `carried_forward`:
+     - filed late (2B in a later period) with another date -> `date_mismatch`. With
+       other amounts they are kept apart (CA rule B9, 0015): no pair, each side stays
+       missing. (Same date and amounts: the exact pass already matched it.)
      - booked after its 2B month -> `probable_match`, whatever the amounts: it may have
        been claimed from that 2B already, so a person checks before it counts.
    These compete with the other passes' candidates in one-to-one assignment, ranked
@@ -53,8 +53,7 @@ def candidates(
                        reason=f"{where}: booked after its 2B month; check it wasn't "
                        "claimed from that 2B already")  # fmt: skip
         elif not amounts_ok:
-            yield Pair(b, g, MatchStatus.AMOUNT_MISMATCH, cf, Rank.CROSS_PERIOD,
-                       (sum(heads), days), reason=f"{where}; amounts differ")  # fmt: skip
+            continue  # CA rule B9 (decision 0015): filed late AND amounts differ -> apart
         elif days > tol.match_date_days:
             yield Pair(b, g, MatchStatus.DATE_MISMATCH, cf, Rank.CROSS_PERIOD,
                        (days, sum(heads)),

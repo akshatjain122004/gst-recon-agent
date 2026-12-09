@@ -37,11 +37,13 @@ def test_booked_after_its_2b_month_is_paired_for_review() -> None:
     assert (r["B1"].partner_period, r["G1"].partner_period) == ("202510", "202511")
 
 
-def test_filed_late_with_another_amount_is_an_amount_mismatch_across_periods() -> None:
-    """Interim rule B9: link across months and flag the amount difference."""
+def test_filed_late_with_another_amount_is_kept_apart() -> None:
+    """CA rule B9 (decision 0015): filed late AND the amount differs -> two separate
+    unmatched rows, not a cross-period pair."""
     out = reconcile([inv("B1", period="202509", taxable="1500.00"), inv("G1")])
-    assert_pair(out, "B1", "G1", M.AMOUNT_MISMATCH)
-    assert by_id(out)["B1"].method is MatchMethod.CARRIED_FORWARD
+    assert_unpaired(out, "B1", "G1")
+    r = by_id(out)
+    assert (r["B1"].status, r["G1"].status) == (M.MISSING_IN_2B, M.MISSING_IN_BOOKS)
 
 
 def test_filed_late_with_another_date_is_a_date_mismatch_across_periods() -> None:
@@ -149,17 +151,31 @@ def test_every_row_gets_exactly_one_status(name: str) -> None:
 
 @pytest.mark.parametrize("name", STANDARD)
 def test_late_filed_invoices_are_paired_across_periods(name: str) -> None:
-    """3.5 'Done when', part 2 (interim rules B7-B9: late filing, late booking)."""
+    """3.5 'Done when', part 2 (rules B7-B9: late filing, late booking)."""
     key = read_answer_key(DATASETS_DIR / name / "answer_key.csv")
     out = _results(name)
     late = [r for r in key if r["expected_method"] == MatchMethod.CARRIED_FORWARD]
-    assert late
-    assert {r["expected_status"] for r in late} <= {M.MATCHED, M.AMOUNT_MISMATCH, M.PROBABLE_MATCH}
+    if name != "easy":  # easy's only late case is filed-late-with-another-amount (B9)
+        assert late
+    assert {r["expected_status"] for r in late} <= {M.MATCHED, M.DATE_MISMATCH, M.PROBABLE_MATCH}
     for r in late:
         got = out[r["row_id"]]
         want = (r["expected_status"], r["expected_partner"])
         assert (got.status, got.partner_id) == want, r["row_id"]
         assert got.method is MatchMethod.CARRIED_FORWARD
+
+
+@pytest.mark.parametrize("name", ["easy", "nasty"])
+def test_filed_late_with_another_amount_stays_apart_in_datasets(name: str) -> None:
+    """CA rule B9 (decision 0015) on the standard datasets: no partner on either side."""
+    key = read_answer_key(DATASETS_DIR / name / "answer_key.csv")
+    out = _results(name)
+    rows = [r for r in key if r["error_type"] == "late_filing_amount_diff"]
+    assert rows
+    for r in rows:
+        got = out[r["row_id"]]
+        assert got.partner_id is None, r["row_id"]
+        assert got.status in (M.MISSING_IN_2B, M.MISSING_IN_BOOKS), r["row_id"]
 
 
 @pytest.mark.parametrize("name", STANDARD)
