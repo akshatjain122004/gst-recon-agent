@@ -1,4 +1,5 @@
-"""Default reconciliation tolerances. Firms can override them (per-firm settings, Phase 3+).
+"""Default reconciliation tolerances. A firm can override the amount tolerance in
+`firm_settings` (CA rule B2, decision 0015; see app/db/firm_settings.py).
 
 The synthetic answer keys are computed with these same values, so the generator and the
 engine can't disagree. PROVISIONAL: see docs/decisions/0004-answer-key-semantics.md.
