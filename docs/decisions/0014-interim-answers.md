@@ -1,5 +1,7 @@
 # 0014 — Interim answers to the CA interview sheet (NOT a CA's answers)
 
+> **Superseded in part by 0015** (first real CA answers, 11 Dec 2026). Where they differ, 0015 wins.
+
 **Status:** interim. On 9 Dec 2026 the questions on the CA interview sheet were answered by an AI-generated desk review (ChatGPT, writing "as a CA" and citing the CGST Act, the CGST Rules, GST portal FAQs and rate notifications). **No CA has confirmed any of it.** Until one does, every decision below stays provisional and these answers just replace our own guesses. The PDF is kept outside the repo.
 
 - **Parts A and E (firm profile, pilot, price) are hypothetical.** They aren't interview data: they don't count towards Phase −1 interviews, the baseline or willingness to pay.
@@ -9,11 +11,11 @@
 
 | # | Answer (short) | Change | Where |
 |---|---|---|---|
-| B1 | `matched` needs the exact supplier invoice date. ±3 days only proposes a candidate. | Any date difference → `date_mismatch`. 3 days remains the candidate window for fuzzy pairs and duplicates. | `defaults.MATCH_DATE_DAYS = 0`, `exact.py`, `classify.py` |
+| B1 | *(Replaced by 0015: same calendar month.)* `matched` needs the exact supplier invoice date. ±3 days only proposes a candidate. | Any date difference → `date_mismatch`. 3 days remains the candidate window for fuzzy pairs and duplicates. | `defaults.MATCH_DATE_DAYS = 0`, `exact.py`, `classify.py` |
 | B3 | Mark the entire duplicate group and hold its 2B record. Input order must never decide which copy is claimed. | Every copy, plus the row its first copy would pair with, gets `duplicate_in_*` with no partner. | `engine.py`, `classify.py` |
 | B6 | One letter off in a prefix (`INVKOL/45` vs `INVKQL/45`) → review. A prefix can mean a branch or series. | The fuzzy pass never returns `matched`: those pairs are always `probable_match`. | `fuzzy.py` |
 | B8 | Booked after its 2B month → pair it, but check it wasn't claimed from that 2B already. | Book period later than 2B period → `probable_match`, method `carried_forward`. | `classify.py` |
-| B9 | Filed late **and** the amount differs → link across months and flag the amount. | Book period earlier than 2B period → `amount_mismatch` (or `date_mismatch`), method `carried_forward`. | `classify.py` |
+| B9 | *(Reversed by 0015: kept apart.)* Filed late **and** the amount differs → link across months and flag the amount. | Book period earlier than 2B period → `amount_mismatch` (or `date_mismatch`), method `carried_forward`. | `classify.py` |
 | C5 | `itcavl = N`: keep the match and exclude the ITC. Ask for an amendment only if the supplier reported it wrongly. A correctly charged out-of-state hotel stay stays blocked. An amendment can't revive a 16(4) expiry. | Rewrote the `rsn` P and C wording (EN/HI). | `gstr2b_fields.ITC_REASONS` |
 | D1 | Tobacco and pan masala: 28% + cess from 22 Sep 2025 to 31 Jan 2026. From 1 Feb 2026: 40% (biris 18%), cess nil. | 28% stays a warning, which now says where it's still legal and until when. | `gst_rates.SPECIAL_RATES` |
 | D2 | 12% still applies to flats in ongoing projects under the legacy option (SAC 9954, entry 3(ie)). | 12% stays a warning, which now names that use. | same |

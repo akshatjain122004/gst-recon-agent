@@ -5,7 +5,7 @@ from decimal import Decimal
 import pytest
 
 from app.core.gstin import is_valid_gstin, same_pan
-from app.recon.defaults import AMOUNT_TOLERANCE, MATCH_DATE_DAYS
+from app.recon.defaults import AMOUNT_TOLERANCE
 from app.recon.status import MatchMethod, MatchStatus
 from testdata.errors import ErrorConfig, ErrorType, ImportFlag, Sides, TrapType, inject
 from testdata.invoices import GenConfig, generate_truth
@@ -68,7 +68,8 @@ def test_expected_matched_pairs_are_really_within_tolerance(world: tuple) -> Non
         assert _digits(book.number) == _digits(g.number), (book.number, g.number)
         for head in ("taxable_value", "igst", "cgst", "sgst", "cess"):
             assert abs(getattr(book, head) - getattr(g, head)) <= AMOUNT_TOLERANCE, head
-        assert abs((book.invoice_date - g.invoice_date).days) <= MATCH_DATE_DAYS
+        d_b, d_g = book.invoice_date, g.invoice_date
+        assert (d_b.year, d_b.month) == (d_g.year, d_g.month)  # CA rule B1 (0015)
         checked += 1
     assert checked > 100
 

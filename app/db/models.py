@@ -355,6 +355,33 @@ class MatchResult(Base):
     created_at: Mapped[datetime] = _created_at()
 
 
+class FirmSettings(Base):
+    """Per-firm reconciliation settings; one row per firm, created on first change.
+
+    `amount_tolerance` is the ± allowed on taxable value and on each tax head (CA rule B2,
+    decision 0015). No row means the defaults in app/recon/defaults.py.
+    """
+
+    __tablename__ = "firm_settings"
+    __table_args__ = (
+        _firm_fk(["updated_by"], "users"),
+        CheckConstraint(
+            "amount_tolerance >= 0 AND amount_tolerance <= 100", name="amount_tolerance_range"
+        ),
+    )
+
+    firm_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("firms.id", ondelete="RESTRICT"), primary_key=True
+    )
+    amount_tolerance: Mapped[Decimal] = mapped_column(
+        MONEY, nullable=False, server_default=text("1.00")
+    )
+    updated_by: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True))
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+
 class AuditLog(Base):
     """Append-only. The app role has no UPDATE or DELETE on this table."""
 
@@ -397,4 +424,5 @@ RLS_TABLES: tuple[str, ...] = (
     "match_results",
     "audit_log",
     "column_mappings",
+    "firm_settings",
 )

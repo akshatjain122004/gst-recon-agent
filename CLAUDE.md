@@ -3,7 +3,7 @@
 Instructions for Claude Code when working in this repository. Read this file fully before making changes.
 
 - **Build plan:** `docs/build-plan.md` (phases, subphases, "Done when" checks). Read the current phase's section before starting work.
-- **Decisions log:** `docs/decisions/` — one short Markdown file per GST policy or design decision (e.g. `0003-date-tolerance.md`). Answers from CAs go here. Check it before asking a question that may already be answered. Decision 0014 holds *interim* answers from an AI desk review: use them, but they are not a CA's answers.
+- **Decisions log:** `docs/decisions/` — one short Markdown file per GST policy or design decision (e.g. `0003-date-tolerance.md`). Answers from CAs go here. Check it before asking a question that may already be answered. Decision 0014 holds *interim* answers from an AI desk review: use them, but they are not a CA's answers. Decision 0015 holds the first real CA's answers and wins where it differs from 0014.
 
 ## What this project is
 
@@ -135,7 +135,7 @@ Two separate enums. Never mix them.
 | `gstin_mismatch` | Same invoice and amount, but booked under a different GSTIN of the **same PAN** (e.g. head office vs branch, old registration). A wrong *buyer* GSTIN never reaches the client's 2B, so it shows up as `missing_in_2b`, not here |
 | `amount_mismatch` | Same supplier + invoice, total or taxable value outside tolerance |
 | `tax_head_mismatch` | **Rare.** Same total, but books and 2B disagree on IGST vs CGST+SGST (different place of supply on each side). Tally and the GST portal both derive the tax type from place of supply, so this is mostly a supplier filing error |
-| `date_mismatch` | Same invoice and amount, but the invoice dates differ (`matched` needs the same date) |
+| `date_mismatch` | Same invoice and amount, but the invoice dates fall in different calendar months (`matched` needs the same month; the day may differ, CA rule B1, decision 0015) |
 | `duplicate_in_books` | Same supplier + invoice entered twice in books. The whole group is held, including its 2B row |
 | `duplicate_in_2b` | Same supplier + invoice reported twice in 2B |
 | `missing_in_2b` | In books, not in this or any earlier unmatched 2B (ITC at risk) |
@@ -153,11 +153,11 @@ Don't add a status without updating the classifier, evaluation script, dashboard
    - `prefix` (letters before the number, e.g. `INV`), `fy` (`24-25`, `2024-25` → `2425`), `core` (digits/letters left, uppercased, symbols removed, leading zeros stripped), `suffix`.
    - Two numbers are **compatible** when cores are equal and, for prefix and FY, each is either equal or missing on one side. Different FY or different prefix = **conflict**, not a match.
    - Store `normaliser_version` with every normalised value.
-2. **Exact pass**: supplier GSTIN + compatible invoice number, the **same invoice date**, taxable value **and** each tax head within tolerance (default ±₹1, configurable per firm).
+2. **Exact pass**: supplier GSTIN + compatible invoice number, invoice dates in the **same calendar month** (CA rule B1, decision 0015), taxable value **and** each tax head within tolerance (default ±₹1; per firm in `firm_settings`, set by a partner via `PUT /firm/settings`, loaded with `app.db.firm_settings.load_tolerances`; CA rule B2, decision 0015).
 3. **Fuzzy pass** (same GSTIN only): rapidfuzz on the non-digit parts. **If the digit sequences differ, they are different invoices** (consecutive invoices like `…0123` / `…0124` must never fuzzy-match). Amount within tolerance, dates within the candidate window (3 days). The result is always `probable_match`, never `matched`.
 4. **GSTIN check**: same compatible invoice and amount, different GSTIN with the **same PAN** → `gstin_mismatch`, never `matched`. Character-level GSTIN typos are caught at import by the checksum validation, not by matching.
 5. **One-to-one assignment**: best score first, ties broken by (score desc, book id, 2B id) so runs are deterministic. A 2B row can never match two book rows.
-6. **Cross-period carry-forward**: unmatched book invoices from earlier periods are matched against the new 2B before being marked `missing_in_2b`. The match records both periods. A late-filed pair with other amounts or dates is a mismatch. A book row booked after its 2B month is `probable_match`.
+6. **Cross-period carry-forward**: unmatched book invoices from earlier periods are matched against the new 2B before being marked `missing_in_2b`. The match records both periods. A late-filed pair with another date is a `date_mismatch`; with other amounts the two rows are kept apart (`missing_in_2b` + `missing_in_books`, CA rule B9, decision 0015). A book row booked after its 2B month is `probable_match`.
 7. **Classify leftovers** into exactly one match status.
 8. **LLM explainer** only for `probable_match` pairs, stored as a suggestion.
 
